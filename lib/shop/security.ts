@@ -1,10 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { z } from "zod"
+import { EDITION_IDS } from "@/lib/shop/catalog"
 
 const sessionSchema = z.object({
   kind: z.enum(["checkout", "receipt"]),
   orderId: z.string().regex(/^[A-Z0-9]{10,32}$/),
-  edition: z.enum(["standard", "pro", "product-aura"]),
+  edition: z.enum(EDITION_IDS),
   amount: z.string().regex(/^\d+\.\d{2}$/),
   currency: z.literal("USD"),
   environment: z.enum(["sandbox", "live"]),

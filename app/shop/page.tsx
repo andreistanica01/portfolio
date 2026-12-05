@@ -3,13 +3,14 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
-import { REEL_DIRECTOR_PATH, REEL_EDITIONS, formatPrice } from "@/lib/shop/catalog"
+import { AURA_EDITION, LINEPLATE_EDITION, OBS_EDITION, REEL_DIRECTOR_PATH, REEL_EDITIONS, formatPrice } from "@/lib/shop/catalog"
 import { AURA_PATH, AURA_IMAGE_ROOT } from "@/lib/shop/product-aura"
+import { LINEPLATE_PATH, LINEPLATE_IMAGE } from "@/lib/shop/lineplate"
 import { getAbsoluteUrl, getBreadcrumbJsonLd, serializeJsonLd } from "@/lib/seo"
 import "./store.css"
 
-const title = "Blender Addons: Capture, Scattering & Animation"
-const description = "Explore Blender to OBS, Product Aura and Reel Director by Bevel Graphics: clean viewport capture, reactive scattering and scene animation tools."
+const title = "Blender Addons: Line Art, Capture, Scattering & Animation"
+const description = "Blender addons by Bevel Graphics: Lineplate line art, Blender to OBS viewport capture, Product Aura scattering and Reel Director animation. Buy with PayPal or on Superhive."
 export const metadata: Metadata = {
   title: { absolute: `${title} | Bevel Graphics` }, description,
   alternates: { canonical: "/shop" },
@@ -19,9 +20,10 @@ export const metadata: Metadata = {
 
 export default function ShopPage() {
   const products = [
-    { name: "Blender to OBS", path: "/shop/blender-to-obs", image: "/images/blender-to-obs/cover.webp", tag: "Clean viewport capture", text: "Keep your working tools while controlling the audience view. Capture your viewport and separate Blender editors in OBS.", detail: "Available on Superhive" },
-    { name: "Product Aura", path: AURA_PATH, image: `${AURA_IMAGE_ROOT}product-aura.webp`, tag: "Reactive scattering", text: "Build a world around your hero. Live decoration layouts, two asset slots, and ten included ingredients.", detail: "Available on Superhive & Gumroad" },
-    { name: "Reel Director", path: REEL_DIRECTOR_PATH, image: "/images/secondary/reel-director-thumbnail.webp", tag: "Animation & scene breakdowns", text: "Turn finished Blender scenes into new content with camera moves, clay renders and creative surface tools.", detail: `Standard ${formatPrice(REEL_EDITIONS[0].price)} / Pro ${formatPrice(REEL_EDITIONS[1].price)}` },
+    { name: "Lineplate", path: LINEPLATE_PATH, image: LINEPLATE_IMAGE, tag: "New / Technical illustration", text: "Turn Blender models into clean line art for manuals and product docs. Automatic bevel lines, batch camera export and transparent PNGs.", detail: `${formatPrice(LINEPLATE_EDITION.price)} / PayPal or Superhive` },
+    { name: "Blender to OBS", path: "/shop/blender-to-obs", image: "/images/blender-to-obs/cover.webp", tag: "Clean viewport capture", text: "Keep your working tools while controlling the audience view. Capture your viewport and separate Blender editors in OBS.", detail: `${formatPrice(OBS_EDITION.price)} / PayPal or Superhive` },
+    { name: "Product Aura", path: AURA_PATH, image: `${AURA_IMAGE_ROOT}product-aura.webp`, tag: "Reactive scattering", text: "Build a world around your hero. Live decoration layouts, two asset slots, and ten included ingredients.", detail: `${formatPrice(AURA_EDITION.price)} / PayPal, Superhive or Gumroad` },
+    { name: "Reel Director", path: REEL_DIRECTOR_PATH, image: "/images/secondary/reel-director-thumbnail.webp", tag: "Animation & scene breakdowns", text: "Turn finished Blender scenes into new content with camera moves, clay renders and creative surface tools.", detail: `Standard ${formatPrice(REEL_EDITIONS[0].price)} / Pro ${formatPrice(REEL_EDITIONS[1].price)} / PayPal or Superhive` },
   ]
   return <div className="store-page">
     <ShopNavigation />
@@ -35,7 +37,7 @@ export default function ShopPage() {
     <main className="store-container store-index">
       <p className="store-kicker">Bevel Graphics / Creator tools</p>
       <h1>Blender addons.</h1>
-      <p className="store-intro">Made for the scenes you want to create next.</p>
+      <p className="store-intro">Made for the scenes you want to create next. Pay with PayPal or buy on Superhive.</p>
       <div className="store-products">
         {products.map((product, index) => <article key={product.path} className="store-product">
           <Link href={product.path} className="store-product-image" aria-label={`Explore ${product.name}`}>

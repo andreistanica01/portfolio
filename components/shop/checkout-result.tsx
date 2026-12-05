@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, CheckCircle2, Download, LoaderCircle, RefreshCw } from "lucide-react"
 import { SITE_CONFIG } from "@/lib/content"
-import { getEdition, REEL_DIRECTOR_PATH, type EditionId } from "@/lib/shop/catalog"
+import { getEdition, PRODUCT_LINKS, REEL_DIRECTOR_PATH, type EditionId } from "@/lib/shop/catalog"
 
 export function CheckoutResult({ orderId, cancelled, confirmedEdition }: { orderId: string | null; cancelled: boolean; confirmedEdition?: EditionId }) {
   const [state, setState] = useState<"checking" | "paid" | "cancelled" | "error">(confirmedEdition ? "paid" : cancelled ? "cancelled" : orderId ? "checking" : "error")
@@ -41,13 +41,13 @@ export function CheckoutResult({ orderId, cancelled, confirmedEdition }: { order
         <p>Thank you for supporting Bevel Graphics. Download your addon below and keep your PayPal receipt for future support.</p>
         <dl><dt>Your addon</dt><dd>{product.name}</dd><dt>Order reference</dt><dd>{orderId}</dd><dt>Payment currency</dt><dd>USD</dd></dl>
         <a href={`/api/shop/download?edition=${edition}`} className="rd-button"><Download size={19} /> Download {product.name}</a>
-        <h2>Install in Blender</h2><p>Open Preferences and choose Install from Disk. Select the downloaded ZIP, then enable {product.name}. Use Blender 4.2-5.2; Reel Director Pro Wool Dynamics requires Blender 5.2.</p>
+        <h2>Install in Blender</h2><p>{PRODUCT_LINKS[product.id].install}</p>
         <p>Your download remains available in this browser for 7 days. Need it again later, or on another device? Email support with your PayPal receipt reference.</p>
       </>}
       {state === "cancelled" && <p>You can return to the product page whenever you are ready. If you completed payment in another tab, check its status here before buying again.</p>}
       {state === "error" && <p role="alert">{message}</p>}
-      {(state === "error" || state === "cancelled") && <div className="rd-receipt-actions">{orderId && <button onClick={verify} className="rd-button"><RefreshCw size={17} /> Check payment status</button>}<Link href={`${REEL_DIRECTOR_PATH}#pricing`} className="rd-text-link">Return to editions <ArrowLeft size={15} /></Link></div>}
+      {(state === "error" || state === "cancelled") && <div className="rd-receipt-actions">{orderId && <button onClick={verify} className="rd-button"><RefreshCw size={17} /> Check payment status</button>}<Link href={edition ? PRODUCT_LINKS[edition].path : "/shop"} className="rd-text-link">Return to the shop <ArrowLeft size={15} /></Link></div>}
     </div>
-    <h2>Order support</h2><p><a href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`Reel Director order ${orderId || "help"}`)}`}>{SITE_CONFIG.email}</a></p><p>If a payment appears on your PayPal account but your download does not, contact us with the order reference. You do not need to buy again.</p>
+    <h2>Order support</h2><p><a href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`Bevel Graphics order ${orderId || "help"}`)}`}>{SITE_CONFIG.email}</a></p><p>If a payment appears on your PayPal account but your download does not, contact us with the order reference. You do not need to buy again.</p>
   </main>
 }

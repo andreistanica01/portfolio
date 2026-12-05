@@ -15,13 +15,12 @@ import {
 } from "@/lib/blog-data"
 import { getRequestLocale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/locale-dictionary"
-import { REEL_DIRECTOR_PATH } from "@/lib/shop/catalog"
-import { AURA_PATH } from "@/lib/shop/product-aura"
 import {
   getAbsoluteUrl,
   getBlogArticleJsonLd,
   getBreadcrumbJsonLd,
   getOpenGraphLocale,
+  RELATED_PRODUCTS,
   serializeJsonLd,
 } from "@/lib/seo"
 import type { Metadata } from "next"
@@ -275,14 +274,10 @@ export default async function ArticlePage({ params }: PageProps) {
                   return null
               }
             })}
-            {article.relatedProduct === "product-aura" ? <aside className="mt-10 border-t border-border pt-6 space-y-3" aria-label="Product Aura product information">
-              <h2 className="text-xl font-bold">Product Aura by Bevel Graphics</h2>
-              <p className="text-muted-foreground">Explore reactive scattering, the ten included decorations, compatibility and current purchase options.</p>
-              <Link href={AURA_PATH} className="inline-block underline underline-offset-4">Explore Product Aura for Blender</Link>
-            </aside> : article.relatedProduct && <aside className="mt-10 border-t border-border pt-6 space-y-3" aria-label="Reel Director product information">
-              <h2 className="text-xl font-bold">Reel Director by Bevel Graphics</h2>
-              <p className="text-muted-foreground">Compare Standard and Pro, check Blender compatibility, and see the current purchase options on the official product page.</p>
-              <Link href={REEL_DIRECTOR_PATH} className="inline-block underline underline-offset-4">Explore Reel Director features and editions</Link>
+            {article.relatedProduct && <aside className="mt-10 border-t border-border pt-6 space-y-3" aria-label={`${RELATED_PRODUCTS[article.relatedProduct].name} product information`}>
+              <h2 className="text-xl font-bold">{RELATED_PRODUCTS[article.relatedProduct].name} by Bevel Graphics</h2>
+              <p className="text-muted-foreground">{RELATED_PRODUCTS[article.relatedProduct].blurb}</p>
+              <Link href={RELATED_PRODUCTS[article.relatedProduct].path} className="inline-block underline underline-offset-4">{RELATED_PRODUCTS[article.relatedProduct].cta}</Link>
             </aside>}
           </div>
         </div>

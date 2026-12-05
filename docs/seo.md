@@ -5,6 +5,7 @@ The public canonical origin is `https://bevelgraphics.com`. The site serves Engl
 ## Content and structured data
 
 - The root identifies Bevel Graphics consistently with `/#organization` and `/#website`, connected to its actual Instagram, ArtStation and Superhive profiles.
+- Every product (Reel Director Standard/Pro, Product Aura, Blender to OBS, Lineplate) offers PayPal direct checkout and its Superhive listing. Prices, delivery keys and Superhive links live in `lib/shop/catalog.ts`. A product's PayPal button turns on only when checkout is enabled and that product's download URL or Blob key is set; otherwise the page falls back to Superhive.
 - Reel Director's product page describes Standard and Pro separately. Its `SoftwareApplication` entities share the catalog used by checkout. Direct-purchase `Offer` markup is emitted only for an available live edition; disabled and sandbox checkout must not advertise a live offer.
 - Product descriptions, comparison details and FAQ answers are present in the initial HTML. Feature tabs remain interactive, and article FAQs use native disclosure controls.
 - Blog articles show the publisher, publication date and any real update date. The two Reel Director articles link to the product page and identify the edition discussed in structured data.

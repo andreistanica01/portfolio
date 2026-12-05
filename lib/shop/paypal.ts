@@ -1,6 +1,6 @@
 import "server-only"
 import { SITE_CONFIG } from "@/lib/content"
-import { getEdition, type EditionId } from "@/lib/shop/catalog"
+import { getEdition, SHOP_PRODUCTS, type EditionId } from "@/lib/shop/catalog"
 import { getStore } from "@netlify/blobs"
 import { BLOB_PROVIDER, RELEASE_STORE } from "@/lib/shop/delivery"
 
@@ -49,12 +49,8 @@ export function checkoutAvailability() {
     Boolean(process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_CLIENT_SECRET) &&
     shopSecret().length >= 32 &&
     (paypalEnvironment() !== "live" || shopOrigin().startsWith("https://"))
-  return {
-    environment: paypalEnvironment(),
-    standard: connected && downloadConfigured("standard"),
-    pro: connected && downloadConfigured("pro"),
-    "product-aura": connected && downloadConfigured("product-aura"),
-  }
+  const products = Object.fromEntries(SHOP_PRODUCTS.map((edition) => [edition.id, connected && downloadConfigured(edition.id)])) as Record<EditionId, boolean>
+  return { environment: paypalEnvironment(), ...products }
 }
 
 export function cookieOptions(maxAge: number) {

@@ -6,6 +6,16 @@ import type { Project } from "@/lib/projects"
 import { getLocalizedProject, getProjectMetadata } from "@/lib/projects"
 import { REEL_DIRECTOR_PATH } from "@/lib/shop/catalog"
 import { AURA_PATH } from "@/lib/shop/product-aura"
+import { LINEPLATE_PATH } from "@/lib/shop/lineplate"
+
+// Product pages that blog articles can point to, with the schema entity each page declares.
+export const RELATED_PRODUCTS: Record<NonNullable<BlogArticle["relatedProduct"]>, { name: string; path: string; id: string; blurb: string; cta: string }> = {
+  standard: { name: "Reel Director", path: REEL_DIRECTOR_PATH, id: `${REEL_DIRECTOR_PATH}#standard`, blurb: "Compare Standard and Pro, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Reel Director features and editions" },
+  pro: { name: "Reel Director Pro", path: REEL_DIRECTOR_PATH, id: `${REEL_DIRECTOR_PATH}#pro`, blurb: "Compare Standard and Pro, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Reel Director features and editions" },
+  "product-aura": { name: "Product Aura", path: AURA_PATH, id: `${AURA_PATH}#software`, blurb: "Explore reactive scattering, the ten included decorations, compatibility and purchase options.", cta: "Explore Product Aura for Blender" },
+  "blender-to-obs": { name: "Blender to OBS", path: "/shop/blender-to-obs", id: "/shop/blender-to-obs#software", blurb: "See the visibility controls, editor sources, platform notes and purchase options.", cta: "Explore Blender to OBS" },
+  lineplate: { name: "Lineplate", path: LINEPLATE_PATH, id: `${LINEPLATE_PATH}#software`, blurb: "See the bevel modes, batch camera export, output options and purchase options.", cta: "Explore Lineplate for Blender" },
+}
 
 export const getAbsoluteUrl = (path = "/") =>
   new URL(path, SITE_CONFIG.siteUrl).toString()
@@ -148,9 +158,9 @@ export const getBlogArticleJsonLd = (
     keywords: localizedArticle.keywords,
     about: article.relatedProduct ? [{
       "@type": "SoftwareApplication",
-      "@id": getAbsoluteUrl(article.relatedProduct === "blender-to-obs" ? "/shop/blender-to-obs#software" : article.relatedProduct === "product-aura" ? `${AURA_PATH}#software` : `${REEL_DIRECTOR_PATH}#${article.relatedProduct}`),
-      name: article.relatedProduct === "blender-to-obs" ? "Blender to OBS" : article.relatedProduct === "product-aura" ? "Product Aura" : article.relatedProduct === "pro" ? "Reel Director Pro" : "Reel Director",
-      url: getAbsoluteUrl(article.relatedProduct === "blender-to-obs" ? "/shop/blender-to-obs" : article.relatedProduct === "product-aura" ? AURA_PATH : REEL_DIRECTOR_PATH),
+      "@id": getAbsoluteUrl(RELATED_PRODUCTS[article.relatedProduct].id),
+      name: RELATED_PRODUCTS[article.relatedProduct].name,
+      url: getAbsoluteUrl(RELATED_PRODUCTS[article.relatedProduct].path),
     }] : localizedArticle.keywords?.slice(0, 6).map((name) => ({
       "@type": "Thing",
       name,

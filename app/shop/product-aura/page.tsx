@@ -6,13 +6,14 @@ import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
 import { AURA_PATH, AURA_BLOG_PATH, AURA_DESCRIPTION, AURA_FAQS, AURA_ASSETS, AURA_STORES, AURA_UPDATED_AT, AURA_IMAGE_ROOT } from "@/lib/shop/product-aura"
 import { getAbsoluteUrl, getBreadcrumbJsonLd, ORGANIZATION_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/seo"
 import "../store.css"
-import { AuraCheckout } from "@/components/shop/aura-checkout"
+import { ProductCheckout } from "@/components/shop/product-checkout"
 import { checkoutAvailability } from "@/lib/shop/paypal"
+import { AURA_EDITION } from "@/lib/shop/catalog"
 
 export const dynamic = "force-dynamic"
 
 const title = "Product Aura: Reactive Scattering Addon for Blender"
-const description = "Create reactive product scenes in Blender with Product Aura. Mix two decoration sources, control the fill and explore ten included assets. Buy on Superhive or Gumroad."
+const description = "Create reactive product scenes in Blender with Product Aura. Mix two decoration sources, control the fill and explore ten included assets. Buy with PayPal or on Superhive."
 export const metadata: Metadata = {
   title: { absolute: `${title} | Bevel Graphics` }, description,
   keywords: ["Product Aura", "Blender scattering addon", "reactive product scatter", "Blender product visualization", "Bevel Graphics", "Geometry Nodes decorations"],
@@ -22,10 +23,11 @@ export const metadata: Metadata = {
 }
 
 export default function ProductAuraPage() {
+  const availability = checkoutAvailability()
   const url = getAbsoluteUrl(AURA_PATH)
   const schema = { "@context": "https://schema.org", "@graph": [
     { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description: AURA_DESCRIPTION, inLanguage: "en", dateModified: AURA_UPDATED_AT, isPartOf: { "@id": WEBSITE_ID }, publisher: { "@id": ORGANIZATION_ID }, mainEntity: { "@id": `${url}#software` } },
-    { "@type": "SoftwareApplication", "@id": `${url}#software`, name: "Product Aura", url, description: AURA_DESCRIPTION, applicationCategory: "MultimediaApplication", softwareVersion: "0.18.3", softwareRequirements: "Blender 4.2 minimum; marketplace lists Blender 4.2-5.2 with Cycles or Eevee. Check the supplied version and platform requirements before purchase.", creator: { "@id": ORGANIZATION_ID }, publisher: { "@id": ORGANIZATION_ID }, image: getAbsoluteUrl(`${AURA_IMAGE_ROOT}product-aura.webp`), sameAs: AURA_STORES.map((store) => store.url), license: "https://www.gnu.org/licenses/gpl-3.0.html", mainEntityOfPage: { "@id": `${url}#webpage` }, featureList: ["Live Flow and Clear reactions", "Two decoration sources with independent size and rotation", "Ten bundled decoration assets", "Dense Fill and Maximum Fill presets", "Follow Mesh and Solid Envelope hero shapes", "Saved presets and repeatable layout seeds", "Automatic static decoration geometry updates", "No addon count cap when Count Protection is off"] },
+    { "@type": "SoftwareApplication", "@id": `${url}#software`, name: "Product Aura", url, description: AURA_DESCRIPTION, applicationCategory: "MultimediaApplication", softwareVersion: "0.18.3", softwareRequirements: "Blender 4.2 minimum; marketplace lists Blender 4.2-5.2 with Cycles or Eevee. Check the supplied version and platform requirements before purchase.", creator: { "@id": ORGANIZATION_ID }, publisher: { "@id": ORGANIZATION_ID }, image: getAbsoluteUrl(`${AURA_IMAGE_ROOT}product-aura.webp`), sameAs: AURA_STORES.map((store) => store.url), license: "https://www.gnu.org/licenses/gpl-3.0.html", mainEntityOfPage: { "@id": `${url}#webpage` }, ...(availability["product-aura"] && availability.environment === "live" ? { offers: { "@type": "Offer", price: AURA_EDITION.price, priceCurrency: AURA_EDITION.currency, availability: "https://schema.org/InStock", url: `${url}#buy`, seller: { "@id": ORGANIZATION_ID } } } : {}), featureList: ["Live Flow and Clear reactions", "Two decoration sources with independent size and rotation", "Ten bundled decoration assets", "Dense Fill and Maximum Fill presets", "Follow Mesh and Solid Envelope hero shapes", "Saved presets and repeatable layout seeds", "Automatic static decoration geometry updates", "No addon count cap when Count Protection is off"] },
     { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: AURA_FAQS.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
     getBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: "Product Aura", path: AURA_PATH }]),
   ] }
@@ -90,9 +92,8 @@ export default function ProductAuraPage() {
       <section className="aura-buy" id="buy"><div className="store-container">
         <p className="store-kicker">Product Aura by Bevel Graphics</p>
         <h2>Make room for your next idea.</h2>
-        <AuraCheckout available={checkoutAvailability()["product-aura"]} />
-        <p>Get the Blender addon and all ten decoration assets. Choose your store for current pricing, checkout and delivery.</p>
-        <div className="aura-actions">{AURA_STORES.map((store, index) => <a key={store.name} href={store.url} target="_blank" rel="noopener noreferrer" className={`aura-button ${index ? "aura-secondary" : ""}`}>Buy on {store.name}<ArrowUpRight size={18} /></a>)}</div>
+        <p>Get the Blender addon and all ten decoration assets. Pay with PayPal for a direct download, or buy through Superhive.</p>
+        <ProductCheckout edition="product-aura" available={availability["product-aura"]} environment={availability.environment} extraStores={AURA_STORES.filter((store) => store.name !== "Superhive")} />
         <p className="aura-store-note">Product Aura 0.18.3 requires Blender 4.2 or newer. Check the supplied version and platform requirements on your chosen store before purchasing.</p>
         <Link className="aura-link" href="/shop">Explore all Bevel Graphics addons <ArrowRight size={16} /></Link>
       </div></section>

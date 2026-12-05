@@ -50,7 +50,7 @@ export const BLENDER_TO_OBS_ARTICLE: BlogArticle = {
     ] },
     { type: "faq", faqs: OBS_FAQS },
     { type: "heading", content: "Get Blender to OBS" },
-    { type: "paragraph", content: "Blender to OBS is developed by Bevel Graphics. Check the current Superhive package and platform notes before purchasing. The product page below collects the feature overview, while the setup documentation covers installation. For help, contact bevel.graphics1@gmail.com." },
-    { type: "links", links: [{ label: "Blender to OBS product page", url: OBS_PATH }, { label: "Buy Blender to OBS on Superhive", url: OBS_STORE }, { label: "Blender to OBS setup documentation", url: OBS_DOCS }, { label: "Reel Director for camera animation and scene breakdowns", url: "/shop/reel-director" }] },
+    { type: "paragraph", content: "Blender to OBS is developed by Bevel Graphics. Check the platform notes before purchasing. Buy it with PayPal on the product page for a direct download, or through Superhive. The product page collects the feature overview, while the setup documentation covers installation. For help, contact bevel.graphics1@gmail.com." },
+    { type: "links", links: [{ label: "Blender to OBS product page", url: OBS_PATH }, { label: "Buy Blender to OBS on Superhive", url: OBS_STORE }, { label: "Blender to OBS setup documentation", url: OBS_DOCS }, { label: "How to stream Blender live on Twitch and YouTube with OBS", url: "/blog/stream-blender-live-on-twitch-and-youtube-with-obs" }, { label: "Reel Director for camera animation and scene breakdowns", url: "/shop/reel-director" }] },
   ],
 }

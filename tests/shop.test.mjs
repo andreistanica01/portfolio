@@ -56,6 +56,24 @@ test("Product Aura has isolated delivery and a signed ten-dollar purchase", () =
   assert.equal(security.matchesOrder(order, { ...session, amount: "1.00" }), false)
 })
 
+test("Blender to OBS and Lineplate have their own prices, delivery keys and signed sessions", () => {
+  const catalog = load("lib/shop/catalog.ts")
+  for (const [id, price, key] of [["blender-to-obs", "2.00", "BLENDER_TO_OBS_BLOB_KEY"], ["lineplate", "9.99", "LINEPLATE_BLOB_KEY"]]) {
+    const product = catalog.getEdition(id)
+    assert.equal(product.price, price)
+    assert.equal(product.blobKeyEnv, key)
+    assert.ok(catalog.EDITION_IDS.includes(id))
+    assert.match(catalog.PRODUCT_LINKS[id].superhive, /^https:\/\/superhivemarket\.com\/products\//)
+    const session = { ...baseSession, edition: id, amount: price }
+    assert.equal(security.readSession(security.signSession(session, secret), secret).edition, id)
+    const order = { id: orderId, purchase_units: [{ custom_id: `reel-director:${id}`, amount: { value: price, currency_code: "USD" } }] }
+    assert.equal(security.matchesOrder(order, session), true)
+    assert.equal(security.matchesOrder(order, { ...session, edition: "lineplate" === id ? "blender-to-obs" : "lineplate" }), false)
+  }
+  // Every product exposes a product page and a Superhive listing.
+  for (const id of catalog.EDITION_IDS) assert.ok(catalog.PRODUCT_LINKS[id]?.path && catalog.PRODUCT_LINKS[id]?.superhive)
+})
+
 function configure() {
   delete process.env.SHOP_DOWNLOAD_PROVIDER
   Object.assign(process.env, {
@@ -127,6 +145,8 @@ test("new orders require same origin, a known edition and accepted terms", async
   assert.equal((await createOrder(request("/api/shop/paypal", { edition: "pro", acceptedTerms: false }))).status, 400)
   assert.equal((await createOrder(request("/api/shop/paypal", { edition: "pro", acceptedTerms: true, price: "0.01" }))).status, 400)
   assert.equal((await createOrder(request("/api/shop/paypal", { edition: "invented", acceptedTerms: true }))).status, 400)
+  // New products are accepted by validation; without a configured download they stay unavailable (503), never 400.
+  for (const edition of ["blender-to-obs", "lineplate"]) assert.equal((await createOrder(request("/api/shop/paypal", { edition, acceptedTerms: true }))).status, 503)
 })
 
 test("missing credentials or delivery configuration cannot accept payments", async () => {

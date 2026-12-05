@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto"
 import { NextRequest, NextResponse } from "next/server"
 import { z } from "zod"
-import { getEdition, REEL_DIRECTOR_PATH } from "@/lib/shop/catalog"
+import { EDITION_IDS, getEdition, REEL_DIRECTOR_PATH } from "@/lib/shop/catalog"
 import { isPayPalApprovalUrl, signSession, type PayPalOrder } from "@/lib/shop/security"
 import { CHECKOUT_COOKIE, checkoutAvailability, cookieOptions, releaseAvailable, noStoreHeaders, paypalEnvironment, paypalRequest, shopOrigin, shopSecret } from "@/lib/shop/paypal"
 
 export const runtime = "nodejs"
-const inputSchema = z.object({ edition: z.enum(["standard", "pro", "product-aura"]), acceptedTerms: z.literal(true) }).strict()
+const inputSchema = z.object({ edition: z.enum(EDITION_IDS), acceptedTerms: z.literal(true) }).strict()
 
 export async function POST(request: NextRequest) {
   if (request.headers.get("origin") !== shopOrigin()) {
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
         intent: "CAPTURE",
         purchase_units: [{
           custom_id: `reel-director:${edition.id}`,
-          description: `${edition.name} - Blender addon, digital download`,
+          description: `${edition.name} - Blender addon by Bevel Graphics, digital download`,
           amount: {
             currency_code: edition.currency,
             value: edition.price,

@@ -5,6 +5,9 @@
 import type { Locale } from "@/lib/i18n"
 import { PRODUCT_AURA_ARTICLE } from "@/lib/product-aura-article"
 import { BLENDER_TO_OBS_ARTICLE } from "@/lib/blender-to-obs-article"
+import { LINEPLATE_ARTICLE } from "@/lib/lineplate-article"
+import { BLENDER_LIVESTREAM_ARTICLE } from "@/lib/blender-livestream-article"
+import { NEON_GARAGE_ARTICLE } from "@/lib/neon-garage-article"
 
 export interface BlogArticle {
   slug: string
@@ -26,7 +29,7 @@ export interface BlogArticle {
   readTime: number
   publishedAt: string
   updatedAt?: string
-  relatedProduct?: "standard" | "pro" | "product-aura" | "blender-to-obs"
+  relatedProduct?: "standard" | "pro" | "product-aura" | "blender-to-obs" | "lineplate"
   featured: boolean
   image: string
   imageAlt?: string
@@ -50,6 +53,9 @@ export interface BlogSection {
 }
 
 export const BLOG_ARTICLES: BlogArticle[] = [
+  LINEPLATE_ARTICLE,
+  BLENDER_LIVESTREAM_ARTICLE,
+  NEON_GARAGE_ARTICLE,
   BLENDER_TO_OBS_ARTICLE,
   PRODUCT_AURA_ARTICLE,
 {

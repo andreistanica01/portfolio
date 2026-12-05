@@ -50,8 +50,31 @@ export const AURA_EDITION = {
   downloadEnv: "PRODUCT_AURA_DOWNLOAD_URL", blobKeyEnv: "PRODUCT_AURA_BLOB_KEY",
   filename: "product-aura-0.18.3.zip",
 } as const
-export const SHOP_PRODUCTS = [...REEL_EDITIONS, AURA_EDITION] as const
+export const OBS_EDITION = {
+  id: "blender-to-obs", name: "Blender to OBS", label: "Blender to OBS",
+  price: "2.00", currency: "USD", description: "Clean viewport capture from Blender to OBS Studio.",
+  downloadEnv: "BLENDER_TO_OBS_DOWNLOAD_URL", blobKeyEnv: "BLENDER_TO_OBS_BLOB_KEY",
+  filename: "blender-to-obs.zip",
+} as const
+export const LINEPLATE_EDITION = {
+  id: "lineplate", name: "Lineplate", label: "Lineplate",
+  price: "9.99", currency: "USD", description: "Technical line illustrations from Blender models.",
+  downloadEnv: "LINEPLATE_DOWNLOAD_URL", blobKeyEnv: "LINEPLATE_BLOB_KEY",
+  filename: "lineplate-0.3.2.zip",
+} as const
+export const SHOP_PRODUCTS = [...REEL_EDITIONS, AURA_EDITION, OBS_EDITION, LINEPLATE_EDITION] as const
 export type EditionId = (typeof SHOP_PRODUCTS)[number]["id"]
+// Shared by request validation and signed sessions so a new product cannot be missed in one place.
+export const EDITION_IDS = SHOP_PRODUCTS.map((edition) => edition.id) as [EditionId, ...EditionId[]]
+
+// Where each product lives on this site and on Superhive, plus customer install notes after payment.
+export const PRODUCT_LINKS: Record<EditionId, { path: string; superhive: string; install: string }> = {
+  standard: { path: REEL_DIRECTOR_PATH, superhive: SUPERHIVE_URL, install: "Open Blender Preferences > Add-ons and choose Install from Disk. Select the ZIP, then enable Reel Director. Use Blender 4.2-5.2." },
+  pro: { path: REEL_DIRECTOR_PATH, superhive: SUPERHIVE_URL, install: "Open Blender Preferences > Add-ons and choose Install from Disk. Select the ZIP, then enable Reel Director Pro. Use Blender 4.2-5.2; Wool Dynamics requires Blender 5.2." },
+  "product-aura": { path: "/shop/product-aura", superhive: "https://superhivemarket.com/products/product-aura--reactive-product-scatter-for-blender", install: "Open Blender Preferences > Extensions and choose Install from Disk. Select the ZIP, enable Product Aura, then open N > Product Aura in the 3D View. Requires Blender 4.2 or newer." },
+  "blender-to-obs": { path: "/shop/blender-to-obs", superhive: "https://superhivemarket.com/products/blender-to-obs", install: "On Windows, open Blender Preferences > Add-ons and choose Install from Disk, then enable Blender to OBS. Select Vulkan if needed, restart Blender, and close OBS normally once before first-time setup." },
+  lineplate: { path: "/shop/lineplate", superhive: "https://superhivemarket.com/products/lineplate--technical-illustrations", install: "Open Blender Preferences > Get Extensions, use the upper-right menu and choose Install from Disk. Select the ZIP, then open N > Lineplate in the 3D Viewport. Requires Blender 5.1 or newer with Cycles and Freestyle." },
+}
 export function getEdition(id: string) {
   return SHOP_PRODUCTS.find((edition) => edition.id === id)
 }
@@ -87,7 +110,7 @@ export const REEL_FAQS = [
   },
   {
     question: "How do payment and delivery work?",
-    answer: "When direct checkout is available, purchases use PayPal's hosted checkout. You approve payment on PayPal, then return here for a verified download of your chosen edition. Card availability depends on PayPal. When direct checkout is unavailable, use the linked Superhive listing. Keep your payment receipt for support or download recovery.",
+    answer: "Choose PayPal or Superhive. PayPal uses its hosted checkout: you approve payment on PayPal, then return here for a verified download of your chosen edition. Card availability depends on PayPal. Superhive handles its own checkout, account library and delivery. Keep your payment receipt for support or download recovery.",
   },
   {
     question: "Can I use the addon for client projects?",

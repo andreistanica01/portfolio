@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { SITE_CONFIG } from "@/lib/content"
 import { REEL_DESCRIPTION, REEL_EDITIONS, REEL_FAQS, SUPERHIVE_URL, formatPrice, getEdition, type EditionId } from "@/lib/shop/catalog"
 
-type Availability = { standard: boolean; pro: boolean; "product-aura"?: boolean; environment: "sandbox" | "live" }
+type Availability = Record<EditionId, boolean> & { environment: "sandbox" | "live" }
 const imagePath = "/images/reel-director/"
 const looks = [
   { name: "Wireframe", image: "hero-wire.webp", color: "#447dcc", alt: "Blue clay and gold wireframe architectural render created with Reel Director" },
@@ -149,16 +149,17 @@ export function ReelDirectorPage({ availability }: { availability: Availability 
 
       <section id="pricing" className="rd-pricing-section">
         <div className="rd-container">
-          <div className="rd-pricing-heading"><p className="rd-eyebrow">03 / MAKE IT PART OF YOUR WORKFLOW</p><h2>Choose your Reel Director.</h2><p>Buy directly from the artist who built it.</p></div>
+          <div className="rd-pricing-heading"><p className="rd-eyebrow">03 / MAKE IT PART OF YOUR WORKFLOW</p><h2>Choose your Reel Director.</h2><p>Buy directly with PayPal, or through Superhive.</p></div>
           <div className="rd-pricing-grid">{REEL_EDITIONS.map((item) => <article key={item.id} id={item.id} className={`rd-price-card ${item.id === "pro" ? "rd-price-pro" : ""}`}>
             <div className="rd-price-top"><span>{item.id === "pro" ? "THE COMPLETE CREATIVE TOOLKIT" : "THE EVERYDAY CONTENT TOOLKIT"}</span>{item.id === "pro" && <Sparkles size={21} />}</div>
             <h3>{item.name}</h3><p className="rd-price-description">{item.description}</p>
             <div className="rd-price"><strong>{formatPrice(item.price)}</strong><div><span>USD / one-time</span></div></div>
             <button className={`rd-button rd-buy ${item.id === "standard" ? "rd-button-outline" : ""}`} onClick={() => openCheckout(item.id)}>Buy {item.name} <ArrowUpRight size={19} /></button>
+            <a href={SUPERHIVE_URL} target="_blank" rel="noopener noreferrer" className="rd-text-link rd-price-alt">or buy on Superhive <ArrowUpRight size={14} /></a>
             <ul>{item.features.map((text) => <li key={text}><Check size={17} /><span>{text}</span></li>)}</ul>
             <p className="rd-support-note">12 months of support and product updates</p>
           </article>)}</div>
-          <div className="rd-checkout-trust"><span><LockKeyhole size={16} /> Checkout with PayPal</span><span><Download size={16} /> Digital download</span><span><ShieldCheck size={16} /> No subscription</span></div>
+          <div className="rd-checkout-trust"><span><LockKeyhole size={16} /> PayPal or Superhive</span><span><Download size={16} /> Digital download</span><span><ShieldCheck size={16} /> No subscription</span></div>
           <p className="rd-pricing-note">{!availability.standard && !availability.pro && "Direct checkout is temporarily unavailable. Both editions are available on Superhive. "}Prices in USD. Any currency conversion is shown by PayPal. <a href={SUPERHIVE_URL} target="_blank" rel="noopener noreferrer">View the Superhive listing <ArrowUpRight size={13} /></a></p>
           <details className="rd-compare"><summary>Compare every feature <ChevronDown size={19} /></summary><div className="rd-table-scroll"><table><caption className="sr-only">Reel Director Standard and Pro feature comparison</caption><thead><tr><th scope="col">The toolkit</th><th scope="col">Standard</th><th scope="col">Pro</th></tr></thead><tbody>{comparison.map(([name, standard, pro]) => <tr key={name}><th scope="row">{name}</th>{[standard, pro].map((value, index) => <td key={index}>{typeof value === "boolean" ? value ? <><Check size={17} /><span className="sr-only">Included</span></> : <><X size={15} /><span className="sr-only">Not included</span></> : value}</td>)}</tr>)}</tbody></table></div></details>
         </div>
