@@ -3,7 +3,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
-import { AURA_EDITION, LINEPLATE_EDITION, OBS_EDITION, REEL_DIRECTOR_PATH, REEL_EDITIONS, formatPrice } from "@/lib/shop/catalog"
+import { AURA_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION, OBS_EDITION, REEL_DIRECTOR_PATH, REEL_EDITIONS, formatPrice } from "@/lib/shop/catalog"
+import { NEON_IMAGE, NEON_PATH } from "@/lib/shop/neon-garage"
 import { AURA_PATH, AURA_IMAGE_ROOT } from "@/lib/shop/product-aura"
 import { LINEPLATE_PATH, LINEPLATE_IMAGE } from "@/lib/shop/lineplate"
 import { getAbsoluteUrl, getBreadcrumbJsonLd, serializeJsonLd } from "@/lib/seo"
@@ -24,6 +25,7 @@ export default function ShopPage() {
     { name: "Blender to OBS", path: "/shop/blender-to-obs", image: "/images/blender-to-obs/cover.webp", tag: "Clean viewport capture", text: "Keep your working tools while controlling the audience view. Capture your viewport and separate Blender editors in OBS.", detail: `${formatPrice(OBS_EDITION.price)} / PayPal or Superhive` },
     { name: "Product Aura", path: AURA_PATH, image: `${AURA_IMAGE_ROOT}product-aura.webp`, tag: "Reactive scattering", text: "Build a world around your hero. Live decoration layouts, two asset slots, and ten included ingredients.", detail: `${formatPrice(AURA_EDITION.price)} / PayPal, Superhive or Gumroad` },
     { name: "Reel Director", path: REEL_DIRECTOR_PATH, image: "/images/secondary/reel-director-thumbnail.webp", tag: "Animation & scene breakdowns", text: "Turn finished Blender scenes into new content with camera moves, clay renders and creative surface tools.", detail: `Standard ${formatPrice(REEL_EDITIONS[0].price)} / Pro ${formatPrice(REEL_EDITIONS[1].price)} / PayPal or Superhive` },
+    { name: "Neon Garage", path: NEON_PATH, image: NEON_IMAGE, tag: "Automotive render environment", text: "A pre-lit garage with neon strips, editable materials and six camera angles. Drop in your car and render with Cycles.", detail: `${formatPrice(NEON_GARAGE_EDITION.price)} / PayPal or Superhive` },
   ]
   return <div className="store-page">
     <ShopNavigation />

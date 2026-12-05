@@ -56,9 +56,9 @@ test("Product Aura has isolated delivery and a signed ten-dollar purchase", () =
   assert.equal(security.matchesOrder(order, { ...session, amount: "1.00" }), false)
 })
 
-test("Blender to OBS and Lineplate have their own prices, delivery keys and signed sessions", () => {
+test("Blender to OBS, Lineplate and Neon Garage have their own prices, delivery keys and signed sessions", () => {
   const catalog = load("lib/shop/catalog.ts")
-  for (const [id, price, key] of [["blender-to-obs", "2.00", "BLENDER_TO_OBS_BLOB_KEY"], ["lineplate", "9.99", "LINEPLATE_BLOB_KEY"]]) {
+  for (const [id, price, key] of [["blender-to-obs", "2.00", "BLENDER_TO_OBS_BLOB_KEY"], ["lineplate", "9.99", "LINEPLATE_BLOB_KEY"], ["neon-garage", "2.99", "NEON_GARAGE_BLOB_KEY"]]) {
     const product = catalog.getEdition(id)
     assert.equal(product.price, price)
     assert.equal(product.blobKeyEnv, key)
@@ -146,7 +146,7 @@ test("new orders require same origin, a known edition and accepted terms", async
   assert.equal((await createOrder(request("/api/shop/paypal", { edition: "pro", acceptedTerms: true, price: "0.01" }))).status, 400)
   assert.equal((await createOrder(request("/api/shop/paypal", { edition: "invented", acceptedTerms: true }))).status, 400)
   // New products are accepted by validation; without a configured download they stay unavailable (503), never 400.
-  for (const edition of ["blender-to-obs", "lineplate"]) assert.equal((await createOrder(request("/api/shop/paypal", { edition, acceptedTerms: true }))).status, 503)
+  for (const edition of ["blender-to-obs", "lineplate", "neon-garage"]) assert.equal((await createOrder(request("/api/shop/paypal", { edition, acceptedTerms: true }))).status, 503)
 })
 
 test("missing credentials or delivery configuration cannot accept payments", async () => {

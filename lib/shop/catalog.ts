@@ -62,7 +62,13 @@ export const LINEPLATE_EDITION = {
   downloadEnv: "LINEPLATE_DOWNLOAD_URL", blobKeyEnv: "LINEPLATE_BLOB_KEY",
   filename: "lineplate-0.3.2.zip",
 } as const
-export const SHOP_PRODUCTS = [...REEL_EDITIONS, AURA_EDITION, OBS_EDITION, LINEPLATE_EDITION] as const
+export const NEON_GARAGE_EDITION = {
+  id: "neon-garage", name: "Neon Garage", label: "Neon Garage",
+  price: "2.99", currency: "USD", description: "Pre-lit automotive render environment for Blender.",
+  downloadEnv: "NEON_GARAGE_DOWNLOAD_URL", blobKeyEnv: "NEON_GARAGE_BLOB_KEY",
+  filename: "neon-garage.zip",
+} as const
+export const SHOP_PRODUCTS = [...REEL_EDITIONS, AURA_EDITION, OBS_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION] as const
 export type EditionId = (typeof SHOP_PRODUCTS)[number]["id"]
 // Shared by request validation and signed sessions so a new product cannot be missed in one place.
 export const EDITION_IDS = SHOP_PRODUCTS.map((edition) => edition.id) as [EditionId, ...EditionId[]]
@@ -74,6 +80,7 @@ export const PRODUCT_LINKS: Record<EditionId, { path: string; superhive: string;
   "product-aura": { path: "/shop/product-aura", superhive: "https://superhivemarket.com/products/product-aura--reactive-product-scatter-for-blender", install: "Open Blender Preferences > Extensions and choose Install from Disk. Select the ZIP, enable Product Aura, then open N > Product Aura in the 3D View. Requires Blender 4.2 or newer." },
   "blender-to-obs": { path: "/shop/blender-to-obs", superhive: "https://superhivemarket.com/products/blender-to-obs", install: "On Windows, open Blender Preferences > Add-ons and choose Install from Disk, then enable Blender to OBS. Select Vulkan if needed, restart Blender, and close OBS normally once before first-time setup." },
   lineplate: { path: "/shop/lineplate", superhive: "https://superhivemarket.com/products/lineplate--technical-illustrations", install: "Open Blender Preferences > Get Extensions, use the upper-right menu and choose Install from Disk. Select the ZIP, then open N > Lineplate in the 3D Viewport. Requires Blender 5.1 or newer with Cycles and Freestyle." },
+  "neon-garage": { path: "/shop/neon-garage", superhive: "https://superhivemarket.com/products/neon-garage", install: "Unzip the download and open the Neon Garage .blend file in Blender 4.0 or newer. Append or import your car, pick one of the six cameras and render with Cycles." },
 }
 export function getEdition(id: string) {
   return SHOP_PRODUCTS.find((edition) => edition.id === id)

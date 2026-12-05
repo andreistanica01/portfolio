@@ -5,9 +5,11 @@ import { PROJECTS } from "@/lib/projects"
 import { REEL_CONTENT_UPDATED_AT, REEL_DIRECTOR_PATH } from "@/lib/shop/catalog"
 import { AURA_PATH, AURA_UPDATED_AT, AURA_IMAGE_ROOT } from "@/lib/shop/product-aura"
 import { LINEPLATE_IMAGE, LINEPLATE_PATH, LINEPLATE_UPDATED_AT } from "@/lib/shop/lineplate"
+import { NEON_IMAGE, NEON_PATH, NEON_UPDATED_AT } from "@/lib/shop/neon-garage"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${SITE_CONFIG.siteUrl}${NEON_PATH}`, lastModified: new Date(NEON_UPDATED_AT), images: [`${SITE_CONFIG.siteUrl}${NEON_IMAGE}`], changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_CONFIG.siteUrl}${LINEPLATE_PATH}`, lastModified: new Date(LINEPLATE_UPDATED_AT), images: [`${SITE_CONFIG.siteUrl}${LINEPLATE_IMAGE}`], changeFrequency: "monthly", priority: 0.95 },
     { url: `${SITE_CONFIG.siteUrl}/shop/blender-to-obs`, lastModified: new Date("2026-12-02"), images: [`${SITE_CONFIG.siteUrl}/images/blender-to-obs/cover.webp`], changeFrequency: "monthly", priority: 0.95 },
     {
