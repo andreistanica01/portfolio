@@ -2,7 +2,8 @@ export const OCEAN_PATH = "/shop/ocean-drive"
 export const OCEAN_STORE = "https://superhivemarket.com/products/-ocean-drive--miami-style-street-scene"
 export const OCEAN_UPDATED_AT = "2026-12-09"
 export const OCEAN_IMAGE_ROOT = "/images/ocean-drive/"
-export const OCEAN_IMAGE = `${OCEAN_IMAGE_ROOT}cover.webp`
+// Store thumbnail, the same image as the Superhive listing.
+export const OCEAN_IMAGE = `${OCEAN_IMAGE_ROOT}thumbnail.webp`
 export const OCEAN_DESCRIPTION = "Ocean Drive is a Miami Vice City street scene for Blender by Bevel Graphics: hand-modeled Art Deco buildings, custom neon and exterior lighting, sunset and night setups, ready to render in Cycles."
 
 // The same street under four lights (Cycles, 1920 × 1080).

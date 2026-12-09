@@ -10,7 +10,7 @@ export const REEL_EDITIONS = [
     id: "standard",
     name: "Reel Director",
     label: "Standard",
-    price: "16.00",
+    price: "16.99",
     currency: "USD",
     description: "Your everyday toolkit for turning finished scenes into fresh content.",
     downloadEnv: "REEL_DIRECTOR_DOWNLOAD_URL",
@@ -28,7 +28,7 @@ export const REEL_EDITIONS = [
     id: "pro",
     name: "Reel Director Pro",
     label: "Pro",
-    price: "22.00",
+    price: "22.99",
     currency: "USD",
     description: "The full toolkit, with more control over every shot and surface.",
     downloadEnv: "REEL_DIRECTOR_PRO_DOWNLOAD_URL",
@@ -46,7 +46,7 @@ export const REEL_EDITIONS = [
 
 export const AURA_EDITION = {
   id: "product-aura", name: "Product Aura", label: "Product Aura",
-  price: "10.00", currency: "USD", description: "Reactive scattering and ten included assets for Blender.",
+  price: "8.99", currency: "USD", description: "Reactive scattering and ten included assets for Blender.",
   downloadEnv: "PRODUCT_AURA_DOWNLOAD_URL", blobKeyEnv: "PRODUCT_AURA_BLOB_KEY",
   filename: "product-aura-0.18.3.zip",
 } as const

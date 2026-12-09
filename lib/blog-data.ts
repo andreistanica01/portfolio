@@ -144,7 +144,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     {
       type: "quote",
       content:
-        "Reel Director is available directly from Bevel Graphics: Standard costs $16 USD and Pro costs $22 USD, each as a one-time purchase. The addon is also available on Superhive; marketplace pricing may differ.",
+        "Reel Director is available directly from Bevel Graphics: Standard costs $16.99 USD and Pro costs $22.99 USD, each as a one-time purchase. The addon is also available on Superhive; marketplace pricing may differ.",
     },
     {
       type: "links",
@@ -377,7 +377,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         {
           question: "How much does Reel Director Pro cost?",
           answer:
-            "Reel Director Pro costs $22 USD as a one-time purchase from the Bevel Graphics shop. Standard costs $16 USD. The addon is also available on Superhive, where marketplace pricing may differ.",
+            "Reel Director Pro costs $22.99 USD as a one-time purchase from the Bevel Graphics shop. Standard costs $16.99 USD. The addon is also available on Superhive, where marketplace pricing may differ.",
         },
         {
           question: "Is Reel Director Pro useful for archviz artists?",
@@ -426,7 +426,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     {
       type: "quote",
       content:
-        "Reel Director este disponibil direct de la Bevel Graphics: Standard costa 16 USD, iar Pro costa 22 USD, fiecare cu plata unica. Addonul este disponibil si pe Superhive, unde preturile pot fi diferite.",
+        "Reel Director este disponibil direct de la Bevel Graphics: Standard costa 16,99 USD, iar Pro costa 22,99 USD, fiecare cu plata unica. Addonul este disponibil si pe Superhive, unde preturile pot fi diferite.",
     },
     {
       type: "links",
@@ -659,7 +659,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         {
           question: "Cat costa Reel Director Pro?",
           answer:
-            "Reel Director Pro costa 22 USD cu plata unica in magazinul Bevel Graphics. Standard costa 16 USD. Addonul este disponibil si pe Superhive, unde preturile pot fi diferite.",
+            "Reel Director Pro costa 22,99 USD cu plata unica in magazinul Bevel Graphics. Standard costa 16,99 USD. Addonul este disponibil si pe Superhive, unde preturile pot fi diferite.",
         },
         {
           question: "Reel Director Pro este util pentru artistii archviz?",

@@ -26,10 +26,10 @@ export function AuraCheckout({ available }: { available: boolean }) {
     }
   }
   return <div>
-    <p><strong>$10 USD</strong> / Product Aura 0.18.3 and all ten decoration assets.</p>
+    <p><strong>$8.99 USD</strong> / Product Aura 0.18.3 and all ten decoration assets.</p>
     {available ? <>
       <p><label><input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} disabled={busy} /> I agree to the <Link href="/shop/terms">purchase terms</Link> and request immediate digital delivery.</label></p>
-      <button className="aura-button" disabled={!accepted || busy} onClick={checkout}>{busy ? "Opening PayPal..." : "Pay with PayPal - $10 USD"}</button>
+      <button className="aura-button" disabled={!accepted || busy} onClick={checkout}>{busy ? "Opening PayPal..." : "Pay with PayPal - $8.99 USD"}</button>
     </> : <p>Direct PayPal checkout is temporarily unavailable. Purchase on Gumroad below.</p>}
     {error && <p role="alert">{error}</p>}
   </div>
