@@ -58,7 +58,7 @@ export const OBS_EDITION = {
 } as const
 export const LINEPLATE_EDITION = {
   id: "lineplate", name: "Lineplate", label: "Lineplate",
-  price: "9.99", currency: "USD", description: "Technical line illustrations from Blender models.",
+  price: "8.99", currency: "USD", description: "Technical line illustrations from Blender models.",
   downloadEnv: "LINEPLATE_DOWNLOAD_URL", blobKeyEnv: "LINEPLATE_BLOB_KEY",
   filename: "lineplate-0.3.2.zip",
 } as const

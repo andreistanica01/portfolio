@@ -24,7 +24,7 @@ export const LINEPLATE_ARTICLE: BlogArticle = {
       "Views: Auto isometric framing, or any scene camera. All scene cameras can be exported in one batch with a JSON manifest.",
       "Sizing: scene resolution, custom pixels, or print size in millimeters with a DPI value.",
       "Non-destructive: renders a temporary copy, so objects, modifiers, materials and cameras stay unchanged.",
-      "Price: $9.99 one-time, with PayPal on bevelgraphics.com or through Superhive. GNU GPL licensed.",
+      "Price: $8.99 one-time, with PayPal on bevelgraphics.com or through Superhive. GNU GPL licensed.",
     ] },
     { type: "image", src: img("automatic-linework"), alt: "Lineplate tracing outlines, creases and bevels from a 3D model into technical line art", caption: "Outlines, creases and bevel lines come from the mesh, not from materials or lighting." },
     { type: "heading", content: "Why manuals use line art instead of renders" },
@@ -66,7 +66,7 @@ export const LINEPLATE_ARTICLE: BlogArticle = {
     ] },
     { type: "faq", faqs: [...LINEPLATE_FAQS, { question: "Is Lineplate a replacement for Freestyle or Grease Pencil Line Art?", answer: "No. Lineplate uses Freestyle and Cycles underneath. It automates the technical illustration setup: white surfaces, bevel handling, batch camera export, print sizing and a non-destructive temporary copy. If you need editable strokes inside Blender, Grease Pencil Line Art is the better fit; if you need consistent PNG illustrations for documents, Lineplate saves the setup." }] },
     { type: "heading", content: "Get Lineplate" },
-    { type: "paragraph", content: "Lineplate costs $9.99 as a one-time purchase. Pay with PayPal on the product page for a direct download, or buy it through Superhive. Each purchase includes the extension ZIP and the HTML user guide. For questions before buying, email bevel.graphics1@gmail.com." },
+    { type: "paragraph", content: "Lineplate costs $8.99 as a one-time purchase. Pay with PayPal on the product page for a direct download, or buy it through Superhive. Each purchase includes the extension ZIP and the HTML user guide. For questions before buying, email bevel.graphics1@gmail.com." },
     { type: "links", links: [
       { label: "Lineplate product page (PayPal checkout)", url: LINEPLATE_PATH },
       { label: "Lineplate on Superhive", url: LINEPLATE_STORE },

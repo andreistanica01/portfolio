@@ -14,7 +14,7 @@ import "./lineplate.css"
 export const dynamic = "force-dynamic"
 
 const title = "Lineplate: 3D to Line Art Addon for Blender"
-const description = "Turn Blender models into clean technical line art for manuals and product docs: automatic bevel lines, batch camera export, transparent PNGs. $9.99."
+const description = "Turn Blender models into clean technical line art for manuals and product docs: automatic bevel lines, batch camera export, transparent PNGs. $8.99."
 export const metadata: Metadata = {
   title: { absolute: `${title} | Bevel Graphics` }, description,
   keywords: ["Lineplate", "Blender line art addon", "Blender technical illustration", "3D to line art", "assembly manual illustrations", "Blender Freestyle outline render", "transparent PNG line art", "Bevel Graphics"],

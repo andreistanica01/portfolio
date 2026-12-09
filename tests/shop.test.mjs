@@ -58,7 +58,7 @@ test("Product Aura has isolated delivery and a signed ten-dollar purchase", () =
 
 test("Blender to OBS, Lineplate and Neon Garage have their own prices, delivery keys and signed sessions", () => {
   const catalog = load("lib/shop/catalog.ts")
-  for (const [id, price, key] of [["blender-to-obs", "2.00", "BLENDER_TO_OBS_BLOB_KEY"], ["lineplate", "9.99", "LINEPLATE_BLOB_KEY"], ["neon-garage", "2.99", "NEON_GARAGE_BLOB_KEY"]]) {
+  for (const [id, price, key] of [["blender-to-obs", "2.00", "BLENDER_TO_OBS_BLOB_KEY"], ["lineplate", "8.99", "LINEPLATE_BLOB_KEY"], ["neon-garage", "2.99", "NEON_GARAGE_BLOB_KEY"]]) {
     const product = catalog.getEdition(id)
     assert.equal(product.price, price)
     assert.equal(product.blobKeyEnv, key)
