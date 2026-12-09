@@ -17,7 +17,7 @@ export const BLENDER_LIVESTREAM_ARTICLE: BlogArticle = {
     { type: "heading", content: "Key facts" },
     { type: "list", items: [
       "OBS Studio does the streaming and recording. Blender to OBS supplies the Blender capture; it does not stream or record by itself.",
-      "Blender to OBS 0.12.2 targets Windows x64 with Vulkan and the Blender 4.5 and 5.0-5.3 families. OBS 32.1.2 was tested.",
+      "Blender to OBS 0.12.4 targets Windows x64 with Vulkan and the Blender 4.5 and 5.0-5.3 families. OBS 32.1.2 was tested.",
       "Separate editor sources: add an open Shader Editor, Timeline, Outliner or other editor as its own OBS source.",
       "Output-only visibility: choose which overlays, gizmos and interface elements reach OBS without hiding them in your Blender workspace.",
       "Apple Silicon has a separate, slower experimental preview without editor capture or screencast keys.",
@@ -63,7 +63,7 @@ export const BLENDER_LIVESTREAM_ARTICLE: BlogArticle = {
       { question: "Does Blender to OBS stream or record by itself?", answer: "No. OBS handles streaming, recording, resolution, FPS and quality. Blender to OBS sends a cleaner Blender viewport and separate editor sources to OBS on Windows." },
       { question: "Can I show the Shader Editor and the viewport at the same time?", answer: "Yes, on Windows. Add the open Shader Editor as a separate OBS source and arrange it beside the viewport source. Each capture has its own format and framing settings. Keep the editor visible and its Blender window restored." },
       { question: "Will streaming slow down Blender?", answer: "It can. The viewport, OBS and the video encoder share your hardware. A hardware encoder, lighter viewport shading and a short test stream help. Blender to OBS avoids a second rendered viewport, but no specific frame rate is guaranteed." },
-      { question: "Which Blender versions work with Blender to OBS?", answer: "Version 0.12.2 targets Windows x64 with Vulkan and the Blender 4.5 and 5.0-5.3 families, with OBS 32.1.2 tested. The native bridge is experimental; test your exact Blender build, GPU and driver before an important stream." },
+      { question: "Which Blender versions work with Blender to OBS?", answer: "Version 0.12.4 targets Windows x64 with Vulkan and the Blender 4.5 and 5.0-5.3 families, with OBS 32.1.2 tested. The native bridge is experimental; test your exact Blender build, GPU and driver before an important stream." },
       { question: "How much does Blender to OBS cost?", answer: "$2 as a one-time purchase. Pay with PayPal on the Blender to OBS product page for a direct download, or buy it through Superhive." },
     ] },
     { type: "heading", content: "Related guides and tools" },

@@ -68,7 +68,13 @@ export const NEON_GARAGE_EDITION = {
   downloadEnv: "NEON_GARAGE_DOWNLOAD_URL", blobKeyEnv: "NEON_GARAGE_BLOB_KEY",
   filename: "neon-garage.zip",
 } as const
-export const SHOP_PRODUCTS = [...REEL_EDITIONS, AURA_EDITION, OBS_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION] as const
+export const OCEAN_DRIVE_EDITION = {
+  id: "ocean-drive", name: "Ocean Drive", label: "Ocean Drive",
+  price: "12.99", currency: "USD", description: "Miami Vice City street scene for Blender.",
+  downloadEnv: "OCEAN_DRIVE_DOWNLOAD_URL", blobKeyEnv: "OCEAN_DRIVE_BLOB_KEY",
+  filename: "ocean-drive.zip",
+} as const
+export const SHOP_PRODUCTS = [...REEL_EDITIONS, AURA_EDITION, OBS_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION, OCEAN_DRIVE_EDITION] as const
 export type EditionId = (typeof SHOP_PRODUCTS)[number]["id"]
 // Shared by request validation and signed sessions so a new product cannot be missed in one place.
 export const EDITION_IDS = SHOP_PRODUCTS.map((edition) => edition.id) as [EditionId, ...EditionId[]]
@@ -81,6 +87,7 @@ export const PRODUCT_LINKS: Record<EditionId, { path: string; superhive: string;
   "blender-to-obs": { path: "/shop/blender-to-obs", superhive: "https://superhivemarket.com/products/blender-to-obs", install: "On Windows, open Blender Preferences > Add-ons and choose Install from Disk, then enable Blender to OBS. Select Vulkan if needed, restart Blender, and close OBS normally once before first-time setup." },
   lineplate: { path: "/shop/lineplate", superhive: "https://superhivemarket.com/products/lineplate--technical-illustrations", install: "Open Blender Preferences > Get Extensions, use the upper-right menu and choose Install from Disk. Select the ZIP, then open N > Lineplate in the 3D Viewport. Requires Blender 5.1 or newer with Cycles and Freestyle." },
   "neon-garage": { path: "/shop/neon-garage", superhive: "https://superhivemarket.com/products/neon-garage", install: "Unzip the download and open the Neon Garage .blend file in Blender 4.0 or newer. Append or import your car, pick one of the six cameras and render with Cycles." },
+  "ocean-drive": { path: "/shop/ocean-drive", superhive: "https://superhivemarket.com/products/-ocean-drive--miami-style-street-scene", install: "Unzip the download and open the Ocean Drive .blend file in Blender 4.5 or newer. Choose the sunset or night setup and render with Cycles." },
 }
 export function getEdition(id: string) {
   return SHOP_PRODUCTS.find((edition) => edition.id === id)

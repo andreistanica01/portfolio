@@ -1,0 +1,150 @@
+/* Ocean Drive: Miami Beach after dark. Night purple base, hot pink and cyan neon, sunset orange, Art Deco lettering. */
+.ocean{--mx-a:#ff4fae;--mx-b:#45e6ff;--mx-text:#fff3ea;--mx-chip:linear-gradient(160deg,#2a1846e6,#0e0a1ce6);--od-bg:#0e0a1c;--od-panel:#170f2b;--od-line:#30244d;--od-text:#fff3ea;--od-body:#d8cde6;--od-muted:#9f92b8;--od-pink:#ff4fae;--od-cyan:#45e6ff;--od-orange:#ff9a4d;--od-mint:#8ef0d0;background:var(--od-bg);color:var(--od-body)}
+.ocean .store-header{background:var(--od-bg);border-color:var(--od-line)}
+.ocean h1,.ocean h2,.ocean h3{color:var(--od-text);margin:0}
+.ocean h2{font-family:var(--font-od-deco),Georgia,serif;font-weight:400;font-size:clamp(36px,4.6vw,62px);line-height:1.02;letter-spacing:.01em;margin-bottom:22px}
+.ocean h2 em{font-style:normal;color:var(--od-pink);text-shadow:0 0 18px #ff4fae80}
+.od-wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.od-kicker{margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--od-cyan)}
+.od-text{max-width:660px;font-size:17px;line-height:1.75;margin:0}
+.od-text a{color:var(--od-text);text-decoration:underline;text-underline-offset:3px}
+.od-note{margin:16px 0 0;font-size:13px;color:var(--od-muted)}
+.od-head{margin-bottom:40px}
+.od-section{padding-block:120px}
+
+/* Hero: the sunset render with a night-purple wash and Miami stripes along the bottom */
+.od-hero{position:relative;isolation:isolate;overflow:hidden;min-height:640px;height:calc(100svh - 110px);max-height:900px;display:flex;align-items:center;background:var(--od-bg)}
+.od-hero-img{object-fit:cover;object-position:60% center;z-index:-2}
+.od-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0e0a1ff2 0%,#0e0a1fc4 36%,#0e0a1f33 68%,#0e0a1f00 100%),linear-gradient(0deg,#0e0a1c 0%,#0e0a1c00 34%)}
+.od-hero-copy{padding-block:60px 90px}
+.od-hero h1{display:flex;flex-direction:column;align-items:flex-start}
+.od-title{font-family:var(--font-od-deco),Georgia,serif;font-weight:400;font-size:clamp(58px,9.6vw,138px);line-height:.92;text-transform:uppercase;letter-spacing:.02em;color:#fff7f1;text-shadow:0 0 2px #fff,0 0 22px #ff4faecc,0 0 60px #ff4fae66}
+.od-script{font-family:var(--font-od-script),cursive;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1;color:var(--od-cyan);transform:rotate(-5deg);margin:-.08em 0 0 .6em;text-shadow:0 0 1px #fff,0 0 16px #45e6ffb0,0 0 42px #45e6ff66}
+.od-lede{max-width:520px;margin:34px 0 34px;font-size:19px;line-height:1.6;color:#f4e9f6}
+.od-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.od-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:linear-gradient(90deg,var(--od-pink),var(--od-orange));color:#1b0a18;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 34px -10px #ff4faeaa}
+.od-btn:hover{filter:brightness(1.08)}
+.od-btn-ghost{background:transparent;color:var(--od-text);box-shadow:inset 0 0 0 1.5px #ffffff59}
+.od-btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--od-cyan);filter:none}
+.od-btn:focus-visible,.od-faq summary:focus-visible{outline:2px solid var(--od-cyan);outline-offset:3px}
+.od-stripes{position:absolute;left:0;right:0;bottom:0;display:grid;gap:5px;padding-bottom:5px}
+.od-stripes i{display:block;height:5px}
+.od-stripes i:nth-child(1){background:var(--od-orange)}
+.od-stripes i:nth-child(2){background:var(--od-pink)}
+.od-stripes i:nth-child(3){background:var(--od-cyan)}
+
+/* Marquee: hotel-sign facts */
+.od-marquee{border-bottom:1px solid var(--od-line);background:var(--od-panel)}
+.od-marquee .od-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;padding-block:22px;font-family:var(--font-od-deco),Georgia,serif;font-size:19px;color:var(--od-text)}
+.od-marquee span{display:inline-flex;align-items:center;gap:14px}
+.od-marquee span+span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--od-pink);box-shadow:0 0 10px var(--od-pink)}
+
+/* Day to night: CSS-only switcher, radios drive the visible render */
+.od-mood-input{position:absolute;opacity:0;pointer-events:none}
+.od-mood-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.od-tab{cursor:pointer;padding:10px 22px;border-radius:999px;border:1.5px solid var(--od-line);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--od-muted);transition:color .2s,border-color .2s,box-shadow .2s}
+.od-tab:hover{color:var(--od-text);border-color:#ffffff59}
+.od-postcard{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000;border:6px solid #fff3ea;box-shadow:0 0 0 1px var(--od-line),0 40px 80px -40px #ff4fae66}
+.od-mood{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .5s ease}
+.od-mood img{display:block;width:100%;height:100%;object-fit:cover}
+.od-mood figcaption{position:absolute;left:22px;bottom:18px;font-family:var(--font-od-deco),Georgia,serif;font-size:clamp(18px,2.4vw,30px);color:#fff;text-shadow:0 2px 18px #000c}
+.od-mood figcaption span{display:block;font-family:var(--font-od-script),cursive;font-size:.75em;color:var(--od-cyan)}
+#od-mood-sunset:checked~.od-postcard-wrap .od-mood-sunset,#od-mood-dusk:checked~.od-postcard-wrap .od-mood-dusk,#od-mood-night:checked~.od-postcard-wrap .od-mood-night,#od-mood-day:checked~.od-postcard-wrap .od-mood-day{opacity:1}
+#od-mood-sunset:checked~.od-mood-tabs .od-tab-sunset{color:#1b0a18;background:var(--od-orange);border-color:var(--od-orange);box-shadow:0 0 22px -4px var(--od-orange)}
+#od-mood-dusk:checked~.od-mood-tabs .od-tab-dusk{color:#1b0a18;background:var(--od-pink);border-color:var(--od-pink);box-shadow:0 0 22px -4px var(--od-pink)}
+#od-mood-night:checked~.od-mood-tabs .od-tab-night{color:#0c0820;background:var(--od-cyan);border-color:var(--od-cyan);box-shadow:0 0 22px -4px var(--od-cyan)}
+#od-mood-day:checked~.od-mood-tabs .od-tab-day{color:#0c1a16;background:var(--od-mint);border-color:var(--od-mint);box-shadow:0 0 22px -4px var(--od-mint)}
+#od-mood-sunset:focus-visible~.od-mood-tabs .od-tab-sunset,#od-mood-dusk:focus-visible~.od-mood-tabs .od-tab-dusk,#od-mood-night:focus-visible~.od-mood-tabs .od-tab-night,#od-mood-day:focus-visible~.od-mood-tabs .od-tab-day{outline:2px solid var(--od-text);outline-offset:3px}
+
+/* Floating chips around the postcard, and the word-by-word statement */
+.od-chip-a{left:-34px;top:12%}
+.od-chip-b{right:-40px;top:42%}
+.od-chip-c{right:9%;bottom:-28px}
+.od-statement{padding-block:20px 120px}
+.ocean .mx-statement{font-family:var(--font-od-deco),Georgia,serif;font-weight:400;max-width:20ch}
+
+/* Features */
+.od-features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.od-features article{position:relative;padding:30px 24px 26px;background:var(--od-panel);border:1px solid var(--od-line);border-radius:4px}
+.od-features article::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;border-radius:4px 4px 0 0}
+.od-features article:nth-child(1)::before{background:var(--od-orange)}
+.od-features article:nth-child(2)::before{background:var(--od-pink)}
+.od-features article:nth-child(3)::before{background:var(--od-cyan)}
+.od-features article:nth-child(4)::before{background:var(--od-mint)}
+.od-num{font-family:var(--font-od-deco),Georgia,serif;font-size:30px;color:var(--od-muted)}
+.od-features h3{margin:14px 0 10px;font-size:19px}
+.od-features p{margin:0;font-size:15px;line-height:1.7}
+
+/* Hotel row: postcards with a pastel frame */
+.od-hotels{padding-block:120px;background:linear-gradient(180deg,var(--od-bg) 0%,#1a0f30 50%,var(--od-bg) 100%)}
+.od-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.od-card{margin:0;padding:8px 8px 0;background:#fff3ea;border-radius:3px;box-shadow:0 24px 40px -28px #000;transition:transform .25s ease,box-shadow .25s ease}
+.od-card:nth-child(4n+2){transform:rotate(.8deg)}
+.od-card:nth-child(4n+3){transform:rotate(-.7deg)}
+.od-card:hover{transform:translateY(-6px) rotate(0);box-shadow:0 30px 50px -26px #ff4fae99}
+.od-card img{display:block;width:100%;height:auto}
+.od-card figcaption{padding:10px 4px 12px;font-family:var(--font-od-deco),Georgia,serif;font-size:17px;color:#3a1d4d}
+.od-card:nth-child(4n+1) figcaption{color:#c22d7f}
+.od-card:nth-child(4n+2) figcaption{color:#127a92}
+.od-card:nth-child(4n+3) figcaption{color:#c0621c}
+@media(prefers-reduced-motion:reduce){.od-mood,.od-card,.od-tab{transition:none}}
+
+/* Specs */
+.od-specs-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.od-subhead{margin:34px 0 14px!important;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--od-muted)!important}
+.od-uses{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.od-uses li{padding:8px 14px;border-radius:999px;border:1px solid var(--od-line);font-size:14px;color:var(--od-text)}
+.od-specs{margin:0;border-top:1px solid var(--od-line)}
+.od-specs div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--od-line)}
+.od-specs dt{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--od-muted)}
+.od-specs dd{margin:0;font-weight:700;color:var(--od-text);text-align:right}
+
+/* FAQ: the heading is capped so it always fits its column */
+.od-faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:64px}
+.od-faq h2{font-size:clamp(34px,3.6vw,48px)}
+.od-faq details{border-bottom:1px solid var(--od-line);padding:20px 0}
+.od-faq details:first-child{border-top:1px solid var(--od-line)}
+.od-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:17px;font-weight:700;color:var(--od-text)}
+.od-faq summary::-webkit-details-marker{display:none}
+.od-faq summary::after{content:"+";color:var(--od-pink);font-size:22px;line-height:1}
+.od-faq details[open] summary::after{content:"–"}
+.od-faq details p{margin:14px 0 0;font-size:15px;line-height:1.7}
+
+/* Buy: night render behind the shared PayPal + Superhive options */
+.ocean .od-buy{position:relative;isolation:isolate;overflow:hidden;padding:120px 0 140px;background:var(--od-bg)}
+.od-buy-img{object-fit:cover;z-index:-2;opacity:.5}
+.od-buy-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0a1ccc 0%,#0e0a1cf0 55%,#0e0a1c 100%)}
+.od-buy .od-text{margin-bottom:12px}
+.ocean .buy-option{background:#120c24eb;border:1px solid var(--od-line);border-radius:6px;position:relative}
+.ocean .buy-option:first-child{box-shadow:0 0 0 1px #ff4fae55,0 0 40px -12px #ff4fae88}
+.ocean .buy-option .store-kicker{color:var(--od-cyan);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.ocean .buy-option h3{font-size:22px}
+.ocean .buy-terms input{accent-color:var(--od-pink)}
+.ocean .aura-button{border-radius:999px;background:linear-gradient(90deg,var(--od-pink),var(--od-orange));color:#1b0a18;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.ocean .aura-button:hover{filter:brightness(1.08)}
+.ocean .aura-secondary{background:transparent;color:var(--od-text);border:1.5px solid #ffffff4d}
+.ocean .aura-secondary:hover{background:transparent;border-color:var(--od-cyan);filter:none}
+.od-small{margin-top:22px;font-size:13px}
+.ocean .store-footer{border-color:var(--od-line)}
+
+@media(max-width:1000px){
+  .od-features,.od-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .od-specs-wrap,.od-faq{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:700px){
+  .od-wrap{width:calc(100% - 36px)}
+  .od-hero{align-items:flex-end;min-height:600px}
+  .od-hero-img{object-position:68% center}
+  .od-hero-shade{background:linear-gradient(0deg,#0e0a1c 0%,#0e0a1ce6 50%,#0e0a1c40 100%)}
+  .od-section,.od-hotels,.ocean .od-buy{padding-block:76px}
+  .od-statement{padding-block:0 76px}
+  .od-features{grid-template-columns:1fr}
+  .od-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .od-card{padding:5px 5px 0}
+  .od-card figcaption{font-size:14px;padding:7px 2px 9px}
+  .od-mood figcaption{left:12px;bottom:10px;font-size:16px}
+  .od-card:nth-child(n){transform:none}
+  .od-marquee .od-wrap{justify-content:flex-start;font-size:16px}
+  .od-postcard{border-width:4px}
+  .od-tab{padding:9px 16px;font-size:13px}
+}
