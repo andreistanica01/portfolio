@@ -10,7 +10,7 @@ export const LINEPLATE_ARTICLE: BlogArticle = {
   metaDescription: "Render Blender models as clean technical illustrations for assembly manuals. Bevel lines, batch camera export, print sizing in mm and DPI, and limits.",
   excerpt: "A practical guide to making IKEA-style instruction drawings from 3D models in Blender: what to prepare, how bevels become lines, how to size PNGs for print, and where Lineplate fits.",
   keywords: ["Blender line art", "Blender technical illustration", "3D to line art", "assembly manual illustrations", "IKEA style instructions Blender", "Blender Freestyle outline", "Lineplate", "Bevel Graphics"],
-  category: "workflow", readTime: 9, publishedAt: "2026-12-02", featured: true,
+  category: "workflow", readTime: 9, publishedAt: "2026-12-02", featured: false,
   relatedProduct: "lineplate", image: LINEPLATE_IMAGE,
   imageAlt: "Lineplate turns a detailed Blender bakery scene into a clean black-and-white technical line illustration",
   content: [

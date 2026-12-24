@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Blender & Architectural Visualization Blog",
     description: isRomanian
       ? "Blog de vizualizare arhitecturala cu ghiduri despre vizualizare de interior, office si hospitality, planuri 3D, pregatirea materialelor clientului si workflow de randare realista."
-      : "Blender and architectural visualization guides by Bevel Graphics. Explore Reel Director, Wool Dynamics, clay renders, lighting and 3D project workflows.",
+      : "Blender and architectural visualization guides by Bevel Graphics. Explore Fuzzify, Reel Director, Wool Dynamics, clay renders, lighting and 3D project workflows.",
     alternates: {
       canonical: "/blog",
     },
