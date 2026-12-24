@@ -3,7 +3,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
-import { AURA_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION, OBS_EDITION, OCEAN_DRIVE_EDITION, REEL_DIRECTOR_PATH, REEL_EDITIONS, formatPrice } from "@/lib/shop/catalog"
+import { AURA_EDITION, FUZZIFY_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION, OBS_EDITION, OCEAN_DRIVE_EDITION, REEL_DIRECTOR_PATH, REEL_EDITIONS, formatPrice } from "@/lib/shop/catalog"
+import { FUZZIFY_IMAGE, FUZZIFY_PATH } from "@/lib/shop/fuzzify"
 import { NEON_IMAGE, NEON_PATH } from "@/lib/shop/neon-garage"
 import { OCEAN_IMAGE, OCEAN_PATH } from "@/lib/shop/ocean-drive"
 import { AURA_PATH, AURA_IMAGE_ROOT } from "@/lib/shop/product-aura"
@@ -12,7 +13,7 @@ import { getAbsoluteUrl, getBreadcrumbJsonLd, serializeJsonLd } from "@/lib/seo"
 import "./store.css"
 
 const title = "Blender Addons & Scenes: Line Art, Capture, Scattering & Animation"
-const description = "Blender addons by Bevel Graphics: Lineplate line art, Blender to OBS viewport capture, Product Aura scattering, Reel Director animation, plus the Neon Garage and Ocean Drive render scenes. Buy with PayPal or on Superhive."
+const description = "Blender addons by Bevel Graphics: Fuzzify rugs and fur, Lineplate line art, Blender to OBS viewport capture, Product Aura scattering, Reel Director animation, plus the Neon Garage and Ocean Drive render scenes. Buy with PayPal or on Superhive."
 export const metadata: Metadata = {
   title: { absolute: `${title} | Bevel Graphics` }, description,
   alternates: { canonical: "/shop" },
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 
 export default function ShopPage() {
   const products = [
+    { name: "Fuzzify", path: FUZZIFY_PATH, image: FUZZIFY_IMAGE, tag: "New / Rug, yarn & fur", text: "Cover any model in rug pile, yarn loops or fur and keep its colors. Whole scenes in one click, and fully reversible.", detail: `${formatPrice(FUZZIFY_EDITION.price)} / PayPal or Superhive` },
     { name: "Lineplate", path: LINEPLATE_PATH, image: LINEPLATE_IMAGE, tag: "New / Technical illustration", text: "Turn Blender models into clean line art for manuals and product docs. Automatic bevel lines, batch camera export and transparent PNGs.", detail: `${formatPrice(LINEPLATE_EDITION.price)} / PayPal or Superhive` },
     { name: "Ocean Drive", path: OCEAN_PATH, image: OCEAN_IMAGE, tag: "New / Miami street scene", text: "Art Deco hotels, custom neon and palm-lined streets with sunset and night setups. A Vice City backdrop, ready for Cycles.", detail: `${formatPrice(OCEAN_DRIVE_EDITION.price)} / PayPal or Superhive` },
     { name: "Reel Director", path: REEL_DIRECTOR_PATH, image: "/images/secondary/reel-director-thumbnail.webp", tag: "Animation & scene breakdowns", text: "Turn finished Blender scenes into new content with camera moves, clay renders and creative surface tools.", detail: `Standard ${formatPrice(REEL_EDITIONS[0].price)} / Pro ${formatPrice(REEL_EDITIONS[1].price)} / PayPal or Superhive` },

@@ -102,7 +102,7 @@ try {
       assert.ok(Date.parse(article.dateModified) >= Date.parse(article.datePublished))
       assert.equal(item.modified.slice(0, 10), article.dateModified)
       for (const product of article.about?.filter((node) => node["@type"] === "SoftwareApplication") || []) {
-        assert.ok(data.links.includes(product.url) || data.links.includes(new URL(product.url).pathname), `Missing related product link: ${url.pathname}`)
+        assert.ok(data.links.includes(new URL(product.url).pathname), `Missing related product link: ${url.pathname}`)
       }
     }
     if (url.pathname === productPath) {

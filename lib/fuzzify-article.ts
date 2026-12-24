@@ -1,12 +1,7 @@
 import type { BlogArticle } from "@/lib/blog-data"
+import { FUZZIFY_DOCS, FUZZIFY_IMAGE_ROOT, FUZZIFY_PATH, FUZZIFY_STORE, FUZZIFY_TOUR, FUZZIFY_VERSION } from "@/lib/shop/fuzzify"
 
-export const FUZZIFY_BLOG_PATH = "/blog/fuzzify-blender-fluffy-rug-yarn-fur-addon"
-export const FUZZIFY_STORE = "https://superhivemarket.com/products/fuzzify"
-const FUZZIFY_DOCS = "https://bevel-graphics.pages.dev/fuzzify/docs/"
-const FUZZIFY_TOUR = "https://bevel-graphics.pages.dev/fuzzify/"
-const FUZZIFY_VERSION = "0.5.0"
-
-const img = (name: string) => `/images/fuzzify/${name}.webp`
+const img = (name: string) => `${FUZZIFY_IMAGE_ROOT}${name}.webp`
 
 export const FUZZIFY_ARTICLE: BlogArticle = {
   slug: "fuzzify-blender-fluffy-rug-yarn-fur-addon",
@@ -28,10 +23,10 @@ export const FUZZIFY_ARTICLE: BlogArticle = {
       "Renders in Cycles and EEVEE.",
       "Works offline and needs no other addons or downloads.",
       "Works on copies of your materials, so the originals stay untouched.",
-      "Regular price: $15 on Superhive. The listing showed $9.75 on 24 December 2026, so check it for the current price.",
+      "Price: $9.75 one-time as of 24 December 2026, with PayPal on bevelgraphics.com or through Superhive. The regular price is $15.",
       "License: GPL-3.0-or-later for the addon. The license does not cover the images and animations you render with it.",
     ] },
-    { type: "links", links: [{ label: "Get Fuzzify on Superhive", url: FUZZIFY_STORE }] },
+    { type: "links", links: [{ label: "Get Fuzzify", url: FUZZIFY_PATH }] },
     { type: "heading", content: "How to make any model fluffy in Blender" },
     { type: "list", items: [
       "Install: open Edit > Preferences > Get Extensions, choose Install from Disk in the top-right menu and select the Fuzzify ZIP without unpacking it.",
@@ -93,11 +88,12 @@ export const FUZZIFY_ARTICLE: BlogArticle = {
       { question: "Does Fuzzify change my original materials?", answer: "No. It works on its own copies. Restore Selected or Restore All removes the finish and puts your original materials back." },
       { question: "Can I use Fuzzify on an animated character?", answer: "Yes. The finishes follow armatures, other moving modifiers and animated shape keys. You can select only the armature and apply the finish to the meshes it moves." },
       { question: "What is the difference between Fuzzify and Wool Dynamics in Reel Director Pro?", answer: "Fuzzify is a dedicated tool for soft surfaces, with six finishes, whole-scene application, selected faces and groomable fur. Wool Dynamics is one wool-style effect inside Reel Director Pro, which is mainly built for camera moves and social video. They are separate addons." },
-      { question: "How much does Fuzzify cost?", answer: "The regular price on Superhive is $15. On 24 December 2026 the listing showed $9.75. It includes 12 months of support and updates." },
+      { question: "How much does Fuzzify cost?", answer: "As of 24 December 2026, Fuzzify costs $9.75 as a one-time purchase, with PayPal on bevelgraphics.com or through Superhive. The regular price is $15. It includes 12 months of support and updates." },
     ] },
     { type: "heading", content: "Get Fuzzify" },
-    { type: "paragraph", content: "Fuzzify is available now on Superhive. The interactive tour shows every feature, and the user guide covers installation, fur grooming, large scenes and export." },
+    { type: "paragraph", content: "Fuzzify is available now from our shop with PayPal, or through Superhive. The interactive tour shows every feature, and the user guide covers installation, fur grooming, large scenes and export." },
     { type: "links", links: [
+      { label: "Buy Fuzzify from Bevel Graphics", url: FUZZIFY_PATH },
       { label: "Fuzzify on Superhive", url: FUZZIFY_STORE },
       { label: "Fuzzify interactive feature tour", url: FUZZIFY_TOUR },
       { label: "Fuzzify user guide", url: FUZZIFY_DOCS },

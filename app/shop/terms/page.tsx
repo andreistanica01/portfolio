@@ -15,7 +15,7 @@ export default function ShopTerms() {
   return <main className="rd-document">
     <Link href={REEL_DIRECTOR_PATH} className="rd-text-link"><ArrowLeft size={16} /> Reel Director</Link>
     <h1>Purchase terms & privacy</h1>
-    <p>These terms apply to direct purchases of Bevel Graphics Blender addons and assets, including Reel Director, Product Aura, Blender to OBS, Lineplate, Neon Garage and Ocean Drive. Marketplace purchases remain subject to the relevant marketplace terms.</p>
+    <p>These terms apply to direct purchases of Bevel Graphics Blender addons and assets, including Reel Director, Product Aura, Blender to OBS, Lineplate, Fuzzify, Neon Garage and Ocean Drive. Marketplace purchases remain subject to the relevant marketplace terms.</p>
     <h2>Contact</h2>
     <p>{SITE_CONFIG.name}<br /><a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a></p>
     <h2>Your purchase</h2>

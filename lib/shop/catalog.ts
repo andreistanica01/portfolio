@@ -74,7 +74,14 @@ export const OCEAN_DRIVE_EDITION = {
   downloadEnv: "OCEAN_DRIVE_DOWNLOAD_URL", blobKeyEnv: "OCEAN_DRIVE_BLOB_KEY",
   filename: "ocean-drive.zip",
 } as const
-export const SHOP_PRODUCTS = [...REEL_EDITIONS, AURA_EDITION, OBS_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION, OCEAN_DRIVE_EDITION] as const
+// Matches the Superhive listing, where $15 is the regular price. Change both together when the sale ends.
+export const FUZZIFY_EDITION = {
+  id: "fuzzify", name: "Fuzzify", label: "Fuzzify",
+  price: "9.75", currency: "USD", description: "Rug, yarn and fur finishes for Blender models.",
+  downloadEnv: "FUZZIFY_DOWNLOAD_URL", blobKeyEnv: "FUZZIFY_BLOB_KEY",
+  filename: "fuzzify-0.5.0.zip",
+} as const
+export const SHOP_PRODUCTS = [...REEL_EDITIONS, AURA_EDITION, OBS_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION, OCEAN_DRIVE_EDITION, FUZZIFY_EDITION] as const
 export type EditionId = (typeof SHOP_PRODUCTS)[number]["id"]
 // Shared by request validation and signed sessions so a new product cannot be missed in one place.
 export const EDITION_IDS = SHOP_PRODUCTS.map((edition) => edition.id) as [EditionId, ...EditionId[]]
@@ -88,6 +95,7 @@ export const PRODUCT_LINKS: Record<EditionId, { path: string; superhive: string;
   lineplate: { path: "/shop/lineplate", superhive: "https://superhivemarket.com/products/lineplate--technical-illustrations", install: "Open Blender Preferences > Get Extensions, use the upper-right menu and choose Install from Disk. Select the ZIP, then open N > Lineplate in the 3D Viewport. Requires Blender 5.1 or newer with Cycles and Freestyle." },
   "neon-garage": { path: "/shop/neon-garage", superhive: "https://superhivemarket.com/products/neon-garage", install: "Unzip the download and open the Neon Garage .blend file in Blender 4.0 or newer. Append or import your car, pick one of the six cameras and render with Cycles." },
   "ocean-drive": { path: "/shop/ocean-drive", superhive: "https://superhivemarket.com/products/-ocean-drive--miami-style-street-scene", install: "Unzip the download and open the Ocean Drive .blend file in Blender 4.5 or newer. Choose the sunset or night setup and render with Cycles." },
+  fuzzify: { path: "/shop/fuzzify", superhive: "https://superhivemarket.com/products/fuzzify", install: "Open Blender Preferences > Get Extensions, use the upper-right menu and choose Install from Disk. Select the ZIP without unpacking it, then open N > Fuzzify in the 3D Viewport. Yarn finishes need Blender 4.2 or newer; fur needs Blender 5.2 or newer." },
 }
 export function getEdition(id: string) {
   return SHOP_PRODUCTS.find((edition) => edition.id === id)

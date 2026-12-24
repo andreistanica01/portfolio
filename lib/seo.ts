@@ -7,7 +7,7 @@ import { getLocalizedProject, getProjectMetadata } from "@/lib/projects"
 import { REEL_DIRECTOR_PATH } from "@/lib/shop/catalog"
 import { AURA_PATH } from "@/lib/shop/product-aura"
 import { LINEPLATE_PATH } from "@/lib/shop/lineplate"
-import { FUZZIFY_BLOG_PATH, FUZZIFY_STORE } from "@/lib/fuzzify-article"
+import { FUZZIFY_PATH } from "@/lib/shop/fuzzify"
 
 // Product pages that blog articles can point to, with the schema entity each page declares.
 export const RELATED_PRODUCTS: Record<NonNullable<BlogArticle["relatedProduct"]>, { name: string; path: string; id: string; blurb: string; cta: string }> = {
@@ -16,8 +16,7 @@ export const RELATED_PRODUCTS: Record<NonNullable<BlogArticle["relatedProduct"]>
   "product-aura": { name: "Product Aura", path: AURA_PATH, id: `${AURA_PATH}#software`, blurb: "Explore reactive scattering, the ten included decorations, compatibility and purchase options.", cta: "Explore Product Aura for Blender" },
   "blender-to-obs": { name: "Blender to OBS", path: "/shop/blender-to-obs", id: "/shop/blender-to-obs#software", blurb: "See the visibility controls, editor sources, platform notes and purchase options.", cta: "Explore Blender to OBS" },
   lineplate: { name: "Lineplate", path: LINEPLATE_PATH, id: `${LINEPLATE_PATH}#software`, blurb: "See the bevel modes, batch camera export, output options and purchase options.", cta: "Explore Lineplate for Blender" },
-  // Sold on Superhive only, so the article itself carries the entity until a product page exists.
-  fuzzify: { name: "Fuzzify", path: FUZZIFY_STORE, id: `${FUZZIFY_BLOG_PATH}#software`, blurb: "See the current price, Blender compatibility and license on Superhive.", cta: "Get Fuzzify for Blender on Superhive" },
+  fuzzify: { name: "Fuzzify", path: FUZZIFY_PATH, id: `${FUZZIFY_PATH}#software`, blurb: "Compare the six finishes, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Fuzzify for Blender" },
 }
 
 export const getAbsoluteUrl = (path = "/") =>

@@ -5,7 +5,7 @@ The public canonical origin is `https://bevelgraphics.com`. The site serves Engl
 ## Content and structured data
 
 - The root identifies Bevel Graphics consistently with `/#organization` and `/#website`, connected to its actual Instagram, ArtStation and Superhive profiles.
-- Every product (Reel Director Standard/Pro, Product Aura, Blender to OBS, Lineplate) offers PayPal direct checkout and its Superhive listing. Prices, delivery keys and Superhive links live in `lib/shop/catalog.ts`. A product's PayPal button turns on only when checkout is enabled and that product's download URL or Blob key is set; otherwise the page falls back to Superhive.
+- Every product (Reel Director Standard/Pro, Product Aura, Blender to OBS, Lineplate, Fuzzify) offers PayPal direct checkout and its Superhive listing. Prices, delivery keys and Superhive links live in `lib/shop/catalog.ts`. A product's PayPal button turns on only when checkout is enabled and that product's download URL or Blob key is set; otherwise the page falls back to Superhive.
 - Reel Director's product page describes Standard and Pro separately. Its `SoftwareApplication` entities share the catalog used by checkout. Direct-purchase `Offer` markup is emitted only for an available live edition; disabled and sandbox checkout must not advertise a live offer.
 - Product descriptions, comparison details and FAQ answers are present in the initial HTML. Feature tabs remain interactive, and article FAQs use native disclosure controls.
 - Blog articles show the publisher, publication date and any real update date. The two Reel Director articles link to the product page and identify the edition discussed in structured data.
@@ -26,6 +26,6 @@ Keep `npx tsc --noEmit` as a separate check because this project's existing Next
 3. Run Google's Rich Results Test or Schema.org Validator on the public URLs. Accurate SoftwareApplication and FAQ markup does not by itself establish eligibility for every rich-result type. Do not add fictitious ratings to satisfy optional enhancements.
 4. Review indexing, search impressions, clicks and available AI citation reports over time. Code checks cannot establish that a search engine has indexed the site or will cite it.
 5. Keep the dated Superhive promotion in the Wool Dynamics article and the prices in `lib/shop/catalog.ts` current when the promotion changes. Pricing verified on 29 September 2026: Standard $12 / regular $16; Pro $16.50 / regular $22.
-6. Fuzzify is sold on Superhive only, so its article links there directly. Keep the dated price in `lib/fuzzify-article.ts` current (24 December 2026: $9.75 / regular $15), and point `RELATED_PRODUCTS.fuzzify` at a product page if one is added.
+6. Fuzzify matches its Superhive price in `lib/shop/catalog.ts` (24 December 2026: $9.75 / regular $15). When that changes, also update the dated price in `lib/fuzzify-article.ts`.
 
 References: [Google's AI feature guidance](https://developers.google.com/search/docs/appearance/ai-features), [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [Reel Director listing](https://superhivemarket.com/products/reel-director-automate-instagram-tiktok-yt-shorts-).
