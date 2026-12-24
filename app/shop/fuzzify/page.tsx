@@ -176,7 +176,7 @@ export default function FuzzifyPage() {
       <section className="fz-buy aura-buy" id="buy" aria-labelledby="fz-buy-title">
         <div className="fz-wrap">
           <h2 id="fz-buy-title" data-reveal="">Go on, <em>make it soft</em></h2>
-          <p className="fz-text">Fuzzify {FUZZIFY_VERSION} for Blender, with all six finishes. A one-time {price} purchase with 12 months of updates and support.</p>
+          <p className="fz-text">Fuzzify {FUZZIFY_VERSION} for Blender, with all six finishes. A one-time {price} purchase (regular price {formatPrice(FUZZIFY_EDITION.regularPrice)}) with 12 months of updates and support.</p>
           <ProductCheckout edition={FUZZIFY_EDITION.id} available={canBuy} environment={availability.environment} />
           <p className="fz-text fz-small">Questions: <a href="mailto:bevel.graphics1@gmail.com">bevel.graphics1@gmail.com</a> · <Link href="/shop">All products</Link></p>
         </div>

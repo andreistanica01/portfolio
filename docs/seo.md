@@ -26,6 +26,6 @@ Keep `npx tsc --noEmit` as a separate check because this project's existing Next
 3. Run Google's Rich Results Test or Schema.org Validator on the public URLs. Accurate SoftwareApplication and FAQ markup does not by itself establish eligibility for every rich-result type. Do not add fictitious ratings to satisfy optional enhancements.
 4. Review indexing, search impressions, clicks and available AI citation reports over time. Code checks cannot establish that a search engine has indexed the site or will cite it.
 5. Keep the dated Superhive promotion in the Wool Dynamics article and the prices in `lib/shop/catalog.ts` current when the promotion changes. Pricing verified on 29 September 2026: Standard $12 / regular $16; Pro $16.50 / regular $22.
-6. Fuzzify matches its Superhive price in `lib/shop/catalog.ts` (24 December 2026: $9.75 / regular $15). When that changes, also update the dated price in `lib/fuzzify-article.ts`.
+6. Fuzzify matches its Superhive price in `lib/shop/catalog.ts` (24 December 2026: $8.45 / regular $13). The shop page and the article read it from there. When it changes, also update the date next to the price in `lib/fuzzify-article.ts` and the price in `tests/shop.test.mjs`.
 
 References: [Google's AI feature guidance](https://developers.google.com/search/docs/appearance/ai-features), [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [Reel Director listing](https://superhivemarket.com/products/reel-director-automate-instagram-tiktok-yt-shorts-).

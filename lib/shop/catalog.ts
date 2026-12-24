@@ -74,10 +74,10 @@ export const OCEAN_DRIVE_EDITION = {
   downloadEnv: "OCEAN_DRIVE_DOWNLOAD_URL", blobKeyEnv: "OCEAN_DRIVE_BLOB_KEY",
   filename: "ocean-drive.zip",
 } as const
-// Matches the Superhive listing, where $15 is the regular price. Change both together when the sale ends.
+// price is charged by PayPal and matches the current Superhive price; set it to regularPrice when that sale ends.
 export const FUZZIFY_EDITION = {
   id: "fuzzify", name: "Fuzzify", label: "Fuzzify",
-  price: "9.75", currency: "USD", description: "Rug, yarn and fur finishes for Blender models.",
+  price: "8.45", regularPrice: "13.00", currency: "USD", description: "Rug, yarn and fur finishes for Blender models.",
   downloadEnv: "FUZZIFY_DOWNLOAD_URL", blobKeyEnv: "FUZZIFY_BLOB_KEY",
   filename: "fuzzify-0.5.0.zip",
 } as const

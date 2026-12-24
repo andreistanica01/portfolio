@@ -1,6 +1,9 @@
 import type { BlogArticle } from "@/lib/blog-data"
+import { FUZZIFY_EDITION, formatPrice } from "@/lib/shop/catalog"
 import { FUZZIFY_DOCS, FUZZIFY_IMAGE_ROOT, FUZZIFY_PATH, FUZZIFY_STORE, FUZZIFY_TOUR, FUZZIFY_VERSION } from "@/lib/shop/fuzzify"
 
+const price = formatPrice(FUZZIFY_EDITION.price)
+const regularPrice = formatPrice(FUZZIFY_EDITION.regularPrice)
 const img = (name: string) => `${FUZZIFY_IMAGE_ROOT}${name}.webp`
 
 export const FUZZIFY_ARTICLE: BlogArticle = {
@@ -23,7 +26,7 @@ export const FUZZIFY_ARTICLE: BlogArticle = {
       "Renders in Cycles and EEVEE.",
       "Works offline and needs no other addons or downloads.",
       "Works on copies of your materials, so the originals stay untouched.",
-      "Price: $9.75 one-time as of 24 December 2026, with PayPal on bevelgraphics.com or through Superhive. The regular price is $15.",
+      `Price: ${price} one-time as of 24 December 2026, with PayPal on bevelgraphics.com or through Superhive. The regular price is ${regularPrice}.`,
       "License: GPL-3.0-or-later for the addon. The license does not cover the images and animations you render with it.",
     ] },
     { type: "links", links: [{ label: "Get Fuzzify", url: FUZZIFY_PATH }] },
@@ -88,7 +91,7 @@ export const FUZZIFY_ARTICLE: BlogArticle = {
       { question: "Does Fuzzify change my original materials?", answer: "No. It works on its own copies. Restore Selected or Restore All removes the finish and puts your original materials back." },
       { question: "Can I use Fuzzify on an animated character?", answer: "Yes. The finishes follow armatures, other moving modifiers and animated shape keys. You can select only the armature and apply the finish to the meshes it moves." },
       { question: "What is the difference between Fuzzify and Wool Dynamics in Reel Director Pro?", answer: "Fuzzify is a dedicated tool for soft surfaces, with six finishes, whole-scene application, selected faces and groomable fur. Wool Dynamics is one wool-style effect inside Reel Director Pro, which is mainly built for camera moves and social video. They are separate addons." },
-      { question: "How much does Fuzzify cost?", answer: "As of 24 December 2026, Fuzzify costs $9.75 as a one-time purchase, with PayPal on bevelgraphics.com or through Superhive. The regular price is $15. It includes 12 months of support and updates." },
+      { question: "How much does Fuzzify cost?", answer: `As of 24 December 2026, Fuzzify costs ${price} as a one-time purchase, with PayPal on bevelgraphics.com or through Superhive. The regular price is ${regularPrice}. It includes 12 months of support and updates.` },
     ] },
     { type: "heading", content: "Get Fuzzify" },
     { type: "paragraph", content: "Fuzzify is available now from our shop with PayPal, or through Superhive. The interactive tour shows every feature, and the user guide covers installation, fur grooming, large scenes and export." },
