@@ -96,16 +96,18 @@ function getLocalizedRootMetadata(locale: Locale): Metadata {
     icons: {
       icon: [
         {
-          url: '/icon-light-32x32.png',
-          media: '(prefers-color-scheme: light)',
+          url: '/favicon.ico?v=2',
+          sizes: '32x32',
         },
         {
-          url: '/icon-dark-32x32.png',
-          media: '(prefers-color-scheme: dark)',
-        },
-        {
-          url: '/icon.svg',
+          url: '/icon.svg?v=2',
           type: 'image/svg+xml',
+          sizes: 'any',
+        },
+        {
+          url: '/icon-192.png',
+          type: 'image/png',
+          sizes: '192x192',
         },
       ],
       apple: '/apple-icon.png',
