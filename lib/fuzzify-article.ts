@@ -13,7 +13,7 @@ export const FUZZIFY_ARTICLE: BlogArticle = {
   metaDescription: "Fuzzify is a Blender addon that covers any model in rug pile, yarn loops or fur and keeps its colors. See the six finishes, setup steps, limits and price.",
   excerpt: "Our new Blender addon gives a prop, a character or a whole scene a soft finish in one click, and keeps the original colors and patterns. Here is what it does, how to use it and where its limits are.",
   keywords: ["Fuzzify", "Blender fur addon", "Blender rug addon", "fluffy Blender", "Blender yarn loops", "Blender carpet", "Blender plush effect", "Blender hair curves", "groom fur in Blender", "Bevel Graphics"],
-  category: "workflow", readTime: 6, publishedAt: "2026-12-24", featured: true,
+  category: "workflow", readTime: 6, publishedAt: "2026-12-24", featured: false,
   relatedProduct: "fuzzify", image: img("cover"),
   imageAlt: "Fuzzify Blender addon cover: a cozy kitchen scene with every object covered in soft yarn loops",
   content: [

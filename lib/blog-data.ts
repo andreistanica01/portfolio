@@ -5,6 +5,7 @@
 import type { Locale } from "@/lib/i18n"
 import { PRODUCT_AURA_ARTICLE } from "@/lib/product-aura-article"
 import { BLENDER_TO_OBS_ARTICLE } from "@/lib/blender-to-obs-article"
+import { OCEAN_DRIVE_ARTICLE } from "@/lib/ocean-drive-article"
 import { FUZZIFY_ARTICLE } from "@/lib/fuzzify-article"
 import { LINEPLATE_ARTICLE } from "@/lib/lineplate-article"
 import { BLENDER_LIVESTREAM_ARTICLE } from "@/lib/blender-livestream-article"
@@ -59,6 +60,7 @@ export interface BlogSection {
 }
 
 export const BLOG_ARTICLES: BlogArticle[] = [
+  OCEAN_DRIVE_ARTICLE,
   ONE_SCENE_TWO_LOOKS_ARTICLE,
   FUZZIFY_ARTICLE,
   LINEPLATE_ARTICLE,
