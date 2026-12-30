@@ -1,6 +1,6 @@
 export const LINEPLATE_PATH = "/shop/lineplate"
 export const LINEPLATE_BLOG_PATH = "/blog/lineplate-blender-technical-illustration-addon"
-export const LINEPLATE_UPDATED_AT = "2026-12-02"
+export const LINEPLATE_UPDATED_AT = "2026-12-30"
 export const LINEPLATE_VERSION = "0.3.2"
 export const LINEPLATE_IMAGE_ROOT = "/images/lineplate/"
 export const LINEPLATE_IMAGE = `${LINEPLATE_IMAGE_ROOT}cover.webp`

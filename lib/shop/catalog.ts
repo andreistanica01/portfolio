@@ -1,5 +1,6 @@
 export const REEL_DIRECTOR_PATH = "/shop/reel-director"
-export const REEL_CONTENT_UPDATED_AT = "2026-10-01"
+export const REEL_CONTENT_UPDATED_AT = "2026-12-30"
+export const REEL_IMAGE = "/images/reel-director/cover-2026-12.webp"
 export const REEL_DESCRIPTION = "Reel Director is a Blender addon by Bevel Graphics for turning existing 3D scenes into Instagram Reels, TikTok videos, YouTube Shorts and portfolio breakdowns. It combines camera animation, object animation, clay renders, viewport styles and output tools in one panel."
 export const SUPERHIVE_URL =
   "https://superhivemarket.com/products/reel-director-automate-instagram-tiktok-yt-shorts-"

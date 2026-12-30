@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 import { BLOG_ARTICLES } from "@/lib/blog-data"
 import { SITE_CONFIG } from "@/lib/content"
 import { PROJECTS } from "@/lib/projects"
-import { REEL_CONTENT_UPDATED_AT, REEL_DIRECTOR_PATH } from "@/lib/shop/catalog"
+import { REEL_CONTENT_UPDATED_AT, REEL_DIRECTOR_PATH, REEL_IMAGE } from "@/lib/shop/catalog"
 import { AURA_PATH, AURA_UPDATED_AT, AURA_IMAGE_ROOT } from "@/lib/shop/product-aura"
 import { LINEPLATE_IMAGE, LINEPLATE_PATH, LINEPLATE_UPDATED_AT } from "@/lib/shop/lineplate"
 import { FUZZIFY_IMAGE, FUZZIFY_PATH, FUZZIFY_UPDATED_AT } from "@/lib/shop/fuzzify"
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_CONFIG.siteUrl}/shop/blender-to-obs`, lastModified: new Date("2026-12-09"), images: [`${SITE_CONFIG.siteUrl}/images/blender-to-obs/cover.webp`], changeFrequency: "monthly", priority: 0.95 },
     {
       url: `${SITE_CONFIG.siteUrl}/shop`,
-      lastModified: new Date("2026-12-24"),
+      lastModified: new Date("2026-12-30"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_CONFIG.siteUrl}${REEL_DIRECTOR_PATH}`,
       lastModified: new Date(REEL_CONTENT_UPDATED_AT),
-      images: [`${SITE_CONFIG.siteUrl}/images/secondary/reel-director-thumbnail.webp`],
+      images: [`${SITE_CONFIG.siteUrl}${REEL_IMAGE}`],
       changeFrequency: "weekly",
       priority: 0.95,
     },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { ReelDirectorPage } from "@/components/shop/reel-director-page"
 import { SITE_CONFIG } from "@/lib/content"
-import { REEL_CONTENT_UPDATED_AT, REEL_DESCRIPTION, REEL_DIRECTOR_PATH, REEL_EDITIONS, REEL_FAQS, SUPERHIVE_URL } from "@/lib/shop/catalog"
+import { REEL_CONTENT_UPDATED_AT, REEL_DESCRIPTION, REEL_DIRECTOR_PATH, REEL_EDITIONS, REEL_FAQS, REEL_IMAGE, SUPERHIVE_URL } from "@/lib/shop/catalog"
 import { checkoutAvailability } from "@/lib/shop/paypal"
 import { ORGANIZATION_ID, WEBSITE_ID, getBreadcrumbJsonLd, serializeJsonLd } from "@/lib/seo"
 
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   keywords: ["Reel Director", "Reel Director Pro", "Blender addon", "Blender camera animation", "Blender clay render", "Wool Dynamics", "Blender reels addon"],
   openGraph: {
     type: "website", title, description, url: REEL_DIRECTOR_PATH, locale: "en_US", siteName: SITE_CONFIG.name,
-    images: [{ url: "/images/secondary/reel-director-thumbnail.webp", width: 1920, height: 1080, alt: "Reel Director by Bevel Graphics, Blender addon for 3D content creators" }],
+    images: [{ url: REEL_IMAGE, width: 1200, height: 600, alt: "Reel Director by Bevel Graphics, Blender addon for 3D content creators" }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/images/secondary/reel-director-thumbnail.webp"] },
+  twitter: { card: "summary_large_image", title, description, images: [REEL_IMAGE] },
 }
 
 export const dynamic = "force-dynamic"
@@ -52,7 +52,7 @@ export default function Page() {
         softwareRequirements: edition.id === "pro" ? "Blender 4.2-5.2. Wool Dynamics requires Blender 5.2; optional XPBD dynamics are experimental." : "Blender 4.2-5.2; Cycles and Eevee.",
         featureList: [...edition.features],
         inLanguage: "en",
-        image: `${SITE_CONFIG.siteUrl}/images/secondary/reel-director-thumbnail.webp`,
+        image: `${SITE_CONFIG.siteUrl}${REEL_IMAGE}`,
         creator: { "@id": ORGANIZATION_ID },
         publisher: { "@id": ORGANIZATION_ID },
         sameAs: SUPERHIVE_URL,

@@ -1,9 +1,9 @@
 export const FUZZIFY_PATH = "/shop/fuzzify"
 export const FUZZIFY_BLOG_PATH = "/blog/fuzzify-blender-fluffy-rug-yarn-fur-addon"
-export const FUZZIFY_UPDATED_AT = "2026-12-24"
+export const FUZZIFY_UPDATED_AT = "2026-12-30"
 export const FUZZIFY_VERSION = "0.5.0"
 export const FUZZIFY_IMAGE_ROOT = "/images/fuzzify/"
-export const FUZZIFY_IMAGE = `${FUZZIFY_IMAGE_ROOT}cover.webp`
+export const FUZZIFY_IMAGE = `${FUZZIFY_IMAGE_ROOT}cover-before-after.webp`
 export const FUZZIFY_STORE = "https://superhivemarket.com/products/fuzzify"
 export const FUZZIFY_DOCS = "https://bevel-graphics.pages.dev/fuzzify/docs/"
 export const FUZZIFY_TOUR = "https://bevel-graphics.pages.dev/fuzzify/"

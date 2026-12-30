@@ -62,24 +62,24 @@ export default function LineplatePage() {
             <article><h3>Non-destructive</h3><p>Every render uses a temporary copy. Your objects, modifiers, materials and cameras stay exactly as they were.</p></article>
           </div>
         </section>
-        <figure className="aura-visual"><Image src={`${LINEPLATE_IMAGE_ROOT}bevel-modes.webp`} alt="The same furniture set rendered by Lineplate with bevels as a center line, both edges, and off" width={1920} height={1080} sizes="(max-width: 1320px) 100vw, 1280px" /><figcaption>The Bevels setting on one scene. Sharp edges needs a live Bevel modifier; bevels already applied to the mesh render like Center line.</figcaption></figure>
+        <figure className="aura-visual"><Image src={`${LINEPLATE_IMAGE_ROOT}automatic-linework-2026-12.webp`} alt="Lineplate outlines, creases and bevels on a kitchen scene, with the same furniture set drawn with bevels as a center line, both edges and off" width={1920} height={960} sizes="(max-width: 1320px) 100vw, 1280px" /><figcaption>Lines traced from geometry, and the Bevels setting on one scene. Sharp edges needs a live Bevel modifier; bevels already applied to the mesh render like Center line.</figcaption></figure>
         <section className="aura-section">
           <p className="store-kicker">02 / Line width & color</p>
           <h2>Your lines. Your style.</h2>
           <p>Contour sets the line width in final output pixels, so what you choose is what lands on the page. Keep the classic black-on-white look or pick a line color that matches your manual, slides or brand.</p>
-          <Image className="aura-feature-image" src={`${LINEPLATE_IMAGE_ROOT}line-weight.webp`} alt="Lineplate output with a fine 1 pixel contour, a bold 4.5 pixel contour and a custom blue line color" width={1920} height={1080} sizes="(max-width: 1320px) 100vw, 1280px" />
+          <Image className="aura-feature-image" src={`${LINEPLATE_IMAGE_ROOT}line-style-2026-12.webp`} alt="Lineplate output with a fine 1.5 pixel contour, a bold 4.5 pixel contour and a custom blue line color" width={1920} height={960} sizes="(max-width: 1320px) 100vw, 1280px" />
         </section>
         <section className="aura-section">
           <p className="store-kicker">03 / Camera batch export</p>
           <h2>One model. Every view.</h2>
           <p>Place cameras for the front, side and detail views, then export them all in one batch with the same objects and line settings. Each batch writes uniquely named PNGs plus a JSON manifest. Prefer not to set up a camera? Auto isometric frames an orthographic view for you.</p>
-          <Image className="aura-feature-image" src={`${LINEPLATE_IMAGE_ROOT}camera-batch.webp`} alt="Lineplate batch export rendering a wide and a close-up camera of the same bakery scene" width={1920} height={1080} sizes="(max-width: 1320px) 100vw, 1280px" />
+          <Image className="aura-feature-image" src={`${LINEPLATE_IMAGE_ROOT}camera-batch-2026-12.webp`} alt="Lineplate batch export rendering a wide and a close-up camera of the same bakery scene" width={1920} height={960} sizes="(max-width: 1320px) 100vw, 1280px" />
         </section>
         <section className="aura-section">
           <p className="store-kicker">04 / Ready for your layout</p>
           <h2>White page, transparent, or lines only.</h2>
           <p>Export on a clean white page, on a transparent background with opaque white objects, or as lines alone so your own color or texture shows through. Size the image in pixels, or in millimeters at your print DPI: 100 mm at 300 DPI is about 1,181 px.</p>
-          <Image className="aura-feature-image" src={`${LINEPLATE_IMAGE_ROOT}backgrounds.webp`} alt="Lineplate white, transparent background and lines-only PNG outputs side by side" width={1920} height={1080} sizes="(max-width: 1320px) 100vw, 1280px" />
+          <Image className="aura-feature-image" src={`${LINEPLATE_IMAGE_ROOT}backgrounds-2026-12.webp`} alt="Lineplate white, transparent background and lines-only PNG outputs side by side" width={1920} height={960} sizes="(max-width: 1320px) 100vw, 1280px" />
         </section>
         <section className="aura-section" id="how-it-works">
           <p className="store-kicker">The workflow</p>
