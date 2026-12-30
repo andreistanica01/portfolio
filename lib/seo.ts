@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from "@/lib/content"
-import type { BlogArticle } from "@/lib/blog-data"
+import type { BlogArticle, RelatedProduct } from "@/lib/blog-data"
 import { getArticleMetadata, getLocalizedArticle } from "@/lib/blog-data"
 import type { Locale } from "@/lib/i18n"
 import type { Project } from "@/lib/projects"
@@ -10,7 +10,7 @@ import { LINEPLATE_PATH } from "@/lib/shop/lineplate"
 import { FUZZIFY_PATH } from "@/lib/shop/fuzzify"
 
 // Product pages that blog articles can point to, with the schema entity each page declares.
-export const RELATED_PRODUCTS: Record<NonNullable<BlogArticle["relatedProduct"]>, { name: string; path: string; id: string; blurb: string; cta: string }> = {
+export const RELATED_PRODUCTS: Record<RelatedProduct, { name: string; path: string; id: string; blurb: string; cta: string }> = {
   standard: { name: "Reel Director", path: REEL_DIRECTOR_PATH, id: `${REEL_DIRECTOR_PATH}#standard`, blurb: "Compare Standard and Pro, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Reel Director features and editions" },
   pro: { name: "Reel Director Pro", path: REEL_DIRECTOR_PATH, id: `${REEL_DIRECTOR_PATH}#pro`, blurb: "Compare Standard and Pro, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Reel Director features and editions" },
   "product-aura": { name: "Product Aura", path: AURA_PATH, id: `${AURA_PATH}#software`, blurb: "Explore reactive scattering, the ten included decorations, compatibility and purchase options.", cta: "Explore Product Aura for Blender" },
@@ -18,6 +18,9 @@ export const RELATED_PRODUCTS: Record<NonNullable<BlogArticle["relatedProduct"]>
   lineplate: { name: "Lineplate", path: LINEPLATE_PATH, id: `${LINEPLATE_PATH}#software`, blurb: "See the bevel modes, batch camera export, output options and purchase options.", cta: "Explore Lineplate for Blender" },
   fuzzify: { name: "Fuzzify", path: FUZZIFY_PATH, id: `${FUZZIFY_PATH}#software`, blurb: "Compare the six finishes, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Fuzzify for Blender" },
 }
+
+export const getRelatedProducts = (article: BlogArticle) =>
+  [article.relatedProduct ?? []].flat().map((id) => RELATED_PRODUCTS[id])
 
 export const getAbsoluteUrl = (path = "/") =>
   new URL(path, SITE_CONFIG.siteUrl).toString()
@@ -142,6 +145,7 @@ export const getBlogArticleJsonLd = (
   const localizedArticle = getLocalizedArticle(article, locale)
   const metadata = getArticleMetadata(article, locale)
   const articleUrl = getAbsoluteUrl(`/blog/${article.slug}`)
+  const relatedProducts = getRelatedProducts(article)
   const faqs = localizedArticle.content.flatMap((section) =>
     section.type === "faq" ? section.faqs ?? [] : [],
   )
@@ -158,12 +162,12 @@ export const getBlogArticleJsonLd = (
     mainEntityOfPage: articleUrl,
     articleSection: article.category,
     keywords: localizedArticle.keywords,
-    about: article.relatedProduct ? [{
+    about: relatedProducts.length ? relatedProducts.map((product) => ({
       "@type": "SoftwareApplication",
-      "@id": getAbsoluteUrl(RELATED_PRODUCTS[article.relatedProduct].id),
-      name: RELATED_PRODUCTS[article.relatedProduct].name,
-      url: getAbsoluteUrl(RELATED_PRODUCTS[article.relatedProduct].path),
-    }] : localizedArticle.keywords?.slice(0, 6).map((name) => ({
+      "@id": getAbsoluteUrl(product.id),
+      name: product.name,
+      url: getAbsoluteUrl(product.path),
+    })) : localizedArticle.keywords?.slice(0, 6).map((name) => ({
       "@type": "Thing",
       name,
     })),

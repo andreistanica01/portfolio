@@ -9,6 +9,9 @@ import { FUZZIFY_ARTICLE } from "@/lib/fuzzify-article"
 import { LINEPLATE_ARTICLE } from "@/lib/lineplate-article"
 import { BLENDER_LIVESTREAM_ARTICLE } from "@/lib/blender-livestream-article"
 import { NEON_GARAGE_ARTICLE } from "@/lib/neon-garage-article"
+import { ONE_SCENE_TWO_LOOKS_ARTICLE } from "@/lib/one-scene-two-looks-article"
+
+export type RelatedProduct = "standard" | "pro" | "product-aura" | "blender-to-obs" | "lineplate" | "fuzzify"
 
 export interface BlogArticle {
   slug: string
@@ -30,7 +33,7 @@ export interface BlogArticle {
   readTime: number
   publishedAt: string
   updatedAt?: string
-  relatedProduct?: "standard" | "pro" | "product-aura" | "blender-to-obs" | "lineplate" | "fuzzify"
+  relatedProduct?: RelatedProduct | RelatedProduct[]
   featured: boolean
   image: string
   imageAlt?: string
@@ -42,7 +45,7 @@ export interface BlogArticle {
 }
 
 export interface BlogSection {
-  type: "paragraph" | "heading" | "list" | "quote" | "faq" | "image" | "links" | "gallery"
+  type: "paragraph" | "heading" | "list" | "quote" | "faq" | "image" | "links" | "gallery" | "table"
   content?: string
   items?: string[]
   faqs?: { question: string; answer: string }[]
@@ -51,9 +54,12 @@ export interface BlogSection {
   caption?: string
   links?: { label: string; url: string }[]
   images?: { src: string; alt: string; caption: string }[]
+  /** Table cells. The first row and the first column are headers. */
+  rows?: string[][]
 }
 
 export const BLOG_ARTICLES: BlogArticle[] = [
+  ONE_SCENE_TWO_LOOKS_ARTICLE,
   FUZZIFY_ARTICLE,
   LINEPLATE_ARTICLE,
   BLENDER_LIVESTREAM_ARTICLE,

@@ -100,6 +100,7 @@ export const FUZZIFY_ARTICLE: BlogArticle = {
       { label: "Fuzzify on Superhive", url: FUZZIFY_STORE },
       { label: "Fuzzify interactive feature tour", url: FUZZIFY_TOUR },
       { label: "Fuzzify user guide", url: FUZZIFY_DOCS },
+      { label: "One scene, two looks: Fuzzify yarn next to Lineplate line art", url: "/blog/blender-line-art-and-fluffy-yarn-from-one-scene" },
       { label: "Turn your fuzzy scene into Reels and Shorts with Reel Director", url: "/shop/reel-director" },
       { label: "Scatter props around a product with Product Aura", url: "/blog/product-aura-blender-reactive-scattering-addon" },
       { label: "All Bevel Graphics Blender tools", url: "/shop" },

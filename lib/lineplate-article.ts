@@ -70,6 +70,7 @@ export const LINEPLATE_ARTICLE: BlogArticle = {
     { type: "links", links: [
       { label: "Lineplate product page (PayPal checkout)", url: LINEPLATE_PATH },
       { label: "Lineplate on Superhive", url: LINEPLATE_STORE },
+      { label: "One scene, two looks: Lineplate line art next to Fuzzify yarn", url: "/blog/blender-line-art-and-fluffy-yarn-from-one-scene" },
       { label: "Blender to OBS: record clean Blender tutorials", url: "/shop/blender-to-obs" },
       { label: "All Bevel Graphics Blender addons", url: "/shop" },
     ] },

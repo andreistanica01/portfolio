@@ -20,7 +20,7 @@ import {
   getBlogArticleJsonLd,
   getBreadcrumbJsonLd,
   getOpenGraphLocale,
-  RELATED_PRODUCTS,
+  getRelatedProducts,
   serializeJsonLd,
 } from "@/lib/seo"
 import type { Metadata } from "next"
@@ -239,6 +239,29 @@ export default async function ArticlePage({ params }: PageProps) {
                       <figcaption className="mt-2 text-sm text-muted-foreground">{item.caption}</figcaption>
                     </figure>)}
                   </div>
+                case "table":
+                  return section.rows ? (
+                    <div key={index} className="my-8 overflow-x-auto" role="region" aria-label={section.caption} tabIndex={0}>
+                      <table className="w-full border-collapse text-left text-sm md:text-base">
+                        <caption className="sr-only">{section.caption}</caption>
+                        <thead>
+                          <tr className="border-b border-foreground">
+                            {section.rows[0].map((cell, i) => cell
+                              ? <th key={i} scope="col" className="py-3 pr-4 font-bold">{cell}</th>
+                              : <td key={i} />)}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.rows.slice(1).map(([label, ...cells]) => (
+                            <tr key={label} className="border-b border-border align-top">
+                              <th scope="row" className="w-1/5 py-3 pr-4 font-medium">{label}</th>
+                              {cells.map((cell, i) => <td key={i} className="py-3 pr-4 text-muted-foreground">{cell}</td>)}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null
                 case "links":
                   return section.links?.length ? (
                     <div key={index} className="mb-8">
@@ -274,11 +297,11 @@ export default async function ArticlePage({ params }: PageProps) {
                   return null
               }
             })}
-            {article.relatedProduct && <aside className="mt-10 border-t border-border pt-6 space-y-3" aria-label={`${RELATED_PRODUCTS[article.relatedProduct].name} product information`}>
-              <h2 className="text-xl font-bold">{RELATED_PRODUCTS[article.relatedProduct].name} by Bevel Graphics</h2>
-              <p className="text-muted-foreground">{RELATED_PRODUCTS[article.relatedProduct].blurb}</p>
-              <Link href={RELATED_PRODUCTS[article.relatedProduct].path} className="inline-block underline underline-offset-4">{RELATED_PRODUCTS[article.relatedProduct].cta}</Link>
-            </aside>}
+            {getRelatedProducts(article).map((product) => <aside key={product.id} className="mt-10 border-t border-border pt-6 space-y-3" aria-label={`${product.name} product information`}>
+              <h2 className="text-xl font-bold">{product.name} by Bevel Graphics</h2>
+              <p className="text-muted-foreground">{product.blurb}</p>
+              <Link href={product.path} className="inline-block underline underline-offset-4">{product.cta}</Link>
+            </aside>)}
           </div>
         </div>
       </article>
