@@ -20,7 +20,7 @@ const priceTextRo = (edition: PricedEdition) => {
 const [reelPrice, reelProPrice] = REEL_EDITIONS.map(priceText)
 const [reelPriceRo, reelProPriceRo] = REEL_EDITIONS.map(priceTextRo)
 
-export type RelatedProduct = "standard" | "pro" | "product-aura" | "blender-to-obs" | "lineplate" | "fuzzify"
+export type RelatedProduct = "standard" | "pro" | "product-aura" | "blender-to-obs" | "lineplate" | "fuzzify" | "neon-garage" | "ocean-drive"
 
 export interface BlogArticle {
   slug: string
@@ -704,9 +704,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   excerptRo:
     "Clay renders ajuta artistii 3D sa creeze hook-uri vizuale mai puternice prin simplificarea scenei, evidentierea formei, aratarea procesului si transformarea reels-urilor, postarilor de portofoliu si breakdown-urilor in continut mai usor de inteles rapid.",
   metaTitle:
-    "Clay Renders for 3D Artists | Better Visual Hooks, Reels & Breakdowns",
+    "Clay Renders: Better Visual Hooks for 3D Artists",
   metaDescription:
-    "Learn how clay renders improve visual hooks for 3D artists, archviz creators, Blender users, and product artists by making reels, breakdowns, and portfolio content clearer.",
+    "See how clay renders create stronger visual hooks for 3D artists: clearer reels, breakdowns and portfolio posts from the Blender scenes you already have.",
   metaTitleRo:
     "Clay Renders pentru Artisti 3D | Hook-uri Vizuale si Breakdown-uri",
   metaDescriptionRo:
@@ -1011,6 +1011,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 },
 {
   slug: "reel-director-blender-addon-for-3d-content-creators",
+  updatedAt: "2026-12-30",
   relatedProduct: "standard",
   title:
     "What Is Reel Director? Blender Addon for Reels, Camera Moves, Clay Renders, and Social-Ready 3D Content",
@@ -1021,9 +1022,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   excerptRo:
     "Reel Director este un addon Blender creat pentru artisti 3D care vor formatare rapida pentru reels, miscari de camera, animatii de obiecte, clay breakdowns, viewport looks si output mai curat pentru continut short-form din scene deja existente.",
   metaTitle:
-    "What Is Reel Director? Blender Addon for Reels, Shorts & Clay Renders",
+    "What Is Reel Director? Blender Addon for Reels",
   metaDescription:
-    "Learn what Reel Director is, how the Blender addon helps create Instagram Reels, TikTok and YouTube Shorts, and where to get it on Superhive.",
+    "What Reel Director does: a Blender addon for camera moves, clay renders and vertical video from finished scenes, for Reels, TikTok and YouTube Shorts.",
   metaTitleRo:
     "Reel Director pentru Blender | Miscari de Camera, Clay Renders si Output pentru Reels",
   metaDescriptionRo:
@@ -1244,7 +1245,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         {
           question: "Where can I buy Reel Director?",
           answer:
-            "Reel Director is available on Superhive, formerly Blender Market, through the official Bevel Graphics product listing.",
+            `You can buy Reel Director from Bevel Graphics at bevelgraphics.com/shop/reel-director with PayPal, or on Superhive, formerly Blender Market. Standard costs ${reelPrice} and Pro costs ${reelProPrice}, each as a one-time purchase.`,
         },
         {
           question: "What Blender versions does Reel Director support?",
@@ -1447,6 +1448,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 },
 {
   slug: "office-interior-visualization-for-modern-workspaces",
+  updatedAt: "2026-12-30",
   title: "Office Interior Visualization for Modern Workspaces: What Makes a Render Feel Premium?",
   titleRo: "Vizualizare de Interior Office pentru Spatii de Lucru Moderne: Ce Face o Randare sa Para Premium?",
   excerpt:
@@ -1454,7 +1456,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   excerptRo:
     "Afla ce face ca o vizualizare de interior office sa para premium, de la vitraje si iluminare pana la claritatea layout-ului, atmosfera de brand si valoarea comerciala a prezentarii.",
   metaTitle:
-    "Office Interior Visualization for Modern Workspaces | ArchViz Guide",
+    "Office Interior Visualization Guide",
   metaDescription:
     "Learn what makes office interior visualization feel premium for leasing, branding, and workplace presentation, from lighting and glazing to layout clarity.",
   category: "interior visualization",
@@ -1517,6 +1519,18 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       type: "paragraph",
       content:
         "Office interior visualization helps teams align early. It can support design review, help explain a workplace concept to decision-makers, and create stronger presentation images for commercial leasing or brand rollout. A polished render reduces uncertainty and gives the project a clearer visual direction before implementation starts.",
+    },
+    {
+      type: "heading",
+      content: "Office Renders From Our Portfolio",
+    },
+    {
+      type: "links",
+      links: [
+        { label: "Modern Glass Office Interior", url: "/project/modern-glass-office-interior" },
+        { label: "Contemporary Open-Plan Office", url: "/project/contemporary-open-plan-office" },
+        { label: "Creative Studio Office Interior", url: "/project/creative-studio-office-interior" },
+      ],
     },
     {
       type: "faq",
@@ -1615,6 +1629,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 },
 {
   slug: "coffee-shop-interior-visualization-for-brand-presentation",
+  updatedAt: "2026-12-30",
   title: "Coffee Shop Interior Visualization for Brand Presentation and Leasing",
   titleRo: "Vizualizare de Interior pentru Coffee Shop in Prezentari de Brand si Leasing",
   excerpt:
@@ -1622,9 +1637,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   excerptRo:
     "Vezi cum vizualizarea de interior pentru coffee shop ajuta la prezentarea atmosferei de brand, a fluxului de seating, a zonei de servire si a starii hospitality inainte de executie.",
   metaTitle:
-    "Coffee Shop Interior Visualization for Brand Presentation | ArchViz Guide",
+    "Coffee Shop Interior Visualization Guide",
   metaDescription:
-    "Learn how coffee shop interior visualization helps communicate brand atmosphere, seating layout, service flow, and hospitality mood for presentation and leasing.",
+    "How coffee shop interior renders communicate brand atmosphere, seating layout, service flow and mood for presentations, brand rollout and leasing.",
   category: "workflow",
   readTime: 5,
   publishedAt: "2026-05-06",
@@ -1685,6 +1700,17 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       type: "paragraph",
       content:
         "Coffee shop renders can be used in hospitality design reviews, presentation decks, leasing conversations, brand launch material, and social media previews. When the layout and atmosphere are shown clearly, the project feels more tangible and easier to approve.",
+    },
+    {
+      type: "heading",
+      content: "Cafe Renders From Our Portfolio",
+    },
+    {
+      type: "links",
+      links: [
+        { label: "Warm Minimalist Coffee Shop", url: "/project/warm-minimalist-coffee-shop" },
+        { label: "Contemporary Neighborhood Cafe", url: "/project/contemporary-neighborhood-cafe" },
+      ],
     },
     {
       type: "faq",
@@ -1790,9 +1816,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   excerptRo:
     "Afla diferenta dintre o randare de design interior si o vizualizare de concept interior, precum si cand este util fiecare serviciu pentru apartamente, renovari si prezentari imobiliare.",
   metaTitle:
-    "Interior Design Render vs Interior Concept Visualization | ArchViz Guide",
+    "Interior Design Render vs Concept Visualization",
   metaDescription:
-    "Understand the difference between interior design renders and interior concept visualization for apartments, renovations, and real estate presentation. Practical ArchViz guide.",
+    "The difference between an interior design render and an interior concept visualization, and which one to order for apartments, renovations and real estate.",
   category: "interior visualization",
   readTime: 6,
   publishedAt: "2026-05-04",
@@ -1969,6 +1995,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 },
 {
   slug: "floor-plan-to-realistic-3d-render",
+  updatedAt: "2026-12-30",
   title: "How to Turn a Floor Plan Into a Realistic 3D Render",
   titleRo: "Cum Transformi un Plan intr-o Randare 3D Realista",
   excerpt:
@@ -1976,9 +2003,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   excerptRo:
     "Un ghid practic de vizualizare arhitecturala care arata cum un plan, un fisier CAD, o schita sau un PDF devine o randare 3D realista de interior.",
   metaTitle:
-    "How to Turn a Floor Plan Into a Realistic 3D Render | ArchViz Workflow",
+    "How to Turn a Floor Plan Into a 3D Render",
   metaDescription:
-    "See how a floor plan, PDF, or CAD drawing is turned into a realistic 3D render through modeling, materials, lighting, and camera setup in architectural visualization.",
+    "How a floor plan, PDF or CAD drawing becomes a realistic 3D render, step by step: modeling, materials, lighting and camera setup.",
   category: "3D floor plans",
   readTime: 7,
   publishedAt: "2026-05-01",
@@ -2040,6 +2067,19 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       type: "paragraph",
       content:
         "Accuracy comes from correct dimensions, clean modeling, real proportions and a clear understanding of the space. AI references can help with mood, but they cannot replace measured geometry. For architectural visualization, the final render needs to be based on the actual plan.",
+    },
+    {
+      type: "heading",
+      content: "Start With Your Own Floor Plan",
+    },
+    {
+      type: "links",
+      links: [
+        { label: "Warm Stone Modern Villa", url: "/project/warm-stone-modern-villa" },
+        { label: "Tropical Green Marble Villa", url: "/project/tropical-green-marble-villa" },
+        { label: "What to send before starting an architectural visualization project", url: "/blog/what-to-send-before-starting-archviz-project" },
+        { label: "Request a quote for your floor plan", url: "/work-together" },
+      ],
     },
     {
       type: "faq",
@@ -2146,9 +2186,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   excerptRo:
     "O lista clara pentru clienti, cu planuri, masuratori, referinte, fotografii si note de proiect, inainte de inceperea unei vizualizari arhitecturale de interior sau exterior.",
   metaTitle:
-    "What to Send Before Starting an Architectural Visualization Project",
+    "What to Send for an ArchViz Project: Checklist",
   metaDescription:
-    "Use this client checklist before starting an architectural visualization project, including floor plans, measurements, references, photos, and key project notes.",
+    "Client checklist for an architectural visualization project: floor plans, measurements, references, photos and the key notes to send first.",
   category: "client guide",
   readTime: 5,
   publishedAt: "2026-04-28",
@@ -2338,7 +2378,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   excerptRo:
     "Descopera cum explorarea de concept asistata de AI poate accelera vizualizarea de interior prin testarea atmosferei, materialelor, iluminarii si directiei de stil inainte de randarea 3D finala.",
   metaTitle:
-    "How AI Can Speed Up Interior Concept Visualization | ArchViz Guide",
+    "How AI Speeds Up Interior Concept Visualization",
   metaDescription:
     "Learn how AI-assisted concept exploration can speed up interior visualization by helping test mood, materials, lighting, and style before the final 3D render.",
   category: "AI workflow",
@@ -2525,7 +2565,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     "See how mood boards, references, and concept direction are translated into a realistic architectural visualization for interior and residential presentation.",
   excerptRo:
     "Vezi cum moodboard-urile, referintele si directia de concept sunt transformate intr-o vizualizare arhitecturala realista pentru prezentari de interior si rezidential.",
-  metaTitle: "How to Turn a Mood Board Into a 3D Render | ArchViz Workflow",
+  metaTitle: "How to Turn a Mood Board Into a 3D Render",
   metaDescription:
     "Learn how mood boards and visual references are turned into realistic architectural visualization through concept direction, modeling, materials, and lighting.",
   category: "workflow",
@@ -2696,6 +2736,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 },
   {
     slug: "lighting-techniques-for-archviz",
+  updatedAt: "2026-12-30",
     title: "Lighting Techniques That Elevate Architectural Renders",
     titleRo: "Tehnici de Iluminare Care Ridica Nivelul Randarilor Arhitecturale",
     excerpt:
@@ -2703,9 +2744,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerptRo:
       "Descopera tehnici de iluminare pentru vizualizare arhitecturala, inclusiv setup-uri de zi, apus si interior, care fac randarile mai realiste si mai expresive.",
     metaTitle:
-      "Lighting Techniques for Architectural Visualization | ArchViz Guide",
+      "Lighting Techniques for Architectural Renders",
     metaDescription:
-      "Explore architectural visualization lighting techniques for exterior and interior renders, including mood, sun angle, atmosphere, and realistic presentation strategies.",
+      "Lighting techniques for exterior and interior architectural renders: mood, sun angle, atmosphere and the choices that make a render look realistic.",
     category: "lighting",
     readTime: 8,
     publishedAt: "2025-11-15",
@@ -2745,6 +2786,18 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         type: "quote",
         content: "Good lighting in a render does what good lighting does in life - it makes you feel something about the space.",
+      },
+      {
+        type: "heading",
+        content: "See These Lighting Moods in Finished Renders",
+      },
+      {
+        type: "links",
+        links: [
+          { label: "Modern Villa in day, sunset and night light", url: "/project/modern-villa" },
+          { label: "Dark Marble Modern Villa", url: "/project/dark-marble-modern-villa" },
+          { label: "Mediterranean Stone Bedroom", url: "/project/mediterranean-stone-bedroom" },
+        ],
       },
       {
         type: "faq",
@@ -2810,6 +2863,18 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 
 export function getArticleBySlug(slug: string): BlogArticle | undefined {
   return BLOG_ARTICLES.find((article) => article.slug === slug)
+}
+
+// These posts are about Blender but point to no product page.
+const BLENDER_SLUGS = ["how-clay-renders-improve-visual-hooks-for-3d-artists"]
+const isBlenderArticle = (article: BlogArticle) =>
+  article.relatedProduct !== undefined || BLENDER_SLUGS.includes(article.slug)
+
+/** The next posts on the same subject (Blender tools or client renders), wrapping around so every post gets linked. */
+export function getRelatedArticles(article: BlogArticle, count = 2): BlogArticle[] {
+  const group = BLOG_ARTICLES.filter((other) => isBlenderArticle(other) === isBlenderArticle(article))
+  const start = group.indexOf(article) + 1
+  return [...group.slice(start), ...group.slice(0, start - 1)].slice(0, count)
 }
 
 export function getLocalizedArticle(

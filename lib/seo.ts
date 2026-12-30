@@ -8,15 +8,19 @@ import { REEL_DIRECTOR_PATH } from "@/lib/shop/catalog"
 import { AURA_PATH } from "@/lib/shop/product-aura"
 import { LINEPLATE_PATH } from "@/lib/shop/lineplate"
 import { FUZZIFY_PATH } from "@/lib/shop/fuzzify"
+import { NEON_PATH } from "@/lib/shop/neon-garage"
+import { OCEAN_PATH } from "@/lib/shop/ocean-drive"
 
 // Product pages that blog articles can point to, with the schema entity each page declares.
-export const RELATED_PRODUCTS: Record<RelatedProduct, { name: string; path: string; id: string; blurb: string; cta: string }> = {
+export const RELATED_PRODUCTS: Record<RelatedProduct, { name: string; path: string; id: string; type?: "Product"; blurb: string; cta: string }> = {
   standard: { name: "Reel Director", path: REEL_DIRECTOR_PATH, id: `${REEL_DIRECTOR_PATH}#standard`, blurb: "Compare Standard and Pro, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Reel Director features and editions" },
   pro: { name: "Reel Director Pro", path: REEL_DIRECTOR_PATH, id: `${REEL_DIRECTOR_PATH}#pro`, blurb: "Compare Standard and Pro, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Reel Director features and editions" },
   "product-aura": { name: "Product Aura", path: AURA_PATH, id: `${AURA_PATH}#software`, blurb: "Explore reactive scattering, the ten included decorations, compatibility and purchase options.", cta: "Explore Product Aura for Blender" },
   "blender-to-obs": { name: "Blender to OBS", path: "/shop/blender-to-obs", id: "/shop/blender-to-obs#software", blurb: "See the visibility controls, editor sources, platform notes and purchase options.", cta: "Explore Blender to OBS" },
   lineplate: { name: "Lineplate", path: LINEPLATE_PATH, id: `${LINEPLATE_PATH}#software`, blurb: "See the bevel modes, batch camera export, output options and purchase options.", cta: "Explore Lineplate for Blender" },
   fuzzify: { name: "Fuzzify", path: FUZZIFY_PATH, id: `${FUZZIFY_PATH}#software`, blurb: "Compare the six finishes, check Blender compatibility, and buy with PayPal or on Superhive.", cta: "Explore Fuzzify for Blender" },
+  "neon-garage": { name: "Neon Garage", path: NEON_PATH, id: `${NEON_PATH}#product`, type: "Product", blurb: "See all six camera angles, check what is included, and buy with PayPal or on Superhive.", cta: "Explore the Neon Garage scene" },
+  "ocean-drive": { name: "Ocean Drive", path: OCEAN_PATH, id: `${OCEAN_PATH}#product`, type: "Product", blurb: "See the hotels, the three times of day and the Christmas version, and buy with PayPal or on Superhive.", cta: "Explore the Ocean Drive scene" },
 }
 
 export const getRelatedProducts = (article: BlogArticle) =>
@@ -65,6 +69,12 @@ export const getOrganizationJsonLd = ({
   name: SITE_CONFIG.name,
   url: SITE_CONFIG.siteUrl,
   email: SITE_CONFIG.email,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: SITE_CONFIG.email,
+    url: getAbsoluteUrl("/work-together"),
+  },
   logo: getAbsoluteUrl("/apple-icon.png"),
   description,
   areaServed: "Worldwide",
@@ -85,12 +95,13 @@ export const getOrganizationJsonLd = ({
           "3D floor plans",
           "Office visualization",
           "Hospitality visualization",
+          "Blender",
           "Blender addons",
-          "Reel Director",
+          "Blender scenes",
           "3D content creation",
         ]),
   ],
-  sameAs: [SITE_CONFIG.social.instagram, SITE_CONFIG.social.behance, SITE_CONFIG.social.superhive],
+  sameAs: [SITE_CONFIG.social.instagram, SITE_CONFIG.social.behance, SITE_CONFIG.social.superhive, "https://bevelgraphics.gumroad.com"],
 })
 
 export const getBreadcrumbJsonLd = (
@@ -163,7 +174,7 @@ export const getBlogArticleJsonLd = (
     articleSection: article.category,
     keywords: localizedArticle.keywords,
     about: relatedProducts.length ? relatedProducts.map((product) => ({
-      "@type": "SoftwareApplication",
+      "@type": product.type ?? "SoftwareApplication",
       "@id": getAbsoluteUrl(product.id),
       name: product.name,
       url: getAbsoluteUrl(product.path),
@@ -214,6 +225,36 @@ export const getBlogArticleJsonLd = (
   }
 }
 
+/** The architectural visualization services that /work-together takes inquiries for. */
+export const getServicesJsonLd = (
+  services: Array<{ title: string; description: string; features: string[] }>,
+) => {
+  const url = getAbsoluteUrl("/work-together")
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: "Architectural visualization",
+    serviceType: "Architectural visualization",
+    url,
+    provider: { "@id": ORGANIZATION_ID },
+    areaServed: "Worldwide",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Architectural visualization services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+          serviceType: service.features,
+          provider: { "@id": ORGANIZATION_ID },
+        },
+      })),
+    },
+  }
+}
+
 export const getProjectJsonLd = (
   project: Project,
   locale: Locale = "en",
@@ -228,7 +269,16 @@ export const getProjectJsonLd = (
   name: localizedProject.title,
   description: metadata.description,
   url: getAbsoluteUrl(`/project/${project.slug}`),
-  image: localizedProject.images.map((image) => getAbsoluteUrl(image.image)),
+  image: localizedProject.images.map((image) => ({
+    "@type": "ImageObject",
+    contentUrl: getAbsoluteUrl(image.image),
+    name: `${localizedProject.title}: ${image.label}`,
+    caption: image.alt ?? image.label,
+    creditText: SITE_CONFIG.name,
+    copyrightNotice: SITE_CONFIG.name,
+    creator: { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_CONFIG.name },
+  })),
+  dateCreated: localizedProject.year,
   genre: localizedProject.type,
   keywords: [
     ...localizedProject.tools,

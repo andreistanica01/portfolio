@@ -8,6 +8,7 @@ import {
   getProjectById,
   getProjectBySlug,
   getLocalizedProject,
+  getMoreProjects,
   getProjectMetadata,
 } from "@/lib/projects"
 import {
@@ -87,16 +88,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const projectBySlug = getProjectBySlug(slug)
 
   if (projectBySlug) {
-    const moreProjects = PROJECTS.filter(
-      (candidate) => candidate.slug !== projectBySlug.slug,
-    )
-      .slice(0, 3)
+    const moreProjects = getMoreProjects(projectBySlug)
       .map((candidate) => getLocalizedProject(candidate, locale))
     const localizedProject = getLocalizedProject(projectBySlug, locale)
     const projectJsonLd = getProjectJsonLd(projectBySlug, locale)
     const breadcrumbJsonLd = getBreadcrumbJsonLd([
       { name: locale === "ro" ? "Acasa" : "Home", path: "/" },
-      { name: locale === "ro" ? "Portofoliu" : "Portfolio", path: "/" },
       { name: localizedProject.title, path: `/project/${projectBySlug.slug}` },
     ])
 

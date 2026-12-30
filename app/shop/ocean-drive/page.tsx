@@ -20,12 +20,13 @@ const deco = Limelight({ subsets: ["latin"], weight: "400", variable: "--font-od
 const script = Yellowtail({ subsets: ["latin"], weight: "400", variable: "--font-od-script", display: "swap" })
 
 const title = "Ocean Drive: Miami Art Deco Street Scene for Blender"
+const description = "Miami Art Deco street scene for Blender: 14 neon hotels and a full city, with day, sunset and night light, wet roads and a Christmas version for Cycles."
 export const metadata: Metadata = {
-  title: { absolute: `${title} | Bevel Graphics` }, description: OCEAN_DESCRIPTION,
+  title: { absolute: `${title} | Bevel Graphics` }, description,
   keywords: ["Ocean Drive Blender", "Miami street scene", "Vice City 3D environment", "Art Deco buildings Blender", "neon city scene Cycles", "Blender Christmas scene", "Bevel Graphics"],
   alternates: { canonical: OCEAN_PATH },
-  openGraph: { title, description: OCEAN_DESCRIPTION, url: OCEAN_PATH, type: "website", images: [{ url: OCEAN_IMAGE, width: 1920, height: 1080, alt: "Ocean Drive Miami street scene for Blender, split between the neon sunset street and the snowy Christmas version" }] },
-  twitter: { card: "summary_large_image", title, description: OCEAN_DESCRIPTION, images: [OCEAN_IMAGE] },
+  openGraph: { title, description, url: OCEAN_PATH, type: "website", images: [{ url: OCEAN_IMAGE, width: 1920, height: 1080, alt: "Ocean Drive Miami street scene for Blender, split between the neon sunset street and the snowy Christmas version" }] },
+  twitter: { card: "summary_large_image", title, description, images: [OCEAN_IMAGE] },
 }
 
 const price = formatPrice(OCEAN_DRIVE_EDITION.price)
@@ -55,7 +56,7 @@ export default function OceanDrivePage() {
   const availability = checkoutAvailability()
   const canBuy = availability[OCEAN_DRIVE_EDITION.id]
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Product", "@id": `${url}#product`, name: "Ocean Drive – Miami Art Deco Street Scene", url, description: OCEAN_DESCRIPTION, image: [getAbsoluteUrl(OCEAN_IMAGE), ...OCEAN_BUILDINGS.map((building) => getAbsoluteUrl(image(building.file)))], brand: { "@id": ORGANIZATION_ID }, sameAs: [OCEAN_STORE],
+    { "@type": "Product", "@id": `${url}#product`, name: "Ocean Drive – Miami Art Deco Street Scene", url, description: OCEAN_DESCRIPTION, image: [getAbsoluteUrl(OCEAN_IMAGE), ...OCEAN_BUILDINGS.map((building) => getAbsoluteUrl(image(building.file)))], brand: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Bevel Graphics" }, sameAs: [OCEAN_STORE],
       ...(canBuy && availability.environment === "live" ? { offers: { "@type": "Offer", price: OCEAN_DRIVE_EDITION.price, priceCurrency: OCEAN_DRIVE_EDITION.currency, availability: "https://schema.org/InStock", url: `${url}#buy`, seller: { "@id": ORGANIZATION_ID } } } : {}) },
     { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description: OCEAN_DESCRIPTION, dateModified: OCEAN_UPDATED_AT, inLanguage: "en", isPartOf: { "@id": WEBSITE_ID }, mainEntity: { "@id": `${url}#product` } },
     { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: OCEAN_FAQS.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },

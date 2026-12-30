@@ -11,11 +11,12 @@ const img = (name: string) => `/images/ocean-drive-v2/${name}.webp`
 export const OCEAN_DRIVE_ARTICLE: BlogArticle = {
   slug: "ocean-drive-miami-street-scene-blender",
   title: "Ocean Drive 2.0: A Miami Art Deco Street Scene for Blender",
-  metaTitle: "Ocean Drive: Miami Art Deco Street Scene for Blender",
+  metaTitle: "Ocean Drive 2.0: Miami City Scene for Blender",
   metaDescription: "Ocean Drive is a Miami street scene for Blender with 14 neon hotels, a full city, day, sunset and night, and a Christmas version. Setup, render tips and price.",
   excerpt: "Version 2 turns our row of neon hotels into a whole Miami city, with three times of day, wet roads and a separate Christmas file. Here is what is inside and how to get a good render out of it.",
   keywords: ["Ocean Drive Blender scene", "Miami street scene Blender", "Art Deco Blender scene", "Blender city scene", "neon street scene Blender", "Blender Christmas scene", "Vice City style Blender scene", "wet road Blender", "Blender environment Cycles", "Bevel Graphics"],
   category: "lighting", readTime: 8, publishedAt: "2026-12-30", featured: true,
+  relatedProduct: "ocean-drive",
   image: img("cover"),
   imageAlt: "Ocean Drive Miami street scene in Blender at sunset, with neon Art Deco hotels, a classic convertible and palm trees along the boulevard",
   content: [

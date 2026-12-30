@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Blender & Architectural Visualization Blog",
     description: isRomanian
       ? "Blog de vizualizare arhitecturala cu ghiduri despre vizualizare de interior, office si hospitality, planuri 3D, pregatirea materialelor clientului si workflow de randare realista."
-      : "Blender and architectural visualization guides by Bevel Graphics. Explore Fuzzify, Reel Director, Wool Dynamics, clay renders, lighting and 3D project workflows.",
+      : "Practical guides on Blender addons, line art, fur, OBS capture and lighting, plus how floor plans and mood boards become architectural renders.",
     alternates: {
       canonical: "/blog",
     },
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
         : `${SITE_CONFIG.name} Blog | Blender & Architectural Visualization`,
       description: isRomanian
         ? "Citeste ghiduri de vizualizare arhitecturala despre concepte de interior, prezentare office si hospitality, planuri 3D, pregatirea clientului si workflow de randare realista."
-        : "Explore Reel Director, Wool Dynamics, clay renders, lighting and architectural visualization workflows from Bevel Graphics.",
+        : "Practical guides on Blender addons, line art, fur, OBS capture and lighting, plus how floor plans and mood boards become architectural renders.",
       url: `${SITE_CONFIG.siteUrl}/blog`,
       images: [
         {
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
         : `${SITE_CONFIG.name} Blog | Blender & Architectural Visualization`,
       description: isRomanian
         ? "Citeste ghiduri de vizualizare arhitecturala despre concepte de interior, prezentare office si hospitality, planuri 3D, pregatirea clientului si workflow de randare realista."
-        : "Explore Reel Director, Wool Dynamics, clay renders, lighting and architectural visualization workflows from Bevel Graphics.",
+        : "Practical guides on Blender addons, line art, fur, OBS capture and lighting, plus how floor plans and mood boards become architectural renders.",
       images: ["/images/Project_Images/exteriorsunset2.webp"],
     },
   }

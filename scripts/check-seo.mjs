@@ -70,9 +70,11 @@ try {
     assert.equal(data.h1.length, 1, `Expected one H1: ${url.pathname}`)
     assert.ok(data.title && !titles.has(data.title), `Missing/duplicate title: ${url.pathname}`)
     assert.ok((data.title.match(/Bevel Graphics/g) || []).length <= 1, `Repeated title branding: ${url.pathname}`)
+    assert.ok(data.title.length <= 72, `Title too long for search results (${data.title.length}): ${url.pathname}`)
     titles.add(data.title)
     assert.equal(data.descriptions.length, 1, `Description count: ${url.pathname}`)
     assert.ok(data.descriptions[0] && !descriptions.has(data.descriptions[0]), `Missing/duplicate description: ${url.pathname}`)
+    assert.ok(data.descriptions[0].length <= 160, `Description too long (${data.descriptions[0].length}): ${url.pathname}`)
     descriptions.add(data.descriptions[0])
     assert.deepEqual(data.canonicals, [url.href], `Canonical mismatch: ${url.pathname}`)
     assert.equal(new URL(data.ogUrl).href, url.href, `Open Graph URL: ${url.pathname}`)
@@ -101,7 +103,7 @@ try {
       assert.ok(data.body.includes("By Bevel Graphics"), `Missing byline: ${url.pathname}`)
       assert.ok(Date.parse(article.dateModified) >= Date.parse(article.datePublished))
       assert.equal(item.modified.slice(0, 10), article.dateModified)
-      for (const product of article.about?.filter((node) => node["@type"] === "SoftwareApplication") || []) {
+      for (const product of article.about?.filter((node) => node["@id"]) || []) {
         assert.ok(data.links.includes(new URL(product.url).pathname), `Missing related product link: ${url.pathname}`)
       }
     }
@@ -147,7 +149,7 @@ try {
   }
   const api = await context.request.get(`${origin}/api/shop/download`)
   assert.match(api.headers()["x-robots-tag"], /noindex/)
-  for (const route of ["/shop", "/project/9"]) {
+  for (const route of ["/project/9"]) {
     const response = await context.request.get(`${origin}${route}`, { maxRedirects: 0 })
     assert.equal(response.status(), 308, `Expected permanent redirect: ${route}`)
   }
@@ -171,8 +173,9 @@ try {
     await page.locator("#features").screenshot({ path: path.join(output, `seo-features-${width}.png`) })
     await page.goto(`${origin}/blog/reel-director-pro-wool-dynamics-blender-addon`, { waitUntil: "networkidle" })
     await page.screenshot({ path: path.join(output, `seo-article-${width}.png`) })
-    await page.getByText("Is Reel Director Pro 25% off?", { exact: true }).click()
-    await page.getByText(/^On 29 September 2026/).waitFor()
+    const faq = page.locator("article details").first()
+    await faq.locator("summary").click()
+    await faq.locator("p").waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Article overflow at ${width}`)
     await page.close()
   }

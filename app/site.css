@@ -179,6 +179,10 @@ section[id] { scroll-margin-top: 84px; }
 .s-prepare dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 64px; margin-top: 32px; }
 .s-prepare dt { font-size: 20px; font-weight: 600; }
 .s-prepare dd { margin-top: 4px; color: var(--muted-foreground); }
+.s-faq > div { margin: 0; padding: clamp(8px, 1.4vw, 24px) clamp(0px, 1.6vw, 28px); border-radius: var(--s-radius); background: #fff; }
+.s-faq h3 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.05; letter-spacing: -.02em; }
+.s-faq summary { font-size: 20px; }
+.s-faq details p { max-width: 46em; font-size: 18px; }
 
 /* Footer */
 .s-footer-wrap { padding-top: clamp(64px, 7vw, 110px); padding-bottom: var(--s-pad); }

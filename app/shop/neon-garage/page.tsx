@@ -18,13 +18,14 @@ export const dynamic = "force-dynamic"
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-neon", display: "swap" })
 
-const title = "Neon Garage: Automotive Render Environment for Blender"
+const title = "Neon Garage: Car Render Scene for Blender"
+const description = "Pre-lit neon garage for Blender car renders: area lights, editable materials and six ready camera angles. Drop in your car and render with Cycles."
 export const metadata: Metadata = {
-  title: { absolute: `${title} | Bevel Graphics` }, description: NEON_DESCRIPTION,
+  title: { absolute: `${title} | Bevel Graphics` }, description,
   keywords: ["Neon Garage", "Blender car render environment", "automotive studio Blender", "neon garage scene", "Cycles car lighting", "Bevel Graphics"],
   alternates: { canonical: NEON_PATH },
-  openGraph: { title, description: NEON_DESCRIPTION, url: NEON_PATH, type: "website", images: [{ url: NEON_IMAGE, width: 1920, height: 1080, alt: "Neon Garage automotive render environment for Blender with a yellow sports car under violet neon light" }] },
-  twitter: { card: "summary_large_image", title, description: NEON_DESCRIPTION, images: [NEON_IMAGE] },
+  openGraph: { title, description, url: NEON_PATH, type: "website", images: [{ url: NEON_IMAGE, width: 1920, height: 1080, alt: "Neon Garage automotive render environment for Blender with a yellow sports car under violet neon light" }] },
+  twitter: { card: "summary_large_image", title, description, images: [NEON_IMAGE] },
 }
 
 const price = formatPrice(NEON_GARAGE_EDITION.price)
@@ -51,7 +52,7 @@ export default function NeonGaragePage() {
   const availability = checkoutAvailability()
   const canBuy = availability[NEON_GARAGE_EDITION.id]
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Product", "@id": `${url}#product`, name: "Neon Garage – Automotive Render Environment", url, description: NEON_DESCRIPTION, image: [getAbsoluteUrl(NEON_IMAGE), ...NEON_CAMERAS.map((camera) => getAbsoluteUrl(image(camera.file)))], brand: { "@id": ORGANIZATION_ID }, sameAs: [NEON_STORE],
+    { "@type": "Product", "@id": `${url}#product`, name: "Neon Garage – Automotive Render Environment", url, description: NEON_DESCRIPTION, image: [getAbsoluteUrl(NEON_IMAGE), ...NEON_CAMERAS.map((camera) => getAbsoluteUrl(image(camera.file)))], brand: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Bevel Graphics" }, sameAs: [NEON_STORE],
       ...(canBuy && availability.environment === "live" ? { offers: { "@type": "Offer", price: NEON_GARAGE_EDITION.price, priceCurrency: NEON_GARAGE_EDITION.currency, availability: "https://schema.org/InStock", url: `${url}#buy`, seller: { "@id": ORGANIZATION_ID } } } : {}) },
     { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description: NEON_DESCRIPTION, dateModified: NEON_UPDATED_AT, inLanguage: "en", isPartOf: { "@id": WEBSITE_ID }, mainEntity: { "@id": `${url}#product` } },
     { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: NEON_FAQS.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },

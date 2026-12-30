@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   siteUrl: "https://bevelgraphics.com",
   email: "bevel.graphics1@gmail.com",
   tagline: "Architectural Visualization Studio",
-  description: "Professional 3D architectural visualization services including residential interiors, exterior renders, office visualization, hospitality interiors, and photorealistic presentation imagery.",
+  description: "Bevel Graphics is an architectural visualization studio that also makes Blender addons and ready-to-render scenes. The studio creates photorealistic interior renders, exterior renders and 3D floor plans for homes, offices, cafes and real estate.",
   copyright: "2026 All rights reserved",
   termsLabel: "Purchase terms",
   supportLabel: "Email support",
