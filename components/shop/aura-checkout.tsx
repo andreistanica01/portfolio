@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { RegularPrice } from "@/components/shop/regular-price"
+import { AURA_EDITION, formatPrice } from "@/lib/shop/catalog"
 
 export function AuraCheckout({ available }: { available: boolean }) {
   const [accepted, setAccepted] = useState(false)
@@ -26,10 +28,10 @@ export function AuraCheckout({ available }: { available: boolean }) {
     }
   }
   return <div>
-    <p><strong>$8.99 USD</strong> / Product Aura 0.18.3 and all ten decoration assets.</p>
+    <p><strong>{formatPrice(AURA_EDITION.price)} USD</strong> <RegularPrice edition={AURA_EDITION} /> / Product Aura 0.18.3 and all ten decoration assets.</p>
     {available ? <>
       <p><label><input type="checkbox" checked={accepted} onChange={event => setAccepted(event.target.checked)} disabled={busy} /> I agree to the <Link href="/shop/terms">purchase terms</Link> and request immediate digital delivery.</label></p>
-      <button className="aura-button" disabled={!accepted || busy} onClick={checkout}>{busy ? "Opening PayPal..." : "Pay with PayPal - $8.99 USD"}</button>
+      <button className="aura-button" disabled={!accepted || busy} onClick={checkout}>{busy ? "Opening PayPal..." : `Pay with PayPal - ${formatPrice(AURA_EDITION.price)} USD`}</button>
     </> : <p>Direct PayPal checkout is temporarily unavailable. Purchase on Gumroad below.</p>}
     {error && <p role="alert">{error}</p>}
   </div>

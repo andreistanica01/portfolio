@@ -11,6 +11,14 @@ import { LINEPLATE_ARTICLE } from "@/lib/lineplate-article"
 import { BLENDER_LIVESTREAM_ARTICLE } from "@/lib/blender-livestream-article"
 import { NEON_GARAGE_ARTICLE } from "@/lib/neon-garage-article"
 import { ONE_SCENE_TWO_LOOKS_ARTICLE } from "@/lib/one-scene-two-looks-article"
+import { REEL_EDITIONS, isOnSale, priceText, type PricedEdition } from "@/lib/shop/catalog"
+
+const priceTextRo = (edition: PricedEdition) => {
+  const usd = (value: string) => `${value.replace(".", ",")} USD`
+  return isOnSale(edition) ? `${usd(edition.price)} (redus de la ${usd(edition.regularPrice)})` : usd(edition.price)
+}
+const [reelPrice, reelProPrice] = REEL_EDITIONS.map(priceText)
+const [reelPriceRo, reelProPriceRo] = REEL_EDITIONS.map(priceTextRo)
 
 export type RelatedProduct = "standard" | "pro" | "product-aura" | "blender-to-obs" | "lineplate" | "fuzzify"
 
@@ -154,7 +162,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     {
       type: "quote",
       content:
-        "Reel Director is available directly from Bevel Graphics: Standard costs $16.99 USD and Pro costs $22.99 USD, each as a one-time purchase. The addon is also available on Superhive; marketplace pricing may differ.",
+        `Reel Director is available directly from Bevel Graphics: Standard costs ${reelPrice} and Pro costs ${reelProPrice}, each as a one-time purchase. The addon is also available on Superhive.`,
     },
     {
       type: "links",
@@ -387,7 +395,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         {
           question: "How much does Reel Director Pro cost?",
           answer:
-            "Reel Director Pro costs $22.99 USD as a one-time purchase from the Bevel Graphics shop. Standard costs $16.99 USD. The addon is also available on Superhive, where marketplace pricing may differ.",
+            `Reel Director Pro costs ${reelProPrice} as a one-time purchase from the Bevel Graphics shop. Standard costs ${reelPrice}. The addon is also available on Superhive.`,
         },
         {
           question: "Is Reel Director Pro useful for archviz artists?",
@@ -436,7 +444,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     {
       type: "quote",
       content:
-        "Reel Director este disponibil direct de la Bevel Graphics: Standard costa 16,99 USD, iar Pro costa 22,99 USD, fiecare cu plata unica. Addonul este disponibil si pe Superhive, unde preturile pot fi diferite.",
+        `Reel Director este disponibil direct de la Bevel Graphics: Standard costa ${reelPriceRo}, iar Pro costa ${reelProPriceRo}, fiecare cu plata unica. Addonul este disponibil si pe Superhive.`,
     },
     {
       type: "links",
@@ -669,7 +677,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         {
           question: "Cat costa Reel Director Pro?",
           answer:
-            "Reel Director Pro costa 22,99 USD cu plata unica in magazinul Bevel Graphics. Standard costa 16,99 USD. Addonul este disponibil si pe Superhive, unde preturile pot fi diferite.",
+            `Reel Director Pro costa ${reelProPriceRo} cu plata unica in magazinul Bevel Graphics. Standard costa ${reelPriceRo}. Addonul este disponibil si pe Superhive.`,
         },
         {
           question: "Reel Director Pro este util pentru artistii archviz?",

@@ -3,6 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { ArrowUpRight, LoaderCircle, LockKeyhole, ShoppingBag } from "lucide-react"
+import { RegularPrice } from "@/components/shop/regular-price"
 import { formatPrice, getEdition, PRODUCT_LINKS, type EditionId } from "@/lib/shop/catalog"
 
 type Props = {
@@ -44,7 +45,7 @@ export function ProductCheckout({ edition, available, environment, extraStores =
     <section className="buy-option" aria-labelledby={`${edition}-paypal`}>
       <p className="store-kicker"><LockKeyhole size={14} /> Direct from Bevel Graphics</p>
       <h3 id={`${edition}-paypal`}>Pay with PayPal</h3>
-      <p className="buy-price"><strong>{formatPrice(product.price)}</strong> USD / one-time</p>
+      <p className="buy-price"><strong>{formatPrice(product.price)}</strong> <RegularPrice edition={product} /> USD / one-time</p>
       {available ? <>
         {environment === "sandbox" && <p className="buy-note">Test checkout. No real payment will be taken.</p>}
         <label className="buy-terms"><input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} disabled={busy} /> <span>I agree to the <Link href="/shop/terms">purchase terms</Link> and request immediate digital delivery.</span></label>

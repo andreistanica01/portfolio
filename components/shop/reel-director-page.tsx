@@ -7,6 +7,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Box, Camera, Check, ChevronDown, C
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { SITE_CONFIG } from "@/lib/content"
+import { RegularPrice } from "@/components/shop/regular-price"
 import { REEL_DESCRIPTION, REEL_EDITIONS, REEL_FAQS, SUPERHIVE_URL, formatPrice, getEdition, type EditionId } from "@/lib/shop/catalog"
 
 type Availability = Record<EditionId, boolean> & { environment: "sandbox" | "live" }
@@ -153,7 +154,7 @@ export function ReelDirectorPage({ availability }: { availability: Availability 
           <div className="rd-pricing-grid">{REEL_EDITIONS.map((item) => <article key={item.id} id={item.id} className={`rd-price-card ${item.id === "pro" ? "rd-price-pro" : ""}`}>
             <div className="rd-price-top"><span>{item.id === "pro" ? "THE COMPLETE CREATIVE TOOLKIT" : "THE EVERYDAY CONTENT TOOLKIT"}</span>{item.id === "pro" && <Sparkles size={21} />}</div>
             <h3>{item.name}</h3><p className="rd-price-description">{item.description}</p>
-            <div className="rd-price"><strong>{formatPrice(item.price)}</strong><div><span>USD / one-time</span></div></div>
+            <div className="rd-price"><strong>{formatPrice(item.price)}</strong><div><RegularPrice edition={item} /><span>USD / one-time</span></div></div>
             <button className={`rd-button rd-buy ${item.id === "standard" ? "rd-button-outline" : ""}`} onClick={() => openCheckout(item.id)}>Buy {item.name} <ArrowUpRight size={19} /></button>
             <a href={SUPERHIVE_URL} target="_blank" rel="noopener noreferrer" className="rd-text-link rd-price-alt">or buy on Superhive <ArrowUpRight size={14} /></a>
             <ul>{item.features.map((text) => <li key={text}><Check size={17} /><span>{text}</span></li>)}</ul>
@@ -180,7 +181,7 @@ export function ReelDirectorPage({ availability }: { availability: Availability 
     <Dialog open={edition !== null} onOpenChange={(open) => { if (!open && !pending) setEdition(null) }}><DialogContent className="rd-checkout-dialog" showCloseButton={!pending} onCloseAutoFocus={(event) => { event.preventDefault(); checkoutTrigger.current?.focus() }}>
       <DialogTitle>Make it yours.</DialogTitle><DialogDescription>One-time purchase. Your next Blender workflow.</DialogDescription>
       {selected && <>
-        <div className="rd-checkout-summary"><div><Clapperboard size={24} /><div><strong>{selected.name}</strong><span>Blender addon / digital download</span></div></div><strong>{formatPrice(selected.price)}<small>USD</small></strong></div>
+        <div className="rd-checkout-summary"><div><Clapperboard size={24} /><div><strong>{selected.name}</strong><span>Blender addon / digital download</span></div></div><strong><RegularPrice edition={selected} /> {formatPrice(selected.price)}<small>USD</small></strong></div>
         <p className="rd-checkout-compatibility">Blender 4.2-5.2. {edition === "pro" && "Wool Dynamics requires Blender 5.2. "}Includes 12 months of support and updates.</p>
         {availability[selected.id] ? <>
           {availability.environment === "sandbox" && <p className="rd-notice">Test checkout. No real payment will be taken.</p>}

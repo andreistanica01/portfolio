@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
+import { Fragment } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
+import { RegularPrice } from "@/components/shop/regular-price"
 import { AURA_EDITION, FUZZIFY_EDITION, LINEPLATE_EDITION, NEON_GARAGE_EDITION, OBS_EDITION, OCEAN_DRIVE_EDITION, REEL_DIRECTOR_PATH, REEL_EDITIONS, REEL_IMAGE, formatPrice } from "@/lib/shop/catalog"
 import { FUZZIFY_IMAGE, FUZZIFY_PATH } from "@/lib/shop/fuzzify"
 import { NEON_IMAGE, NEON_PATH } from "@/lib/shop/neon-garage"
@@ -23,13 +25,13 @@ export const metadata: Metadata = {
 
 export default function ShopPage() {
   const products = [
-    { name: "Fuzzify", path: FUZZIFY_PATH, image: FUZZIFY_IMAGE, tag: "New / Rug, yarn & fur", text: "Cover any model in rug pile, yarn loops or fur and keep its colors. Whole scenes in one click, and fully reversible.", detail: `${formatPrice(FUZZIFY_EDITION.price)} / PayPal or Superhive` },
-    { name: "Lineplate", path: LINEPLATE_PATH, image: LINEPLATE_IMAGE, tag: "New / Technical illustration", text: "Turn Blender models into clean line art for manuals and product docs. Automatic bevel lines, batch camera export and transparent PNGs.", detail: `${formatPrice(LINEPLATE_EDITION.price)} / PayPal or Superhive` },
-    { name: "Ocean Drive", path: OCEAN_PATH, image: OCEAN_IMAGE, tag: "New / Miami street scene", text: "Art Deco hotels, custom neon and palm-lined streets with sunset and night setups. A Vice City backdrop, ready for Cycles.", detail: `${formatPrice(OCEAN_DRIVE_EDITION.price)} / PayPal or Superhive` },
-    { name: "Reel Director", path: REEL_DIRECTOR_PATH, image: REEL_IMAGE, tag: "Animation & scene breakdowns", text: "Turn finished Blender scenes into new content with camera moves, clay renders and creative surface tools.", detail: `Standard ${formatPrice(REEL_EDITIONS[0].price)} / Pro ${formatPrice(REEL_EDITIONS[1].price)} / PayPal or Superhive` },
-    { name: "Blender to OBS", path: "/shop/blender-to-obs", image: "/images/blender-to-obs/cover.webp", tag: "Clean viewport capture", text: "Keep your working tools while controlling the audience view. Capture your viewport and separate Blender editors in OBS.", detail: `${formatPrice(OBS_EDITION.price)} / PayPal or Superhive` },
-    { name: "Neon Garage", path: NEON_PATH, image: NEON_IMAGE, tag: "Automotive render environment", text: "A pre-lit garage with neon strips, editable materials and six camera angles. Drop in your car and render with Cycles.", detail: `${formatPrice(NEON_GARAGE_EDITION.price)} / PayPal or Superhive` },
-    { name: "Product Aura", path: AURA_PATH, image: `${AURA_IMAGE_ROOT}product-aura.webp`, tag: "Reactive scattering", text: "Build a world around your hero. Live decoration layouts, two asset slots, and ten included ingredients.", detail: `${formatPrice(AURA_EDITION.price)} / PayPal, Superhive or Gumroad` },
+    { name: "Fuzzify", path: FUZZIFY_PATH, image: FUZZIFY_IMAGE, tag: "New / Rug, yarn & fur", text: "Cover any model in rug pile, yarn loops or fur and keep its colors. Whole scenes in one click, and fully reversible.", editions: [FUZZIFY_EDITION], stores: "PayPal or Superhive" },
+    { name: "Lineplate", path: LINEPLATE_PATH, image: LINEPLATE_IMAGE, tag: "New / Technical illustration", text: "Turn Blender models into clean line art for manuals and product docs. Automatic bevel lines, batch camera export and transparent PNGs.", editions: [LINEPLATE_EDITION], stores: "PayPal or Superhive" },
+    { name: "Ocean Drive", path: OCEAN_PATH, image: OCEAN_IMAGE, tag: "New / Miami street scene", text: "Art Deco hotels, custom neon and palm-lined streets with sunset and night setups. A Vice City backdrop, ready for Cycles.", editions: [OCEAN_DRIVE_EDITION], stores: "PayPal or Superhive" },
+    { name: "Reel Director", path: REEL_DIRECTOR_PATH, image: REEL_IMAGE, tag: "Animation & scene breakdowns", text: "Turn finished Blender scenes into new content with camera moves, clay renders and creative surface tools.", editions: REEL_EDITIONS, stores: "PayPal or Superhive" },
+    { name: "Blender to OBS", path: "/shop/blender-to-obs", image: "/images/blender-to-obs/cover.webp", tag: "Clean viewport capture", text: "Keep your working tools while controlling the audience view. Capture your viewport and separate Blender editors in OBS.", editions: [OBS_EDITION], stores: "PayPal or Superhive" },
+    { name: "Neon Garage", path: NEON_PATH, image: NEON_IMAGE, tag: "Automotive render environment", text: "A pre-lit garage with neon strips, editable materials and six camera angles. Drop in your car and render with Cycles.", editions: [NEON_GARAGE_EDITION], stores: "PayPal or Superhive" },
+    { name: "Product Aura", path: AURA_PATH, image: `${AURA_IMAGE_ROOT}product-aura.webp`, tag: "Reactive scattering", text: "Build a world around your hero. Live decoration layouts, two asset slots, and ten included ingredients.", editions: [AURA_EDITION], stores: "PayPal, Superhive or Gumroad" },
   ]
   return <div className="store-page">
     <ShopNavigation />
@@ -53,7 +55,7 @@ export default function ShopPage() {
             <p className="store-kicker">{product.tag}</p>
             <h2><Link href={product.path}>{product.name}<ArrowUpRight size={25} /></Link></h2>
             <p>{product.text}</p>
-            <span>{product.detail}</span>
+            <span>{product.editions.map((edition) => <Fragment key={edition.id}>{product.editions.length > 1 && `${edition.label} `}{formatPrice(edition.price)} <RegularPrice edition={edition} /> / </Fragment>)}{product.stores}</span>
           </div>
         </article>)}
       </div>

@@ -6,12 +6,14 @@ export const SUPERHIVE_URL =
   "https://superhivemarket.com/products/reel-director-automate-instagram-tiktok-yt-shorts-"
 
 // Direct-store prices; PayPal and product metadata use these server-side totals.
+// price is what PayPal charges and follows Superhive's current price. regularPrice is Superhive's list price.
+// When the Superhive sale ends, set price to the same value as regularPrice; pages then hide the crossed-out price.
 export const REEL_EDITIONS = [
   {
     id: "standard",
     name: "Reel Director",
     label: "Standard",
-    price: "16.99",
+    price: "13.59", regularPrice: "16.99",
     currency: "USD",
     description: "Your everyday toolkit for turning finished scenes into fresh content.",
     downloadEnv: "REEL_DIRECTOR_DOWNLOAD_URL",
@@ -29,7 +31,7 @@ export const REEL_EDITIONS = [
     id: "pro",
     name: "Reel Director Pro",
     label: "Pro",
-    price: "22.99",
+    price: "19.19", regularPrice: "23.99",
     currency: "USD",
     description: "The full toolkit, with more control over every shot and surface.",
     downloadEnv: "REEL_DIRECTOR_PRO_DOWNLOAD_URL",
@@ -47,25 +49,25 @@ export const REEL_EDITIONS = [
 
 export const AURA_EDITION = {
   id: "product-aura", name: "Product Aura", label: "Product Aura",
-  price: "8.99", currency: "USD", description: "Reactive scattering and ten included assets for Blender.",
+  price: "7.19", regularPrice: "8.99", currency: "USD", description: "Reactive scattering and ten included assets for Blender.",
   downloadEnv: "PRODUCT_AURA_DOWNLOAD_URL", blobKeyEnv: "PRODUCT_AURA_BLOB_KEY",
   filename: "product-aura-0.18.3.zip",
 } as const
 export const OBS_EDITION = {
   id: "blender-to-obs", name: "Blender to OBS", label: "Blender to OBS",
-  price: "2.00", currency: "USD", description: "Clean viewport capture from Blender to OBS Studio.",
+  price: "1.60", regularPrice: "2.00", currency: "USD", description: "Clean viewport capture from Blender to OBS Studio.",
   downloadEnv: "BLENDER_TO_OBS_DOWNLOAD_URL", blobKeyEnv: "BLENDER_TO_OBS_BLOB_KEY",
   filename: "blender-to-obs.zip",
 } as const
 export const LINEPLATE_EDITION = {
   id: "lineplate", name: "Lineplate", label: "Lineplate",
-  price: "8.99", currency: "USD", description: "Technical line illustrations from Blender models.",
+  price: "7.19", regularPrice: "8.99", currency: "USD", description: "Technical line illustrations from Blender models.",
   downloadEnv: "LINEPLATE_DOWNLOAD_URL", blobKeyEnv: "LINEPLATE_BLOB_KEY",
   filename: "lineplate-0.3.2.zip",
 } as const
 export const NEON_GARAGE_EDITION = {
   id: "neon-garage", name: "Neon Garage", label: "Neon Garage",
-  price: "2.99", currency: "USD", description: "Pre-lit automotive render environment for Blender.",
+  price: "2.39", regularPrice: "2.99", currency: "USD", description: "Pre-lit automotive render environment for Blender.",
   downloadEnv: "NEON_GARAGE_DOWNLOAD_URL", blobKeyEnv: "NEON_GARAGE_BLOB_KEY",
   filename: "neon-garage.zip",
 } as const
@@ -75,10 +77,9 @@ export const OCEAN_DRIVE_EDITION = {
   downloadEnv: "OCEAN_DRIVE_DOWNLOAD_URL", blobKeyEnv: "OCEAN_DRIVE_BLOB_KEY",
   filename: "ocean-drive.zip",
 } as const
-// price is charged by PayPal and matches the current Superhive price; set it to regularPrice when that sale ends.
 export const FUZZIFY_EDITION = {
   id: "fuzzify", name: "Fuzzify", label: "Fuzzify",
-  price: "8.45", regularPrice: "13.00", currency: "USD", description: "Rug, yarn and fur finishes for Blender models.",
+  price: "8.80", regularPrice: "11.00", currency: "USD", description: "Rug, yarn and fur finishes for Blender models.",
   downloadEnv: "FUZZIFY_DOWNLOAD_URL", blobKeyEnv: "FUZZIFY_BLOB_KEY",
   filename: "fuzzify-0.5.0.zip",
 } as const
@@ -100,6 +101,17 @@ export const PRODUCT_LINKS: Record<EditionId, { path: string; superhive: string;
 }
 export function getEdition(id: string) {
   return SHOP_PRODUCTS.find((edition) => edition.id === id)
+}
+
+export type PricedEdition = { price: string; regularPrice?: string }
+
+export function isOnSale(edition: PricedEdition): edition is { price: string; regularPrice: string } {
+  return edition.regularPrice !== undefined && Number(edition.regularPrice) > Number(edition.price)
+}
+
+/** Price for running text, such as "$7.19 (on sale from $8.99)". */
+export function priceText(edition: PricedEdition) {
+  return isOnSale(edition) ? `${formatPrice(edition.price)} (on sale from ${formatPrice(edition.regularPrice)})` : formatPrice(edition.price)
 }
 
 export function formatPrice(value: string) {
