@@ -5,8 +5,8 @@ const ORIGIN = "https://bevelgraphics.com"
 const KEY = "52ad9db4e1e1c39e916e4ca3b26be143"
 const DAY = 24 * 60 * 60 * 1000
 
-/** Pages whose sitemap date is within the last two days. */
-export function changedUrls(sitemap, now) {
+/** Pages whose sitemap date is within the last two days. Not exported: Netlify rejects plugin exports that are not events. */
+function changedUrls(sitemap, now) {
   return [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].flatMap(([, entry]) => {
     const url = entry.match(/<loc>(.*?)<\/loc>/)?.[1]
     const modified = Date.parse(entry.match(/<lastmod>(.*?)<\/lastmod>/)?.[1] ?? "")
