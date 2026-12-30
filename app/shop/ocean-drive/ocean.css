@@ -49,12 +49,11 @@
 .od-mood img{display:block;width:100%;height:100%;object-fit:cover}
 .od-mood figcaption{position:absolute;left:22px;bottom:18px;font-family:var(--font-od-deco),Georgia,serif;font-size:clamp(18px,2.4vw,30px);color:#fff;text-shadow:0 2px 18px #000c}
 .od-mood figcaption span{display:block;font-family:var(--font-od-script),cursive;font-size:.75em;color:var(--od-cyan)}
-#od-mood-sunset:checked~.od-postcard-wrap .od-mood-sunset,#od-mood-dusk:checked~.od-postcard-wrap .od-mood-dusk,#od-mood-night:checked~.od-postcard-wrap .od-mood-night,#od-mood-day:checked~.od-postcard-wrap .od-mood-day{opacity:1}
+#od-mood-sunset:checked~.od-postcard-wrap .od-mood-sunset,#od-mood-night:checked~.od-postcard-wrap .od-mood-night,#od-mood-day:checked~.od-postcard-wrap .od-mood-day{opacity:1}
 #od-mood-sunset:checked~.od-mood-tabs .od-tab-sunset{color:#1b0a18;background:var(--od-orange);border-color:var(--od-orange);box-shadow:0 0 22px -4px var(--od-orange)}
-#od-mood-dusk:checked~.od-mood-tabs .od-tab-dusk{color:#1b0a18;background:var(--od-pink);border-color:var(--od-pink);box-shadow:0 0 22px -4px var(--od-pink)}
 #od-mood-night:checked~.od-mood-tabs .od-tab-night{color:#0c0820;background:var(--od-cyan);border-color:var(--od-cyan);box-shadow:0 0 22px -4px var(--od-cyan)}
 #od-mood-day:checked~.od-mood-tabs .od-tab-day{color:#0c1a16;background:var(--od-mint);border-color:var(--od-mint);box-shadow:0 0 22px -4px var(--od-mint)}
-#od-mood-sunset:focus-visible~.od-mood-tabs .od-tab-sunset,#od-mood-dusk:focus-visible~.od-mood-tabs .od-tab-dusk,#od-mood-night:focus-visible~.od-mood-tabs .od-tab-night,#od-mood-day:focus-visible~.od-mood-tabs .od-tab-day{outline:2px solid var(--od-text);outline-offset:3px}
+#od-mood-sunset:focus-visible~.od-mood-tabs .od-tab-sunset,#od-mood-night:focus-visible~.od-mood-tabs .od-tab-night,#od-mood-day:focus-visible~.od-mood-tabs .od-tab-day{outline:2px solid var(--od-text);outline-offset:3px}
 
 /* Floating chips around the postcard, and the word-by-word statement */
 .od-chip-a{left:-34px;top:12%}
@@ -78,6 +77,7 @@
 /* Hotel row: postcards with a pastel frame */
 .od-hotels{padding-block:120px;background:linear-gradient(180deg,var(--od-bg) 0%,#1a0f30 50%,var(--od-bg) 100%)}
 .od-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.od-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .od-card{margin:0;padding:8px 8px 0;background:#fff3ea;border-radius:3px;box-shadow:0 24px 40px -28px #000;transition:transform .25s ease,box-shadow .25s ease}
 .od-card:nth-child(4n+2){transform:rotate(.8deg)}
 .od-card:nth-child(4n+3){transform:rotate(-.7deg)}
@@ -129,6 +129,7 @@
 
 @media(max-width:1000px){
   .od-features,.od-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .od-grid-three{grid-template-columns:minmax(0,1fr)}
   .od-specs-wrap,.od-faq{grid-template-columns:1fr;gap:40px}
 }
 @media(max-width:700px){
@@ -140,6 +141,7 @@
   .od-statement{padding-block:0 76px}
   .od-features{grid-template-columns:1fr}
   .od-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .od-grid-three{grid-template-columns:minmax(0,1fr)}
   .od-card{padding:5px 5px 0}
   .od-card figcaption{font-size:14px;padding:7px 2px 9px}
   .od-mood figcaption{left:12px;bottom:10px;font-size:16px}
