@@ -13,7 +13,7 @@ import { AURA_EDITION } from "@/lib/shop/catalog"
 export const dynamic = "force-dynamic"
 
 const title = "Product Aura: Reactive Scattering Addon for Blender"
-const description = "Create reactive product scenes in Blender with Product Aura. Mix two decoration sources, control the fill and explore ten included assets. Buy with PayPal or on Superhive."
+const description = "Blender addon for reactive product scenes: decorations move around your hero object, with fill presets and ten included assets. PayPal or Superhive."
 export const metadata: Metadata = {
   title: { absolute: `${title} | Bevel Graphics` }, description,
   keywords: ["Product Aura", "Blender scattering addon", "reactive product scatter", "Blender product visualization", "Bevel Graphics", "Geometry Nodes decorations"],

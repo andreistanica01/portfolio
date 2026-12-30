@@ -3,21 +3,27 @@ import { NoiseOverlay } from "@/components/noise-overlay"
 import { SiteNavbar } from "@/components/site-navbar"
 import { HowItWorks } from "@/components/work-together/how-it-works"
 import { WhatToPrepare } from "@/components/work-together/what-to-prepare"
+import { FAQBlock } from "@/components/blog/faq-block"
 import { ProjectForm } from "@/components/work-together/project-form"
 import { SITE_CONFIG } from "@/lib/content"
 import { getRequestLocale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/locale-dictionary"
-import { getOpenGraphLocale } from "@/lib/seo"
+import { WORK_TOGETHER_FAQS } from "@/lib/work-together-faqs"
+import { getBreadcrumbJsonLd, getOpenGraphLocale, getServicesJsonLd, serializeJsonLd } from "@/lib/seo"
+
+const quoteTitle = "Get an Architectural Render Quote"
+const quoteDescription =
+  "Request a quote for interior renders, exterior renders or 3D floor plans. Send a plan or a simple sketch and get a price and timeline within 24 hours."
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale()
   const isRomanian = locale === "ro"
 
   return {
-    title: isRomanian ? "Colaborare" : "Work Together",
+    title: isRomanian ? "Colaborare" : quoteTitle,
     description: isRomanian
       ? "Porneste proiectul tau de vizualizare arhitecturala si cere o oferta pentru interioare rezidentiale, exterioare de lux, vizualizare office, randari hospitality si imagini de prezentare."
-      : "Start your architectural visualization project and request a quote for residential interiors, luxury exteriors, office visualization, hospitality renders, and presentation visuals.",
+      : quoteDescription,
     alternates: {
       canonical: "/work-together",
     },
@@ -25,10 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: getOpenGraphLocale(locale),
       title: isRomanian
         ? "Colaborare | Bevel Graphics"
-        : "Work Together | Bevel Graphics",
+        : `${quoteTitle} | Bevel Graphics`,
       description: isRomanian
         ? "Cere o oferta pentru servicii de vizualizare arhitecturala, inclusiv interioare rezidentiale, exterioare de lux, office, hospitality si imagini fotorealiste de prezentare."
-        : "Request a quote for architectural visualization services including residential interiors, luxury exteriors, office visualization, hospitality renders, and presentation visuals.",
+        : quoteDescription,
       url: `${SITE_CONFIG.siteUrl}/work-together`,
       images: [
         {
@@ -43,10 +49,10 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: isRomanian
         ? "Colaborare | Bevel Graphics"
-        : "Work Together | Bevel Graphics",
+        : `${quoteTitle} | Bevel Graphics`,
       description: isRomanian
         ? "Cere o oferta pentru servicii de vizualizare arhitecturala, inclusiv interioare rezidentiale, exterioare de lux, office, hospitality si imagini fotorealiste de prezentare."
-        : "Request a quote for architectural visualization services including residential interiors, luxury exteriors, office visualization, hospitality renders, and presentation visuals.",
+        : quoteDescription,
       images: ["/images/Project_Images/greenmarble1.webp"],
     },
   }
@@ -54,10 +60,23 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function WorkTogetherPage() {
   const locale = await getRequestLocale()
-  const { workTogetherContent, siteConfig } = getDictionary(locale)
+  const { workTogetherContent, servicesSection, siteConfig } = getDictionary(locale)
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      getServicesJsonLd(servicesSection.items),
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_CONFIG.siteUrl}/work-together#faq`,
+        mainEntity: WORK_TOGETHER_FAQS.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })),
+      },
+      getBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: quoteTitle, path: "/work-together" }]),
+    ],
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <NoiseOverlay />
 
       <SiteNavbar activePage="workTogether" />
@@ -97,6 +116,12 @@ export default async function WorkTogetherPage() {
 
       {/* What to Prepare */}
       <WhatToPrepare />
+
+      <section id="faq" className="py-16 md:py-24 px-4 md:px-6 lg:px-12">
+        <div className="max-w-3xl mx-auto">
+          <FAQBlock faqs={WORK_TOGETHER_FAQS} />
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="border-t border-border py-6 md:py-8 px-4 md:px-6 lg:px-12">

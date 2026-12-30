@@ -14,8 +14,8 @@ import { LINEPLATE_PATH, LINEPLATE_IMAGE } from "@/lib/shop/lineplate"
 import { getAbsoluteUrl, getBreadcrumbJsonLd, serializeJsonLd } from "@/lib/seo"
 import "./store.css"
 
-const title = "Blender Addons & Scenes: Line Art, Capture, Scattering & Animation"
-const description = "Blender addons by Bevel Graphics: Fuzzify rugs and fur, Lineplate line art, Blender to OBS viewport capture, Product Aura scattering, Reel Director animation, plus the Neon Garage and Ocean Drive render scenes. Buy with PayPal or on Superhive."
+const title = "Blender Addons & Ready-to-Render Scenes"
+const description = "Blender addons for line art, rugs and fur, reels, scattering and OBS capture, plus ready-to-render city and garage scenes. Buy with PayPal or on Superhive."
 export const metadata: Metadata = {
   title: { absolute: `${title} | Bevel Graphics` }, description,
   alternates: { canonical: "/shop" },

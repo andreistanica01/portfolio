@@ -9,6 +9,9 @@ import { FUZZIFY_IMAGE, FUZZIFY_PATH, FUZZIFY_UPDATED_AT } from "@/lib/shop/fuzz
 import { NEON_IMAGE, NEON_PATH, NEON_UPDATED_AT } from "@/lib/shop/neon-garage"
 import { OCEAN_IMAGE, OCEAN_PATH, OCEAN_UPDATED_AT } from "@/lib/shop/ocean-drive"
 
+// Last real change to the homepage, quote page and project pages. Update it only when those pages change.
+const PAGES_UPDATED_AT = new Date("2026-12-30")
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_CONFIG.siteUrl}${FUZZIFY_PATH}`, lastModified: new Date(FUZZIFY_UPDATED_AT), images: [`${SITE_CONFIG.siteUrl}${FUZZIFY_IMAGE}`], changeFrequency: "monthly", priority: 0.95 },
@@ -38,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: SITE_CONFIG.siteUrl,
+      lastModified: PAGES_UPDATED_AT,
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -49,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_CONFIG.siteUrl}/work-together`,
+      lastModified: PAGES_UPDATED_AT,
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -56,7 +61,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((project) => ({
     url: `${SITE_CONFIG.siteUrl}/project/${project.slug}`,
-    images: [new URL(project.previewImage, SITE_CONFIG.siteUrl).toString()],
+    lastModified: PAGES_UPDATED_AT,
+    images: project.images.filter((item) => item.type === "image").map((item) => new URL(item.image, SITE_CONFIG.siteUrl).toString()),
     changeFrequency: "monthly",
     priority: 0.8,
   }))

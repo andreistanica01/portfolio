@@ -12,6 +12,7 @@ import {
   getArticleMetadata,
   getArticleBySlug,
   getLocalizedArticle,
+  getRelatedArticles,
 } from "@/lib/blog-data"
 import { getRequestLocale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/locale-dictionary"
@@ -98,11 +99,8 @@ export default async function ArticlePage({ params }: PageProps) {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   }).format(new Date(date))
 
-  // Get related articles (same category, excluding current)
-  const relatedArticles = BLOG_ARTICLES
-    .filter((a) => a.category === articleRaw.category && a.slug !== articleRaw.slug)
+  const relatedArticles = getRelatedArticles(articleRaw)
     .map((related) => getLocalizedArticle(related, locale))
-    .slice(0, 2)
   const articleJsonLd = getBlogArticleJsonLd(articleRaw, locale)
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: locale === "ro" ? "Acasa" : "Home", path: "/" },

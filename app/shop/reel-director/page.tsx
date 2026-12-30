@@ -62,7 +62,7 @@ export default function Page() {
         } : {}),
       })),
       { "@type": "FAQPage", "@id": `${url}#faq`, isPartOf: { "@id": `${url}#webpage` }, inLanguage: "en", mainEntity: REEL_FAQS.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) },
-      getBreadcrumbJsonLd([{ name: SITE_CONFIG.name, path: "/" }, { name: "Reel Director", path: REEL_DIRECTOR_PATH }]),
+      getBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }, { name: "Reel Director", path: REEL_DIRECTOR_PATH }]),
     ],
   }
   return <>

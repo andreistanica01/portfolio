@@ -69,9 +69,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic warm stone modern villa architectural visualization with luxury exterior, marble kitchen, spa bathroom, and living room created in Blender",
     imageAltRo:
       "Vizualizare arhitecturala fotorealista pentru o vila moderna din piatra, cu exterior de lux, bucatarie cu marmura, baie tip spa si living realizata in Blender",
-    metaTitle: "Warm Stone Modern Villa | Luxury ArchViz Project",
+    metaTitle: "Warm Stone Modern Villa 3D Renders",
     metaDescription:
-      "Luxury modern villa architectural visualization featuring warm stone, oak wood, marble finishes, poolside exterior, and photorealistic Blender interior and exterior renders.",
+      "Photorealistic renders of a modern villa in warm stone and oak: poolside exterior, marble kitchen, spa-style bathroom and living room, made in Blender.",
     images: [
       {
         type: "image",
@@ -129,9 +129,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic classic luxury villa architectural visualization with grand exterior facade, elegant kitchen, bathroom, and formal living room created in Blender",
     imageAltRo:
       "Vizualizare arhitecturala fotorealista pentru o vila clasica de lux, cu fatada grandioasa, bucatarie eleganta, baie si living formal, realizata in Blender",
-    metaTitle: "Classic Elegant Villa | Luxury ArchViz Project",
+    metaTitle: "Classic Elegant Villa 3D Renders",
     metaDescription:
-      "Luxury classic villa architectural visualization featuring stone detailing, arched openings, marble finishes, elegant interiors, and photorealistic Blender exterior and interior renders.",
+      "Photorealistic renders of a classic luxury villa: columned stone facade, carved wood kitchen, marble bathroom and formal living room, made in Blender.",
     images: [
       {
         type: "image",
@@ -189,7 +189,7 @@ export const PROJECTS: Project[] = [
       "Photorealistic warm minimalist glass villa exterior and interior architectural visualization with luxury kitchen, living room, and bathroom created in Blender",
     imageAltRo:
       "Vizualizare arhitecturala fotorealista pentru o vila minimalista cu sticla, cu bucatarie, living si baie de lux realizate in Blender",
-    metaTitle: "Warm Minimalist Glass Villa | Luxury ArchViz Project",
+    metaTitle: "Warm Minimalist Glass Villa 3D Renders",
     metaDescription:
       "Luxury minimalist glass villa visualization with warm interiors, oak wood, natural stone, garden landscaping, and photorealistic Blender renders.",
     images: [
@@ -249,9 +249,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic Calacatta marble modern villa exterior and interior architectural visualization with luxury kitchen, living room, and bathroom created in Blender",
     imageAltRo:
       "Vizualizare arhitecturala fotorealista pentru o vila moderna cu marmura Calacatta, bucatarie, living si baie de lux realizate in Blender",
-    metaTitle: "Calacatta Marble Modern Villa | Luxury ArchViz Project",
+    metaTitle: "Calacatta Marble Modern Villa 3D Renders",
     metaDescription:
-      "Luxury modern villa architectural visualization featuring Calacatta marble, walnut wood, glass walls, warm lighting, and photorealistic Blender exterior and interior renders. ArchViz portfolio project by a 3D visualization artist in Bucharest, Romania.",
+      "Photorealistic renders of a modern villa in Calacatta marble and walnut: evening exterior, living room, kitchen and bathroom, made in Blender.",
     images: [
       {
         type: "image",
@@ -309,9 +309,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic dark marble modern villa architectural visualization with luxury exterior, living room, kitchen, and bathroom renders created in Blender",
     imageAltRo:
       "Vizualizare arhitecturala fotorealista pentru o vila moderna cu marmura inchisa, exterior de lux, living, bucatarie si baie realizate in Blender",
-    metaTitle: "Dark Marble Modern Villa | Luxury Exterior ArchViz Project",
+    metaTitle: "Dark Marble Modern Villa 3D Renders",
     metaDescription:
-      "Luxury modern villa visualization with dark marble cladding, walnut wood, glass walls, and warm lighting across polished exterior and interior presentation renders.",
+      "Photorealistic renders of a modern villa in dark marble and walnut: exterior, living room, kitchen and bathroom with warm recessed lighting, made in Blender.",
     images: [
       {
         type: "image",
@@ -369,9 +369,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic tropical green marble villa architectural visualization with luxury exterior, bedroom, living room, and bathroom renders",
     imageAltRo:
       "Vizualizare arhitecturala fotorealista pentru o vila tropicala cu marmura verde, exterior de lux, dormitor, living si baie",
-    metaTitle: "Tropical Green Marble Villa | Luxury ArchViz Portfolio Project",
+    metaTitle: "Tropical Green Marble Villa 3D Renders",
     metaDescription:
-      "Luxury tropical villa visualization featuring green marble, oak wood, bronze accents, large glass openings, and lush landscaping across premium exterior and interior renders.",
+      "Photorealistic renders of a tropical villa in green marble, oak and bronze: lush landscaping, large glass openings and interiors, made in Blender.",
     images: [
       {
         type: "image",
@@ -437,9 +437,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic modern office interior architectural visualization with glass meeting rooms, oak desks, lounge seating, and soft natural daylight created in Blender",
     imageAltRo:
       "Vizualizare fotorealista de birou modern cu sali de meeting din sticla, birouri din stejar si lumina naturala delicata realizata in Blender",
-    metaTitle: "Modern Glass Office Interior | Office ArchViz Project",
+    metaTitle: "Modern Glass Office Interior 3D Renders",
     metaDescription:
-      "Modern office interior visualization with glass meeting rooms, oak finishes, soft daylight, and photorealistic workspace presentation for commercial interiors and leasing marketing.",
+      "Office interior visualization with glass meeting rooms, oak finishes and soft daylight. Photorealistic renders for commercial interiors and leasing.",
     images: [
       {
         type: "image",
@@ -473,9 +473,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic contemporary open-plan office interior visualization with glass meeting rooms, oak desks, lounge seating, and integrated ceiling lighting created in Blender",
     imageAltRo:
       "Vizualizare fotorealista de birou open-space contemporan cu sali de meeting din sticla, birouri din stejar si iluminare integrata",
-    metaTitle: "Contemporary Open-Plan Office | Office ArchViz Project",
+    metaTitle: "Contemporary Open-Plan Office 3D Renders",
     metaDescription:
-      "Contemporary open-plan office visualization featuring glass meeting rooms, oak finishes, integrated lighting, and photorealistic commercial workspace presentation.",
+      "Open-plan office visualization with glass meeting rooms, oak finishes and integrated lighting. Photorealistic renders for workspace presentation.",
     images: [
       {
         type: "image",
@@ -509,9 +509,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic creative studio office interior visualization with oak worktables, lounge seating, slatted wood walls, and glass meeting space created in Blender",
     imageAltRo:
       "Vizualizare fotorealista de studio creativ cu mese din stejar, zona lounge, pereti riflati si spatiu de meeting din sticla realizata in Blender",
-    metaTitle: "Creative Studio Office Interior | Office ArchViz Project",
+    metaTitle: "Creative Studio Office Interior 3D Renders",
     metaDescription:
-      "Creative studio office visualization featuring oak worktables, lounge seating, glass partitions, and warm contemporary workspace design rendered photorealistically in Blender.",
+      "Creative studio office visualization with oak worktables, lounge seating and glass partitions in a warm contemporary space. Rendered in Blender.",
     images: [
       {
         type: "image",
@@ -545,7 +545,7 @@ export const PROJECTS: Project[] = [
       "Photorealistic warm minimalist coffee shop interior visualization with wood counter, pastry display, soft seating, and natural daylight created in Blender",
     imageAltRo:
       "Vizualizare fotorealista de coffee shop minimalist, cu bar din lemn, vitrina de patiserie, seating confortabil si lumina naturala",
-    metaTitle: "Warm Minimalist Coffee Shop | Hospitality ArchViz Project",
+    metaTitle: "Warm Minimalist Coffee Shop 3D Renders",
     metaDescription:
       "Warm minimalist coffee shop visualization with wood finishes, pastry display, soft seating, pendant lighting, and photorealistic hospitality presentation.",
     images: [
@@ -581,9 +581,9 @@ export const PROJECTS: Project[] = [
       "Photorealistic contemporary cafe interior visualization with warm wood finishes, marble tables, pendant lights, and espresso counter created in Blender",
     imageAltRo:
       "Vizualizare fotorealista de cafe contemporan, cu finisaje din lemn, mese din marmura, corpuri suspendate si bar de espresso realizata in Blender",
-    metaTitle: "Contemporary Neighborhood Cafe | Hospitality ArchViz Project",
+    metaTitle: "Contemporary Neighborhood Cafe 3D Renders",
     metaDescription:
-      "Contemporary cafe interior visualization featuring warm wood finishes, marble seating, pendant lighting, espresso counter, and photorealistic hospitality presentation.",
+      "Cafe interior visualization with warm wood, marble seating, pendant lighting and an espresso counter. Photorealistic renders for hospitality design.",
     images: [
       {
         type: "image",
@@ -617,9 +617,9 @@ export const PROJECTS: Project[] = [
       "Modern luxury villa exterior architectural visualization with warm wood cladding, pool reflections, and day, sunset, and night render variations",
     imageAltRo:
       "Vizualizare arhitecturala de exterior pentru o vila moderna de lux, cu placari din lemn, reflexii in piscina si variante de zi, apus si noapte",
-    metaTitle: "Modern Villa | Exterior Architectural Visualization Project",
+    metaTitle: "Modern Villa Exterior Renders, Day to Night",
     metaDescription:
-      "Exterior architectural visualization of a modern luxury villa with warm wood cladding, dark facade panels, pool reflections, landscaping, and day-to-night lighting studies.",
+      "Exterior renders of a modern villa with wood cladding, dark facade panels and pool reflections, shown in day, sunset and night light.",
     images: [
       {
         type: "image",
@@ -666,9 +666,9 @@ export const PROJECTS: Project[] = [
       "Mediterranean-inspired bedroom interior visualization with natural stone walls, soft lighting, and warm minimalist styling",
     imageAltRo:
       "Vizualizare de dormitor cu inspiratie mediteraneana, pereti din piatra naturala, lumina delicata si stil minimal cald",
-    metaTitle: "Mediterranean Stone Bedroom | Interior Visualization Project",
+    metaTitle: "Mediterranean Stone Bedroom 3D Renders",
     metaDescription:
-      "Interior visualization of a Mediterranean-inspired bedroom with natural stone walls, soft lighting, and warm minimal styling created for residential ArchViz presentation.",
+      "Bedroom visualization with natural stone walls, soft lighting and warm minimal styling in a Mediterranean mood. Photorealistic interior renders.",
     images: [
       {
         type: "image",
@@ -701,9 +701,9 @@ export const PROJECTS: Project[] = [
       "High-detail Julietta H6 automotive visualization with accurate body proportions, refined surfacing, and studio-style lighting",
     imageAltRo:
       "Vizualizare auto Julietta H6 cu detaliu ridicat, proportii precise ale caroseriei si iluminare de studio",
-    metaTitle: "Julietta H6 | Automotive Visualization Portfolio Project",
+    metaTitle: "Julietta H6 Automotive 3D Renders",
     metaDescription:
-      "Automotive visualization of the Julietta H6 featuring high-detail modeling, accurate proportions, refined materials, and controlled studio lighting for a premium presentation.",
+      "Automotive visualization of the Julietta H6: high-detail modeling, accurate proportions, refined materials and controlled studio lighting.",
     images: [
       { type: "image", label: "Render 1", image: "/images/Project_Images/purple3.webp" },
       { type: "image", label: "Render 2", image: "/images/Project_Images/green5.webp" },
@@ -738,9 +738,9 @@ export const PROJECTS: Project[] = [
       "Detailed Audi R8 steering wheel visualization with precise hard-surface modeling, metallic finishes, and close-up product presentation lighting",
     imageAltRo:
       "Vizualizare detaliata a unui volan inspirat de Audi R8, cu modelare hard-surface precisa, finisaje metalice si iluminare de produs",
-    metaTitle: "Audi R8 Steering Wheel | Hard-Surface Visualization Project",
+    metaTitle: "Audi R8 Steering Wheel 3D Renders",
     metaDescription:
-      "High-detail steering wheel visualization inspired by the Audi R8, created with precise hard-surface modeling, realistic materials, and premium close-up presentation lighting.",
+      "Detailed 3D visualization of a steering wheel inspired by the Audi R8: precise hard-surface modeling, realistic materials and close-up studio lighting.",
     images: [
       { type: "image", label: "Render 1", image: "/images/Project_Images/steering1.webp" },
       { type: "image", label: "Render 2", image: "/images/Project_Images/steering2.webp" },
@@ -755,6 +755,12 @@ export const getProjectById = (id: string) =>
 
 export const getProjectBySlug = (slug: string) =>
   PROJECTS.find((project) => project.slug === slug)
+
+/** The next projects in the list, wrapping around, so every project page gets linked and similar work stays together. */
+export const getMoreProjects = (project: Project, count = 3) => {
+  const start = PROJECTS.indexOf(project) + 1
+  return [...PROJECTS.slice(start), ...PROJECTS.slice(0, start - 1)].slice(0, count)
+}
 
 export function getLocalizedProject(project: Project, locale: Locale): Project {
   if (locale !== "ro") {

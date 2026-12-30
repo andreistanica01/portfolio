@@ -10,6 +10,10 @@ The public canonical origin is `https://bevelgraphics.com`. The site serves Engl
 - Product descriptions, comparison details and FAQ answers are present in the initial HTML. Feature tabs remain interactive, and article FAQs use native disclosure controls.
 - Blog articles show the publisher, publication date and any real update date. The two Reel Director articles link to the product page and identify the edition discussed in structured data.
 - The sitemap contains canonical public pages and image URLs. Unknown modification dates are omitted. Set `updatedAt` when materially updating an article; do not change dates just to imply freshness.
+- Keep page titles at 72 characters or fewer, including " | Bevel Graphics", and descriptions at 160 or fewer. `npm run test:seo` checks both. Product pages have a short search description that is separate from the longer on-page one.
+- "Related articles" and "More projects" wrap around their lists (`getRelatedArticles`, `getMoreProjects`), so every article and project keeps links from other pages. Keep similar projects next to each other in `lib/projects.ts`.
+- The questions on `/work-together` come from `lib/work-together-faqs.ts`, which also feeds that page's FAQ data.
+- After a production deploy, `netlify/plugins/indexnow` sends pages with a sitemap date from the last two days to IndexNow (Bing, Yandex and others; not Google). It reads the public sitemap and never fails a deploy. The key file in `public/` is public by design. `PAGES_UPDATED_AT` in `app/sitemap.ts` dates the homepage, quote page and project pages.
 - Checkout and terms pages have explicit `noindex` metadata. API routes are disallowed in robots.txt and send an `X-Robots-Tag` header. These crawl controls are not access controls; payment and download authorization is handled separately.
 - The `*` robots rule permits crawling of public content, including search crawlers used by AI services. No special AI file, invented review, rating or unsupported product claim is used.
 

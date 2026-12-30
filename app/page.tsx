@@ -6,17 +6,23 @@ import { getDictionary } from "@/lib/locale-dictionary"
 import { PROJECTS } from "@/lib/projects"
 import { getCollectionPageJsonLd, getOpenGraphLocale, serializeJsonLd } from "@/lib/seo"
 
+const homeTitle = `${SITE_CONFIG.name} | Architectural Renders & Blender Addons`
+const homeDescription =
+  "Photorealistic interior and exterior renders and 3D floor plans for architects and real estate, plus addons and ready-to-render scenes for Blender artists."
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale()
   const isRomanian = locale === "ro"
 
   return {
-    title: isRomanian
-      ? "Portofoliu Vizualizare Arhitecturala"
-      : "Architectural Visualization Portfolio",
+    title: {
+      absolute: isRomanian
+        ? `${SITE_CONFIG.name} | Portofoliu Vizualizare Arhitecturala`
+        : homeTitle,
+    },
     description: isRomanian
       ? "Portofoliu de vizualizare arhitecturala cu vile de lux, interioare rezidentiale, vizualizare office, randari hospitality si imagini fotorealiste pentru prezentari de design si real estate."
-      : "Architectural visualization portfolio featuring luxury villas, residential interiors, office visualization, hospitality renders, and presentation imagery for design and real estate marketing.",
+      : homeDescription,
     alternates: {
       canonical: "/",
     },
@@ -24,10 +30,10 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: getOpenGraphLocale(locale),
       title: isRomanian
         ? `${SITE_CONFIG.name} | Portofoliu Vizualizare Arhitecturala`
-        : `${SITE_CONFIG.name} | Architectural Visualization Portfolio`,
+        : homeTitle,
       description: isRomanian
         ? "Exploreaza proiecte de vizualizare arhitecturala pentru vile de lux, interioare rezidentiale, office, hospitality si imagini fotorealiste de prezentare."
-        : "Explore architectural visualization work across luxury villas, residential interiors, office spaces, hospitality concepts, and photorealistic presentation imagery.",
+        : homeDescription,
       url: SITE_CONFIG.siteUrl,
       images: [
         {
@@ -42,10 +48,10 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: isRomanian
         ? `${SITE_CONFIG.name} | Portofoliu Vizualizare Arhitecturala`
-        : `${SITE_CONFIG.name} | Architectural Visualization Portfolio`,
+        : homeTitle,
       description: isRomanian
         ? "Exploreaza proiecte de vizualizare arhitecturala pentru vile de lux, interioare rezidentiale, office, hospitality si imagini fotorealiste de prezentare."
-        : "Explore architectural visualization work across luxury villas, residential interiors, office spaces, hospitality concepts, and photorealistic presentation imagery.",
+        : homeDescription,
       images: ["/images/Project_Images/elegantvilla1.webp"],
     },
   }

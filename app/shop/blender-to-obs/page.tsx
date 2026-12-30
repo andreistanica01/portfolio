@@ -17,15 +17,16 @@ import "./obs.css"
 export const dynamic = "force-dynamic"
 
 const title = "Blender to OBS: Clean Viewport Capture Addon"
+const description = "Send a clean Blender viewport to OBS Studio while you keep your working tools. Output-only visibility controls and separate editor sources on Windows."
 const STREAM_GUIDE = "/blog/stream-blender-live-on-twitch-and-youtube-with-obs"
 const price = formatPrice(OBS_EDITION.price)
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties
 
 export const metadata: Metadata = {
-  title: { absolute: `${title} | Bevel Graphics` }, description: OBS_DESCRIPTION,
+  title: { absolute: `${title} | Bevel Graphics` }, description,
   alternates: { canonical: OBS_PATH },
-  openGraph: { title, description: OBS_DESCRIPTION, url: OBS_PATH, type: "website", images: [{ url: OBS_IMAGE, width: 2000, height: 1000, alt: "Blender to OBS clean viewport capture" }] },
-  twitter: { card: "summary_large_image", title, description: OBS_DESCRIPTION, images: [OBS_IMAGE] },
+  openGraph: { title, description, url: OBS_PATH, type: "website", images: [{ url: OBS_IMAGE, width: 2000, height: 1000, alt: "Blender to OBS clean viewport capture" }] },
+  twitter: { card: "summary_large_image", title, description, images: [OBS_IMAGE] },
 }
 
 // What the creator keeps in Blender versus what the audience receives in OBS.
