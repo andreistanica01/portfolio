@@ -45,12 +45,12 @@ const baseSession = { kind: "checkout", orderId, edition: "pro", amount: "16.50"
 
 test("Product Aura has isolated delivery and a signed $8.99 purchase", () => {
   const product = load("lib/shop/catalog.ts").getEdition("product-aura")
-  assert.equal(product.price, "8.99")
+  assert.equal(product.price, "7.19")
   assert.equal(product.currency, "USD")
   assert.equal(product.blobKeyEnv, "PRODUCT_AURA_BLOB_KEY")
   const session = { ...baseSession, edition: product.id, amount: product.price }
   assert.equal(security.readSession(security.signSession(session, secret), secret).edition, "product-aura")
-  const order = { id: orderId, purchase_units: [{ custom_id: "reel-director:product-aura", amount: { value: "8.99", currency_code: "USD" } }] }
+  const order = { id: orderId, purchase_units: [{ custom_id: "reel-director:product-aura", amount: { value: "7.19", currency_code: "USD" } }] }
   assert.equal(security.matchesOrder(order, session), true)
   assert.equal(security.matchesOrder(order, { ...session, edition: "pro" }), false)
   assert.equal(security.matchesOrder(order, { ...session, amount: "1.00" }), false)
@@ -58,7 +58,7 @@ test("Product Aura has isolated delivery and a signed $8.99 purchase", () => {
 
 test("Blender to OBS, Lineplate, Neon Garage, Ocean Drive and Fuzzify have their own prices, delivery keys and signed sessions", () => {
   const catalog = load("lib/shop/catalog.ts")
-  for (const [id, price, key] of [["blender-to-obs", "2.00", "BLENDER_TO_OBS_BLOB_KEY"], ["lineplate", "8.99", "LINEPLATE_BLOB_KEY"], ["neon-garage", "2.99", "NEON_GARAGE_BLOB_KEY"], ["ocean-drive", "12.99", "OCEAN_DRIVE_BLOB_KEY"], ["fuzzify", "8.45", "FUZZIFY_BLOB_KEY"]]) {
+  for (const [id, price, key] of [["blender-to-obs", "1.60", "BLENDER_TO_OBS_BLOB_KEY"], ["lineplate", "7.19", "LINEPLATE_BLOB_KEY"], ["neon-garage", "2.39", "NEON_GARAGE_BLOB_KEY"], ["ocean-drive", "15.99", "OCEAN_DRIVE_BLOB_KEY"], ["fuzzify", "8.80", "FUZZIFY_BLOB_KEY"]]) {
     const product = catalog.getEdition(id)
     assert.equal(product.price, price)
     assert.equal(product.blobKeyEnv, key)
@@ -107,12 +107,12 @@ afterEach(() => {
   Object.assign(process.env, originalEnv)
 })
 
-test("direct-store editions use regular prices without sale pricing", () => {
+test("direct-store editions charge the Superhive sale price and keep the regular price", () => {
   assert.deepEqual(REEL_EDITIONS.map(({ id, price }) => ({ id, price })), [
-    { id: "standard", price: "16.99" },
-    { id: "pro", price: "22.99" },
+    { id: "standard", price: "13.59" },
+    { id: "pro", price: "19.19" },
   ])
-  assert.ok(REEL_EDITIONS.every(edition => !("regularPrice" in edition)))
+  assert.deepEqual(REEL_EDITIONS.map(edition => edition.regularPrice), ["16.99", "23.99"])
 })
 
 test("signed sessions reject tampering, expiry, wrong secrets and weak signing keys", () => {
@@ -170,7 +170,7 @@ test("create order uses the catalog price and sets an HttpOnly signed session", 
     if (url.startsWith("https://storage.example.com")) return new Response(null, { headers: { "Content-Type": "application/zip" } })
     assert.equal(url, "https://api-m.sandbox.paypal.com/v2/checkout/orders")
     const sent = JSON.parse(options.body)
-    assert.equal(sent.purchase_units[0].amount.value, "22.99")
+    assert.equal(sent.purchase_units[0].amount.value, "19.19")
     assert.equal(sent.purchase_units[0].amount.currency_code, "USD")
     assert.equal(sent.purchase_units[0].items[0].category, "DIGITAL_GOODS")
     assert.equal(sent.payment_source.paypal.experience_context.return_url, "https://shop.example.com/shop/reel-director/checkout")
@@ -181,7 +181,7 @@ test("create order uses the catalog price and sets an HttpOnly signed session", 
   assert.equal(response.status, 200)
   assert.match(response.headers.get("set-cookie"), /HttpOnly/)
   assert.match(response.headers.get("set-cookie"), /Secure/)
-  assert.equal(security.readSession(response.cookies.get("rd_checkout").value, secret).amount, "22.99")
+  assert.equal(security.readSession(response.cookies.get("rd_checkout").value, secret).amount, "19.19")
 })
 
 test("capture cannot be triggered by an order ID without its valid session", async () => {
@@ -306,7 +306,7 @@ test("a configured sandbox order does not require personal seller fields", async
   mockNetwork(async (url, options) => {
     assert.equal(checked, true)
     assert.equal(url, "https://api-m.sandbox.paypal.com/v2/checkout/orders")
-    assert.equal(JSON.parse(options.body).purchase_units[0].amount.value, "22.99")
+    assert.equal(JSON.parse(options.body).purchase_units[0].amount.value, "19.19")
     return Response.json({ id: orderId, links: [{ rel: "payer-action", href: `https://www.sandbox.paypal.com/checkoutnow?token=${orderId}` }] })
   })
   assert.equal((await createOrder(request("/api/shop/paypal", { edition: "pro", acceptedTerms: true }))).status, 200)

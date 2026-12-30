@@ -1,11 +1,13 @@
 import type { BlogArticle } from "@/lib/blog-data"
-import { OCEAN_STORE } from "@/lib/shop/ocean-drive"
+import { OCEAN_DRIVE_EDITION, priceText } from "@/lib/shop/catalog"
+import { OCEAN_PATH, OCEAN_STORE } from "@/lib/shop/ocean-drive"
 
 const OCEAN_TOUR = "https://bevel-graphics-assets.pages.dev/ocean-drive/"
 const OCEAN_GUIDE = `${OCEAN_TOUR}docs/`
+const price = priceText(OCEAN_DRIVE_EDITION)
 const img = (name: string) => `/images/ocean-drive-v2/${name}.webp`
 
-// Facts are for version 2.0 (26 December 2026). The price is Superhive's, checked on the date given in the text.
+// Facts are for version 2.0 (26 December 2026). Prices come from the shop catalog; update the date next to them when they change.
 export const OCEAN_DRIVE_ARTICLE: BlogArticle = {
   slug: "ocean-drive-miami-street-scene-blender",
   title: "Ocean Drive 2.0: A Miami Art Deco Street Scene for Blender",
@@ -29,10 +31,10 @@ export const OCEAN_DRIVE_ARTICLE: BlogArticle = {
       "Adjustable: Road Wetness in both files, Puddle Seed in the main file and Winter Level in the Christmas file.",
       "Blender version: 5.3 recommended, 5.2 supported. Older versions change the lighting or cannot open the files.",
       "Render engine: Cycles. EEVEE is fine for quick previews of the main file, but not for the Christmas file.",
-      "Price: $15.99 on Superhive as of 30 December 2026, on sale from $19.99. Version 2.0 is a free update for existing Superhive owners.",
+      `Price: ${price} as of 30 December 2026, one-time for both scenes, with PayPal on bevelgraphics.com or through Superhive. Version 2.0 is a free update for existing Superhive owners.`,
       "License: royalty free for personal and client renders. You cannot resell or redistribute the scene files.",
     ] },
-    { type: "links", links: [{ label: "Get Ocean Drive on Superhive", url: OCEAN_STORE }] },
+    { type: "links", links: [{ label: "Get Ocean Drive", url: OCEAN_PATH }] },
     { type: "heading", content: "What is new in version 2?" },
     { type: "paragraph", content: "The first version was a row of hotels by the sea. Version 2 reworks those hotels and builds a city around them. Blocks of buildings and real streets now continue around both bends in the road, so you can turn the camera without finding the edge of the scene. The beach is new too, with paler sand, dune grass, umbrellas, a lifeguard tower and boats on the water." },
     { type: "image", src: img("city-behind-hotels"), alt: "Aerial daytime view of the Ocean Drive Blender scene with pastel hotels, palm trees and a full city skyline behind them", caption: "Version 2 fills the space behind the hotels with a full city, from the beach to the skyline." },
@@ -104,12 +106,13 @@ export const OCEAN_DRIVE_ARTICLE: BlogArticle = {
       { question: "Can I use Ocean Drive for commercial work?", answer: "Yes. The license is royalty free and covers personal and client renders. You cannot resell or redistribute the scene files themselves." },
       { question: "Is Ocean Drive game ready?", answer: "No. It is a high-poly scene for still renders and animation, not a real-time game asset with LODs." },
       { question: "Is Ocean Drive an official Vice City or GTA map?", answer: "No. It is an independent Miami street scene by Bevel Graphics and has no connection to Rockstar Games or Grand Theft Auto. The cars are original designs with no real brands or badges." },
-      { question: "Is the Christmas version sold separately?", answer: "No. The Superhive download of version 2.0 includes both scene files, Ocean Drive and Ocean Drive Christmas." },
-      { question: "How much does Ocean Drive cost?", answer: "As of 30 December 2026, Ocean Drive costs $15.99 on Superhive, on sale from $19.99. It includes 12 months of support and product updates." },
+      { question: "Is the Christmas version sold separately?", answer: "No. The version 2.0 download includes both scene files, Ocean Drive and Ocean Drive Christmas." },
+      { question: "How much does Ocean Drive cost?", answer: `As of 30 December 2026, Ocean Drive costs ${price} as a one-time purchase. That includes both scene files. You can pay with PayPal on bevelgraphics.com or buy it on Superhive.` },
     ] },
     { type: "heading", content: "Get Ocean Drive" },
-    { type: "paragraph", content: "Ocean Drive 2.0 is available on Superhive with both scene files. The interactive tour shows all 16 buildings and every time of day, and the user guide covers lighting, cameras, render settings and editing the street." },
+    { type: "paragraph", content: "Ocean Drive 2.0 is available from our shop with PayPal, or through Superhive. Both scene files are included. The interactive tour shows all 16 buildings and every time of day, and the user guide covers lighting, cameras, render settings and editing the street." },
     { type: "links", links: [
+      { label: "Buy Ocean Drive from Bevel Graphics", url: OCEAN_PATH },
       { label: "Ocean Drive on Superhive", url: OCEAN_STORE },
       { label: "Ocean Drive interactive tour", url: OCEAN_TOUR },
       { label: "Ocean Drive user guide", url: OCEAN_GUIDE },

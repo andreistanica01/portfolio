@@ -1,10 +1,10 @@
 import type { BlogArticle } from "@/lib/blog-data"
-import { FUZZIFY_EDITION, LINEPLATE_EDITION, formatPrice } from "@/lib/shop/catalog"
+import { FUZZIFY_EDITION, LINEPLATE_EDITION, priceText } from "@/lib/shop/catalog"
 import { FUZZIFY_BLOG_PATH, FUZZIFY_IMAGE_ROOT, FUZZIFY_PATH, FUZZIFY_STORE, FUZZIFY_VERSION } from "@/lib/shop/fuzzify"
 import { LINEPLATE_BLOG_PATH, LINEPLATE_IMAGE_ROOT, LINEPLATE_PATH, LINEPLATE_STORE, LINEPLATE_VERSION } from "@/lib/shop/lineplate"
 
-const linePrice = formatPrice(LINEPLATE_EDITION.price)
-const fuzzPrice = formatPrice(FUZZIFY_EDITION.price)
+const linePrice = priceText(LINEPLATE_EDITION)
+const fuzzPrice = priceText(FUZZIFY_EDITION)
 const img = (name: string) => `/images/one-scene-two-looks/${name}.webp`
 
 export const ONE_SCENE_TWO_LOOKS_ARTICLE: BlogArticle = {
@@ -35,7 +35,7 @@ export const ONE_SCENE_TWO_LOOKS_ARTICLE: BlogArticle = {
       ["Result", "Still PNG images with DPI data", "A finish inside your scene, for stills and animation"],
       ["Renders with", "Cycles and Freestyle", "Cycles or EEVEE"],
       ["Blender version", "5.2 recommended", "4.2 or newer, 5.2 or newer for fur"],
-      ["Price in our shop", `${linePrice} one-time`, `${fuzzPrice} one-time`],
+      ["Price in our shop", `${linePrice}, one-time`, `${fuzzPrice}, one-time`],
     ] },
     { type: "heading", content: "Look one: line art with Lineplate" },
     { type: "paragraph", content: "Lineplate reads the shape of your model and draws its contours, creases and bevels. Materials and lighting don't matter, so there is nothing to set up first. That makes it a good fit for assembly steps, spare-part sheets and any page that will be printed in black and white." },
@@ -86,7 +86,7 @@ export const ONE_SCENE_TWO_LOOKS_ARTICLE: BlogArticle = {
       { question: "Will either addon change my original scene?", answer: "Lineplate renders a temporary copy and leaves your objects, materials and cameras untouched. Fuzzify adds its finish to your objects using copies of your materials, and Restore All puts the originals back." },
       { question: "Which Blender version do I need for both?", answer: `Blender 5.2 or newer runs everything in both addons, including fur. Lineplate ${LINEPLATE_VERSION} also runs in Blender 5.1. In Fuzzify ${FUZZIFY_VERSION}, the yarn finishes and Rug Shader work from Blender 4.2.` },
       { question: "Can Lineplate or Fuzzify make animations?", answer: "Fuzzify can: its finishes follow armatures, shape keys and moving modifiers in playback and in the final render. Lineplate exports still PNG images, one per camera." },
-      { question: "How much do Lineplate and Fuzzify cost?", answer: `In the Bevel Graphics shop, Lineplate is ${linePrice} and Fuzzify is ${fuzzPrice}. Both are one-time purchases, sold separately, with PayPal on bevelgraphics.com. They are also sold on Superhive, where prices can differ during a sale.` },
+      { question: "How much do Lineplate and Fuzzify cost?", answer: `In the Bevel Graphics shop, Lineplate is ${linePrice} and Fuzzify is ${fuzzPrice}. Both are one-time purchases, sold separately, with PayPal on bevelgraphics.com. They are also sold on Superhive.` },
     ] },
     { type: "heading", content: "Get the addons" },
     { type: "links", links: [

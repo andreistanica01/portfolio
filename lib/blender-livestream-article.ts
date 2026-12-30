@@ -1,4 +1,5 @@
 import type { BlogArticle } from "@/lib/blog-data"
+import { OBS_EDITION, priceText } from "@/lib/shop/catalog"
 import { OBS_BLOG_PATH, OBS_DOCS, OBS_PATH, OBS_STORE } from "@/lib/shop/blender-to-obs"
 
 export const BLENDER_LIVESTREAM_ARTICLE: BlogArticle = {
@@ -21,7 +22,7 @@ export const BLENDER_LIVESTREAM_ARTICLE: BlogArticle = {
       "Separate editor sources: add an open Shader Editor, Timeline, Outliner or other editor as its own OBS source.",
       "Output-only visibility: choose which overlays, gizmos and interface elements reach OBS without hiding them in your Blender workspace.",
       "Apple Silicon has a separate, slower experimental preview without editor capture or screencast keys.",
-      "Price: $2 one-time, with PayPal on bevelgraphics.com or through Superhive.",
+      `Price: ${priceText(OBS_EDITION)}, one-time, with PayPal on bevelgraphics.com or through Superhive.`,
     ] },
     { type: "heading", content: "Why Blender streams are hard to watch" },
     { type: "paragraph", content: "Blender's interface is dense. On a 1080p stream watched in a small player or on a phone, panel text becomes unreadable and the model can end up smaller than the toolbar around it. Full-desktop capture adds taskbars, notifications and other windows. Viewers who arrive mid-stream cannot tell what is being edited, so they leave. A good stream gives the model most of the frame and brings in supporting editors only when they explain something." },
@@ -64,7 +65,7 @@ export const BLENDER_LIVESTREAM_ARTICLE: BlogArticle = {
       { question: "Can I show the Shader Editor and the viewport at the same time?", answer: "Yes, on Windows. Add the open Shader Editor as a separate OBS source and arrange it beside the viewport source. Each capture has its own format and framing settings. Keep the editor visible and its Blender window restored." },
       { question: "Will streaming slow down Blender?", answer: "It can. The viewport, OBS and the video encoder share your hardware. A hardware encoder, lighter viewport shading and a short test stream help. Blender to OBS avoids a second rendered viewport, but no specific frame rate is guaranteed." },
       { question: "Which Blender versions work with Blender to OBS?", answer: "Version 0.12.4 targets Windows x64 with Vulkan and the Blender 4.5 and 5.0-5.3 families, with OBS 32.1.2 tested. The native bridge is experimental; test your exact Blender build, GPU and driver before an important stream." },
-      { question: "How much does Blender to OBS cost?", answer: "$2 as a one-time purchase. Pay with PayPal on the Blender to OBS product page for a direct download, or buy it through Superhive." },
+      { question: "How much does Blender to OBS cost?", answer: `${priceText(OBS_EDITION)} as a one-time purchase. Pay with PayPal on the Blender to OBS product page for a direct download, or buy it through Superhive.` },
     ] },
     { type: "heading", content: "Related guides and tools" },
     { type: "links", links: [
