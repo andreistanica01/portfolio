@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | Bevel Graphics` }, description: OCEAN_DESCRIPTION,
   keywords: ["Ocean Drive Blender", "Miami street scene", "Vice City 3D environment", "Art Deco buildings Blender", "neon city scene Cycles", "Bevel Graphics"],
   alternates: { canonical: OCEAN_PATH },
-  openGraph: { title, description: OCEAN_DESCRIPTION, url: OCEAN_PATH, type: "website", images: [{ url: OCEAN_IMAGE, width: 1920, height: 1080, alt: "Ocean Drive Art Deco street scene for Blender at night, with neon hotels and palm trees" }] },
+  openGraph: { title, description: OCEAN_DESCRIPTION, url: OCEAN_PATH, type: "website", images: [{ url: OCEAN_IMAGE, width: 1920, height: 1080, alt: "Ocean Drive Miami street scene for Blender, split between the neon street at sunset and the snowy Christmas version" }] },
   twitter: { card: "summary_large_image", title, description: OCEAN_DESCRIPTION, images: [OCEAN_IMAGE] },
 }
 

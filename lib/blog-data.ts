@@ -1024,7 +1024,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   readTime: 9,
   publishedAt: "2026-07-07",
   featured: true,
-  image: "/images/secondary/reel-director-thumbnail.webp",
+  image: "/images/reel-director/cover-2026-12.webp",
   imageAlt:
     "Reel Director Blender addon promotional thumbnail showing social-ready 3D content workflow for reels, shorts, and camera-driven scene presentation",
   imageAltRo:
