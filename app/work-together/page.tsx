@@ -1,6 +1,4 @@
 import type { Metadata } from "next"
-import { NoiseOverlay } from "@/components/noise-overlay"
-import { SiteNavbar } from "@/components/site-navbar"
 import { HowItWorks } from "@/components/work-together/how-it-works"
 import { WhatToPrepare } from "@/components/work-together/what-to-prepare"
 import { ProjectForm } from "@/components/work-together/project-form"
@@ -54,76 +52,25 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function WorkTogetherPage() {
   const locale = await getRequestLocale()
-  const { workTogetherContent, siteConfig } = getDictionary(locale)
+  const { workTogetherContent } = getDictionary(locale)
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <NoiseOverlay />
+    <main className="s-pad">
+      <div className="s-page-head">
+        <h1>{workTogetherContent.hero.title}</h1>
+        <p>{workTogetherContent.hero.subtitle}</p>
+      </div>
 
-      <SiteNavbar activePage="workTogether" />
-
-      {/* Hero Section */}
-      <section className="pt-32 md:pt-40 pb-6 md:pb-8 px-4 md:px-6 lg:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-3xl space-y-6">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-              {workTogetherContent.hero.title}
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground font-light">
-              {workTogetherContent.hero.subtitle}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <HowItWorks />
-
-      {/* Project Inquiry Form */}
-      <section id="inquiry" className="py-16 md:py-24 px-4 md:px-6 lg:px-12">
-        <div className="max-w-3xl mx-auto">
-          <div className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-              {workTogetherContent.formSection.title}
-            </h2>
-            <p className="text-muted-foreground">
-              {workTogetherContent.formSection.description}
-            </p>
-          </div>
-
+      <div className="s-grid s-quote">
+        <section id="inquiry" className="s-tile s-form s-span-4">
+          <h2 className="s-h2">{workTogetherContent.formSection.title}</h2>
+          <p className="s-muted">{workTogetherContent.formSection.description}</p>
           <ProjectForm />
-        </div>
-      </section>
+        </section>
+        <HowItWorks />
+      </div>
 
-      {/* What to Prepare */}
       <WhatToPrepare />
-
-      {/* Footer */}
-      <footer className="border-t border-border py-6 md:py-8 px-4 md:px-6 lg:px-12">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs md:text-sm text-muted-foreground">
-            {siteConfig.copyright}
-          </p>
-          <div className="flex items-center gap-6 md:gap-8">
-            <a
-              href={siteConfig.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Instagram
-            </a>
-            <a
-              href={siteConfig.social.behance}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs md:text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              ArtStation
-            </a>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </main>
   )
 }

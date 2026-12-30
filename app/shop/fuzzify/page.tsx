@@ -3,7 +3,6 @@ import type { CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Caprasimo, Caveat, Figtree } from "next/font/google"
-import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
 import { ProductCheckout } from "@/components/shop/product-checkout"
 import { CompareSlider } from "@/components/shop/compare-slider"
 import { LightWords, MotionEffects } from "@/components/shop/motion"
@@ -65,7 +64,7 @@ export default function FuzzifyPage() {
 
   return <div className={`store-page fuzz mx-root ${display.variable} ${hand.variable} ${body.variable}`}>
     <MotionEffects />
-    <a className="rd-skip" href="#main">Skip to content</a><ShopNavigation />
+    <a className="rd-skip" href="#main">Skip to content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
     <main id="main">
       <header className="fz-wrap fz-hero">
@@ -182,6 +181,5 @@ export default function FuzzifyPage() {
         </div>
       </section>
     </main>
-    <ShopFooter />
   </div>
 }

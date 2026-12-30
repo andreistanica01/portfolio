@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
-import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
 import { ProductCheckout } from "@/components/shop/product-checkout"
 import { checkoutAvailability } from "@/lib/shop/paypal"
 import { LINEPLATE_EDITION, formatPrice } from "@/lib/shop/catalog"
@@ -36,7 +35,6 @@ export default function LineplatePage() {
   ] }
   return <div className="store-page lp-page">
     <a className="rd-skip" href="#main">Skip to content</a>
-    <ShopNavigation />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
     <main id="main">
       <header className="store-container lp-intro">
@@ -103,6 +101,5 @@ export default function LineplatePage() {
         <Link className="aura-link" href="/shop">Explore all Bevel Graphics addons <ArrowRight size={16} /></Link>
       </div></section>
     </main>
-    <ShopFooter />
   </div>
 }

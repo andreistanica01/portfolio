@@ -3,7 +3,6 @@ import type { CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, BookOpen, Check, Eye, EyeOff, Minus } from "lucide-react"
-import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
 import { ProductCheckout } from "@/components/shop/product-checkout"
 import { LightWords, MotionEffects } from "@/components/shop/motion"
 import { OBS_PATH, OBS_BLOG_PATH, OBS_IMAGE, OBS_DESCRIPTION, OBS_FAQS, OBS_STEPS, OBS_STORE, OBS_DOCS, OBS_VERSION } from "@/lib/shop/blender-to-obs"
@@ -80,7 +79,7 @@ export default function BlenderToObsPage() {
 
   return <div className="store-page obs-page mx-root">
     <MotionEffects />
-    <a className="rd-skip" href="#main">Skip to content</a><ShopNavigation />
+    <a className="rd-skip" href="#main">Skip to content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
     <main id="main">
       <header className="obs-hero">
@@ -206,6 +205,6 @@ export default function BlenderToObsPage() {
         <ProductCheckout edition="blender-to-obs" available={availability["blender-to-obs"]} environment={availability.environment} />
         <p className="obs-note">Installation help: <a href="mailto:bevel.graphics1@gmail.com">bevel.graphics1@gmail.com</a>. <Link href="/shop">See all Bevel Graphics addons</Link>.</p>
       </div></section>
-    </main><ShopFooter />
+    </main>
   </div>
 }

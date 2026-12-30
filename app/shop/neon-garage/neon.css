@@ -13,7 +13,7 @@
 .neon-hero-img{object-fit:cover;object-position:70% center;z-index:-2}
 .neon-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08080bf5 0%,#08080bcc 38%,#08080b33 70%,#08080b00 100%),linear-gradient(0deg,#08080b 0%,#08080b00 30%)}
 .neon-hero-copy{padding-block:60px}
-.neon-hero h1{font-size:clamp(64px,10vw,150px);line-height:.86;letter-spacing:-.02em}
+.neon-hero h1{font-size:clamp(44px,10vw,150px);line-height:.86;letter-spacing:-.02em}
 .neon-rule{display:block;width:180px;height:3px;margin:28px 0 22px;background:var(--ng-violet);box-shadow:0 0 18px 2px #b98cffb3,0 0 4px #fff inset}
 .neon-sub{margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ng-yellow)}
 .neon-lede{max-width:500px;margin:0 0 32px;font-size:18px;line-height:1.65;color:var(--ng-body)}

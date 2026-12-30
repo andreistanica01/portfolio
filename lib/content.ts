@@ -9,6 +9,8 @@ export const SITE_CONFIG = {
   tagline: "Architectural Visualization Studio",
   description: "Professional 3D architectural visualization services including residential interiors, exterior renders, office visualization, hospitality interiors, and photorealistic presentation imagery.",
   copyright: "2026 All rights reserved",
+  termsLabel: "Purchase terms",
+  supportLabel: "Email support",
   social: {
     instagram: "https://www.instagram.com/bevel.graphics/",
     behance: "https://www.artstation.com/bevelgraphics",
@@ -18,21 +20,39 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS = {
   home: "Home",
-  work: "Work",
+  work: "Studio",
   services: "Services",
-  blog: "Blog",
-  shop: "Shop",
+  blog: "Journal",
+  shop: "Tools",
   about: "About",
   contact: "Contact",
-  workTogether: "Work Together",
+  workTogether: "Start a project",
+  menu: "Menu",
 }
 
 export const HERO_CONTENT = {
-  title: "Portfolio",
-  subtitle: "Architectural Visualization",
-  year: "2026",
-  backgroundImage: "/images/Project_Images/greenmarble1.webp",
-  mobileBackgroundImage: "/images/Project_Images/greenmarble4.webp",
+  title: "Renders for architects. Tools for Blender artists.",
+  studio: {
+    title: "Studio",
+    text: "Interior, exterior and floor plan visualization",
+    button: "See the renders",
+    image: "/images/Project_Images/glassvilla1.webp",
+    imageAlt: "Two-storey glass and stone villa at dusk, rendered by Bevel Graphics",
+  },
+  tools: {
+    title: "Tools",
+    text: "Add-ons and ready scenes for Blender",
+    button: "Visit the shop",
+  },
+}
+
+export const HOME_CONTENT = {
+  work: "Studio work",
+  showAll: "Show all {count} projects",
+  tools: "Tools for your own scenes",
+  allTools: "All {count} tools and scenes",
+  journal: "Journal",
+  allArticles: "All articles",
 }
 
 export const SERVICES_SECTION = {
@@ -61,12 +81,12 @@ export const SERVICES_SECTION = {
 }
 
 export const ABOUT_SECTION = {
-  title: "About",
-  bio: "Dedicated 3D artist with 2 years of experience in Blender, specializing in hard-surface modeling and exterior and interior architectural rendering. I focus on blueprint-based modeling accuracy, ensuring precise proportions and clean topology in every project, supported by working knowledge of AutoCAD for building accurate layouts. With strong attention to detail, I create high-quality, production-ready assets enhanced by realistic materials and professional lighting setups. My goal is to deliver visually striking renders, further refined through post-production.",
+  title: "One artist, both sides of the screen",
+  bio: "I render architecture from blueprints, and I build Blender add-ons and ready-made scenes for other artists. Interiors, exteriors and hard-surface models, with precise proportions and clean topology.",
   skills: {
     modeling: {
       title: "Modeling",
-      items: ["Blender"],
+      items: ["Blender", "AutoCAD"],
     },
     rendering: {
       title: "Rendering",
@@ -80,9 +100,9 @@ export const ABOUT_SECTION = {
 }
 
 export const CONTACT_SECTION = {
-  title: "Let's work together",
-  subtitle: "Available for freelance projects and collaborations",
-  cta: "Get in touch",
+  title: "Have a space to show?",
+  subtitle: "Send your plans and I will reply with a quote and timeline within 24 hours.",
+  cta: "Start a project",
 }
 
 export const FOOTER_CONTENT = {

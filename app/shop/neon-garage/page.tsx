@@ -4,7 +4,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { Archivo } from "next/font/google"
 import { ArrowUpRight } from "lucide-react"
-import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
 import { ProductCheckout } from "@/components/shop/product-checkout"
 import { LightWords, MotionEffects } from "@/components/shop/motion"
 import { checkoutAvailability } from "@/lib/shop/paypal"
@@ -61,7 +60,7 @@ export default function NeonGaragePage() {
 
   return <div className={`store-page neon mx-root ${archivo.variable}`}>
     <MotionEffects />
-    <a className="rd-skip" href="#main">Skip to content</a><ShopNavigation />
+    <a className="rd-skip" href="#main">Skip to content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
     <main id="main">
       <header className="neon-hero">
@@ -140,6 +139,5 @@ export default function NeonGaragePage() {
         </div>
       </section>
     </main>
-    <ShopFooter />
   </div>
 }

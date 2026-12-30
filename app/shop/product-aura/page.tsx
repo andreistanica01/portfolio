@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react"
-import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
 import { AURA_PATH, AURA_BLOG_PATH, AURA_DESCRIPTION, AURA_FAQS, AURA_ASSETS, AURA_STORES, AURA_UPDATED_AT, AURA_IMAGE_ROOT } from "@/lib/shop/product-aura"
 import { getAbsoluteUrl, getBreadcrumbJsonLd, ORGANIZATION_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/seo"
 import "../store.css"
@@ -33,7 +32,6 @@ export default function ProductAuraPage() {
   ] }
   return <div className="store-page">
     <a className="rd-skip" href="#main">Skip to content</a>
-    <ShopNavigation />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
     <main id="main">
       <section className="aura-hero">
@@ -98,6 +96,5 @@ export default function ProductAuraPage() {
         <Link className="aura-link" href="/shop">Explore all Bevel Graphics addons <ArrowRight size={16} /></Link>
       </div></section>
     </main>
-    <ShopFooter />
   </div>
 }

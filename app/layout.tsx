@@ -1,10 +1,11 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Funnel_Display, Funnel_Sans, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { LocaleProvider } from "@/components/locale-provider"
-import { ThemeProvider } from "@/components/theme-provider"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
 import { SITE_CONFIG } from "@/lib/content"
 import { getRequestLocale, type Locale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/locale-dictionary"
@@ -15,8 +16,10 @@ import {
   serializeJsonLd,
 } from "@/lib/seo"
 import './globals.css'
+import './site.css'
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const funnelDisplay = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display", display: "swap" });
+const funnelSans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans", display: "swap" });
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
@@ -140,22 +143,21 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${geist.variable} ${geistMono.variable} ${geist.className}`}
-      suppressHydrationWarning
+      className={`${funnelDisplay.variable} ${funnelSans.variable} ${geistMono.variable}`}
     >
       <body className={`font-sans antialiased`}>
         <LocaleProvider dictionary={dictionary}>
-          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
-            />
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
-            />
-            {children}
-          </ThemeProvider>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
+          />
+          <SiteHeader />
+          {children}
+          <SiteFooter />
         </LocaleProvider>
         <SpeedInsights/>
         <Analytics />

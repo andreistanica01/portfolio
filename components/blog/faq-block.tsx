@@ -16,9 +16,9 @@ export function FAQBlock({ faqs }: FAQBlockProps) {
   const { faqHeading } = useLocaleDictionary()
 
   return (
-    <div className="my-8 border border-border rounded-lg overflow-hidden">
-      <div className="px-6 py-4 bg-muted/30 border-b border-border">
-        <h3 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+    <div className="my-10 rounded-2xl bg-background overflow-hidden">
+      <div className="px-6 pt-6 pb-2">
+        <h3 className="font-display text-2xl font-bold">
           {faqHeading}
         </h3>
       </div>
@@ -28,7 +28,7 @@ export function FAQBlock({ faqs }: FAQBlockProps) {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-medium [&::-webkit-details-marker]:hidden">
               <span>{faq.question}</span><ChevronDown size={16} className="shrink-0 transition-transform group-open:rotate-180" />
             </summary>
-            <p className="pb-4 text-sm text-muted-foreground leading-relaxed">
+            <p className="pb-4 leading-relaxed text-muted-foreground">
               {faq.answer}
             </p>
           </details>

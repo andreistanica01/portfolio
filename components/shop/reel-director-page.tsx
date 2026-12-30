@@ -72,12 +72,12 @@ export function ReelDirectorPage({ availability }: { availability: Availability 
     }
   }
 
-  return <>
+  return <div className="rd-page">
     <a className="rd-skip" href="#main">Skip to content</a>
     <header className="rd-header">
-      <Link href="/" className="rd-brand" aria-label="Bevel Graphics portfolio"><Clapperboard size={23} /><span>Bevel<span className="rd-brand-light"> Graphics</span><small>CREATOR TOOLS</small></span></Link>
+      <a href="#main" className="rd-brand">Reel Director</a>
       <nav aria-label="Product navigation" className="rd-nav">
-        <Link href="/shop">Shop</Link><a href="#features">Features</a><a href="#looks">Looks</a><a href="#pricing">Compare editions</a><a href="#faq">FAQ</a>
+        <a href="#features">Features</a><a href="#looks">Looks</a><a href="#pricing">Compare editions</a><a href="#faq">FAQ</a>
       </nav>
       <a href="#pricing" className="rd-button rd-button-small">Get Reel Director <ArrowUpRight size={16} /></a>
     </header>
@@ -173,8 +173,6 @@ export function ReelDirectorPage({ availability }: { availability: Availability 
       <section className="rd-maker-band"><div className="rd-container"><Clapperboard size={34} /><div><p className="rd-eyebrow">MADE BY BEVEL GRAPHICS</p><h2>From one 3D artist to another.</h2><p>Built from a hands-on Blender and architectural visualization workflow, to help your work go further.</p></div><Link href="/#work" className="rd-text-link">Meet the work behind the tools <ArrowUpRight size={18} /></Link></div></section>
     </main>
 
-    <footer className="rd-footer rd-container"><Link href="/" className="rd-brand">Bevel Graphics</Link><span>Reel Director / Creator tools for Blender</span><div><Link href="/shop/terms">Purchase terms & privacy</Link><a href={`mailto:${SITE_CONFIG.email}`}>Support <ArrowUpRight size={13} /></a></div></footer>
-
     <Dialog open={demoOpen} onOpenChange={setDemoOpen}><DialogContent className="rd-demo-dialog" onCloseAutoFocus={(event) => { event.preventDefault(); demoTrigger.current?.focus() }}><DialogTitle>Reel Director in action</DialogTitle><DialogDescription>Camera movement and scene breakdowns, made in Blender.</DialogDescription>{demoOpen && <Image src={`${imagePath}showreel.webp`} width={1200} height={675} alt="Animated Reel Director demonstration showing a 3D architectural scene and camera workflow" unoptimized />}</DialogContent></Dialog>
 
     <Dialog open={edition !== null} onOpenChange={(open) => { if (!open && !pending) setEdition(null) }}><DialogContent className="rd-checkout-dialog" showCloseButton={!pending} onCloseAutoFocus={(event) => { event.preventDefault(); checkoutTrigger.current?.focus() }}>
@@ -191,5 +189,5 @@ export function ReelDirectorPage({ availability }: { availability: Availability 
         {error && <p role="alert" className="rd-error">{error}</p>}
       </>}
     </DialogContent></Dialog>
-  </>
+  </div>
 }

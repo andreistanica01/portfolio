@@ -3,7 +3,6 @@ import type { CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Limelight, Yellowtail } from "next/font/google"
-import { ShopNavigation, ShopFooter } from "@/components/shop/shop-navigation"
 import { ProductCheckout } from "@/components/shop/product-checkout"
 import { LightWords, MotionEffects } from "@/components/shop/motion"
 import { checkoutAvailability } from "@/lib/shop/paypal"
@@ -63,7 +62,7 @@ export default function OceanDrivePage() {
 
   return <div className={`store-page ocean mx-root ${deco.variable} ${script.variable}`}>
     <MotionEffects />
-    <a className="rd-skip" href="#main">Skip to content</a><ShopNavigation />
+    <a className="rd-skip" href="#main">Skip to content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
     <main id="main">
       <header className="od-hero">
@@ -166,6 +165,5 @@ export default function OceanDrivePage() {
         <div className="od-stripes od-stripes-bottom" aria-hidden="true"><i /><i /><i /></div>
       </section>
     </main>
-    <ShopFooter />
   </div>
 }

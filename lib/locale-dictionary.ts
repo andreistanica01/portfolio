@@ -3,6 +3,7 @@ import {
   BLOG_CONTENT,
   CONTACT_SECTION,
   HERO_CONTENT,
+  HOME_CONTENT,
   NAV_LINKS,
   SERVICES_SECTION,
   SITE_CONFIG,
@@ -21,6 +22,7 @@ export type LocalizedDictionary = {
   siteConfig: typeof SITE_CONFIG
   navLinks: typeof NAV_LINKS
   heroContent: typeof HERO_CONTENT
+  homeContent: typeof HOME_CONTENT
   servicesSection: typeof SERVICES_SECTION
   aboutSection: typeof ABOUT_SECTION
   contactSection: typeof CONTACT_SECTION
@@ -38,6 +40,7 @@ const englishDictionary: LocalizedDictionary = {
   siteConfig: SITE_CONFIG,
   navLinks: NAV_LINKS,
   heroContent: HERO_CONTENT,
+  homeContent: HOME_CONTENT,
   servicesSection: SERVICES_SECTION,
   aboutSection: ABOUT_SECTION,
   contactSection: CONTACT_SECTION,
@@ -58,20 +61,41 @@ const romanianDictionary: LocalizedDictionary = {
     description:
       "Servicii profesionale de vizualizare arhitecturala 3D pentru interioare rezidentiale, randari exterioare, spatii office, interioare hospitality si imagini fotorealiste de prezentare.",
     copyright: "2026 Toate drepturile rezervate",
+    termsLabel: "Termeni de cumparare",
+    supportLabel: "Suport pe email",
   },
   navLinks: {
     home: "Acasa",
-    work: "Portofoliu",
+    work: "Studio",
     services: "Servicii",
-    blog: "Blog",
-    shop: "Shop",
+    blog: "Jurnal",
+    shop: "Unelte",
     about: "Despre Mine",
     contact: "Contact",
-    workTogether: "Hai sa colaboram",
+    workTogether: "Incepe un proiect",
+    menu: "Meniu",
   },
   heroContent: {
-    ...HERO_CONTENT,
-    subtitle: "Vizualizare Arhitecturala",
+    title: "Randari pentru arhitecti. Unelte pentru artisti Blender.",
+    studio: {
+      ...HERO_CONTENT.studio,
+      text: "Vizualizare de interior, exterior si planuri 3D",
+      button: "Vezi randarile",
+      imageAlt: "Vila cu doua etaje din sticla si piatra la apus, randata de Bevel Graphics",
+    },
+    tools: {
+      title: "Unelte",
+      text: "Add-on-uri si scene gata facute pentru Blender",
+      button: "Viziteaza shopul",
+    },
+  },
+  homeContent: {
+    work: "Proiecte de studio",
+    showAll: "Arata toate cele {count} proiecte",
+    tools: "Unelte pentru scenele tale",
+    allTools: "Toate cele {count} unelte si scene",
+    journal: "Jurnal",
+    allArticles: "Toate articolele",
   },
   servicesSection: {
     title: "Servicii",
@@ -101,12 +125,12 @@ const romanianDictionary: LocalizedDictionary = {
     ],
   },
   aboutSection: {
-    title: "Despre",
-    bio: "Sunt un artist 3D dedicat, cu 2 ani de experienta in Blender, specializat in modelare hard-surface si randari arhitecturale de exterior si interior. Ma concentrez pe acuratetea modelarii bazate pe planuri, pentru a pastra proportii precise si topologie curata in fiecare proiect, sustinuta de cunostinte practice de AutoCAD pentru realizarea layout-urilor corecte. Cu atentie puternica la detalii, creez imagini de calitate, sustinute de materiale realiste, iluminare profesionala si post-productie bine controlata.",
+    title: "Un singur artist, de ambele parti ale ecranului",
+    bio: "Randez arhitectura pornind de la planuri si construiesc add-on-uri Blender si scene gata facute pentru alti artisti. Interioare, exterioare si modele hard-surface, cu proportii precise si topologie curata.",
     skills: {
       modeling: {
         title: "Modelare",
-        items: ["Blender"],
+        items: ["Blender", "AutoCAD"],
       },
       rendering: {
         title: "Randare",
@@ -119,9 +143,9 @@ const romanianDictionary: LocalizedDictionary = {
     },
   },
   contactSection: {
-    title: "Hai sa lucram impreuna",
-    subtitle: "Disponibil pentru proiecte freelance si colaborari",
-    cta: "Ia legatura",
+    title: "Ai un spatiu de prezentat?",
+    subtitle: "Trimite planurile si iti raspund cu o oferta si un termen in 24 de ore.",
+    cta: "Incepe un proiect",
   },
   blogContent: {
     hero: {

@@ -82,9 +82,9 @@ export function ProjectForm() {
 
   if (status === "success") {
     return (
-      <div className="p-8 md:p-12 border border-border bg-card text-center">
-        <div className="max-w-md mx-auto space-y-4">
-          <CheckCircle2 className="h-12 w-12 mx-auto text-foreground" />
+      <div className="py-10" role="status">
+        <div className="max-w-md space-y-4">
+          <CheckCircle2 className="h-12 w-12 text-ring" />
           <h3 className="text-2xl font-bold">{formMessages.success.title}</h3>
           <p className="text-muted-foreground">{formMessages.success.message}</p>
           <Button
@@ -100,7 +100,7 @@ export function ProjectForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-12">
+    <form onSubmit={handleSubmit} className="mt-8 space-y-10">
       {/* Contact Information */}
       <div className="space-y-6">
         <div>
@@ -169,7 +169,7 @@ export function ProjectForm() {
             placeholder={formFields.description.placeholder}
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-            className="min-h-[100px]"
+            className="min-h-40"
             required
           />
         </div>
@@ -177,8 +177,8 @@ export function ProjectForm() {
 
       {/* Error Message */}
       {status === "error" && (
-        <div className="flex items-start gap-3 p-4 border border-destructive bg-destructive/10 rounded-md">
-            <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
+        <div role="alert" className="flex items-start gap-3 p-4 border border-destructive bg-destructive/10 rounded-xl">
+          <AlertCircle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
           <div>
             <p className="font-medium">{formMessages.error.title}</p>
             <p className="text-sm text-muted-foreground">{errorMessage}</p>
@@ -191,13 +191,13 @@ export function ProjectForm() {
         <Button
           type="submit"
           size="lg"
-          className="w-full md:w-auto px-12"
+          className="w-full md:w-auto"
           disabled={status === "submitting"}
         >
           {status === "submitting" ? formMessages.submitting : formMessages.submitButton}
         </Button>
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           {workTogetherContent.privacyNote}
         </p>
       </div>

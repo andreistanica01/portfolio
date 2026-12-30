@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { useState, type CSSProperties } from "react"
+import "./compare-slider.css"
 
 type Side = { src: string; alt: string; label: string }
 
